@@ -1,10 +1,11 @@
 <!doctype html>
 <html lang="en">
-<head><script>/*cs-force*/(function(){var r=document.documentElement,q=matchMedia('(prefers-color-scheme: light)'),L={'colmeia-clara':1,papel:1};function t(){var s=r.getAttribute('data-site-theme');if(s)return L[s]?'light':'dark';var a=r.getAttribute('data-theme');if(a==='light'||a==='dark')return a;return q.matches?'light':'dark'}function p(){var c='only '+t(),m=document.querySelectorAll('meta[name=color-scheme]'),i;if(r.style.colorScheme!==c)r.style.colorScheme=c;if(!m.length&&document.head){var n=document.createElement('meta');n.name='color-scheme';document.head.appendChild(n);m=[n]}for(i=0;i<m.length;i++)if(m[i].content!==c)m[i].content=c}var z=document.createElement('style');z.textContent=':root[data-theme=light],:root.light{color-scheme:only light!important}:root[data-theme=dark],:root.dark{color-scheme:only dark!important}:root[data-site-theme=colmeia-clara],:root[data-site-theme=papel]{color-scheme:only light!important}';(document.head||r).appendChild(z);p();new MutationObserver(p).observe(r,{attributes:true,attributeFilter:['data-theme','data-site-theme','style']});if(q.addEventListener)q.addEventListener('change',p);document.addEventListener('DOMContentLoaded',p)})();</script>
+<head><script>/*cs-force*/(function(){var r=document.documentElement,q=matchMedia('(prefers-color-scheme: light)');function t(){var a=r.getAttribute('data-theme');if(a==='light'||a==='dark')return a;return q.matches?'light':'dark'}function p(){var c='only '+t(),m=document.querySelectorAll('meta[name=color-scheme]'),i;if(r.style.colorScheme!==c)r.style.colorScheme=c;if(!m.length&&document.head){var n=document.createElement('meta');n.name='color-scheme';document.head.appendChild(n);m=[n]}for(i=0;i<m.length;i++)if(m[i].content!==c)m[i].content=c}var z=document.createElement('style');z.textContent=':root[data-theme=light],:root.light{color-scheme:only light!important}:root[data-theme=dark],:root.dark{color-scheme:only dark!important}';(document.head||r).appendChild(z);p();new MutationObserver(p).observe(r,{attributes:true,attributeFilter:['data-theme','style']});if(q.addEventListener)q.addEventListener('change',p);document.addEventListener('DOMContentLoaded',p)})();</script>
+<script>document.documentElement.classList.add('tb-js')</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark light">
-<script>(function(){try{var t=localStorage.getItem("voodoo:theme");if(t&&t.charAt(0)==='"')t=JSON.parse(t);if(t==="light"||t==="dark"){var r=document.documentElement;r.setAttribute("data-theme",t);r.style.colorScheme=t}}catch(e){}})();</script>
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem("voodoo:theme");if(t&&t.charAt(0)==='"')t=JSON.parse(t);if(t==="light"||t==="dark"){var r=document.documentElement;r.setAttribute("data-theme",t);r.style.colorScheme="only "+t}}catch(e){}})();</script>
 <script src="../../assets/site/seasons.js"></script>
 <title>Keep a folder in sync between two computers | filefinch</title>
 <meta name="description" content="How folder sync works in filefinch: two way, push or pull, a plan of changes you approve first, and conflicts kept as copies.">
@@ -12,16 +13,20 @@
 <link rel="alternate" hreflang="en" href="https://kwy404.github.io/filefinch/guides/sync-folders-between-computers-without-cloud/">
 <link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/filefinch/guides/sync-folders-between-computers-without-cloud/">
 <meta name="author" content="Alexandre Kohler">
-<meta name="theme-color" content="#FAF8F5" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#09090B" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#e9efe4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1613" media="(prefers-color-scheme: dark)">
 <script>(function(){var r=document.documentElement,m=document.querySelectorAll('meta[name="theme-color"]'),c=[],d,l,i;for(i=0;i<m.length;i++){c.push(m[i].content);var q=m[i].media||"";if(/dark/.test(q))d=m[i].content;else if(/light/.test(q))l=m[i].content}function s(){var t=r.getAttribute("data-theme");for(var j=0;j<m.length;j++)m[j].content=t==="dark"&&d?d:t==="light"&&l?l:c[j]}s();new MutationObserver(s).observe(r,{attributes:true,attributeFilter:["data-theme"]})})();</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="filefinch">
 <meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="ja_JP">
 <meta property="og:title" content="Keep a folder in sync between two computers | filefinch">
 <meta property="og:description" content="How folder sync works in filefinch: two way, push or pull, a plan of changes you approve first, and conflicts kept as copies.">
 <meta property="og:url" content="https://kwy404.github.io/filefinch/guides/sync-folders-between-computers-without-cloud/">
 <meta property="og:image" content="https://kwy404.github.io/filefinch/assets/og/sync-folders-between-computers-without-cloud.png">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Two computers keeping one folder in step with circular arrows">
@@ -29,11 +34,16 @@
 <meta name="twitter:title" content="Keep a folder in sync between two computers | filefinch">
 <meta name="twitter:description" content="How folder sync works in filefinch: two way, push or pull, a plan of changes you approve first, and conflicts kept as copies.">
 <meta name="twitter:image" content="https://kwy404.github.io/filefinch/assets/og/sync-folders-between-computers-without-cloud.png">
+<meta name="twitter:image:alt" content="Two computers keeping one folder in step with circular arrows">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@0.2.0/dist/monsoon.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Michroma&family=Reddit+Mono:wght@400;600&family=Young+Serif&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@0.2.1/dist/monsoon.min.css">
+<style>:root{--tb-paper:#e9efe4;--tb-paper2:#dde6d6;--tb-card:#f7f9f3;--tb-ink:#1c2427;--tb-ink2:#45524f;--tb-line:#c3cfc0;--tb-brass:#b07d2b;--tb-brass2:#7d5714;--tb-brass-hi:#ecd08e;--tb-glass:#2f9fb0;--tb-glass-soft:#cfecee;--tb-glass-hi:#ffffff;--tb-coral:#e85f3f;--tb-coral2:#c2452a;--tb-cream:#fbf3e3;--tb-beak:#f2a33a;--tb-enamel:#8fb8a3;--tb-enamel2:#6c9a85;--tb-enamel3:#b9d4c6;--tb-screen:#1f2b2c;--tb-screen-hi:#2c3d3e;--tb-lamp:#f2b850;--tb-lamp-off:#d9d2bd;--tb-shadow:rgba(28,36,39,.16);--tb-grain:rgba(28,36,39,.22)}:root[data-theme=dark]{--tb-paper:#0c1613;--tb-paper2:#12201c;--tb-card:#15241f;--tb-ink:#e8efe6;--tb-ink2:#a9bab2;--tb-line:#24352f;--tb-brass:#d6a64e;--tb-brass2:#9c7429;--tb-brass-hi:#f6d58c;--tb-glass:#72e3ec;--tb-glass-soft:#16353a;--tb-glass-hi:#d9fbff;--tb-coral:#ff7a59;--tb-coral2:#e05e3e;--tb-cream:#f6ead2;--tb-beak:#f6ae49;--tb-enamel:#2c4a3f;--tb-enamel2:#223a32;--tb-enamel3:#3b6153;--tb-screen:#08100e;--tb-screen-hi:#163029;--tb-lamp:#f2b850;--tb-lamp-off:#3a4a40;--tb-shadow:rgba(0,0,0,.5);--tb-grain:rgba(0,0,0,.35)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--tb-paper:#0c1613;--tb-paper2:#12201c;--tb-card:#15241f;--tb-ink:#e8efe6;--tb-ink2:#a9bab2;--tb-line:#24352f;--tb-brass:#d6a64e;--tb-brass2:#9c7429;--tb-brass-hi:#f6d58c;--tb-glass:#72e3ec;--tb-glass-soft:#16353a;--tb-glass-hi:#d9fbff;--tb-coral:#ff7a59;--tb-coral2:#e05e3e;--tb-cream:#f6ead2;--tb-beak:#f6ae49;--tb-enamel:#2c4a3f;--tb-enamel2:#223a32;--tb-enamel3:#3b6153;--tb-screen:#08100e;--tb-screen-hi:#163029;--tb-lamp:#f2b850;--tb-lamp-off:#3a4a40;--tb-shadow:rgba(0,0,0,.5);--tb-grain:rgba(0,0,0,.35)}}</style>
 <link rel="stylesheet" href="../../assets/site/site.css">
-<script src="https://cdn.jsdelivr.net/npm/voodoojs@1.0.0/dist/voodoo.full.min.js" data-manual defer></script>
+<script src="https://cdn.jsdelivr.net/npm/voodoojs@1.1.1/dist/voodoo.full.min.js" data-manual defer></script>
 <script type="module" src="../../assets/site/site.js"></script>
 <script type="module" src="../../assets/site/season-fx.js"></script>
 <script type="application/ld+json">
@@ -48,7 +58,7 @@
    "image": "https://kwy404.github.io/filefinch/assets/og/sync-folders-between-computers-without-cloud.png",
    "inLanguage": "en",
    "datePublished": "2026-10-14",
-   "dateModified": "2026-10-14",
+   "dateModified": "2026-12-04",
    "wordCount": 1193,
    "author": {
     "@type": "Person",
@@ -83,7 +93,7 @@
    "tool": [
     {
      "@type": "HowToTool",
-     "name": "filefinch (free, in the browser)"
+     "name": "filefinch"
     }
    ],
    "step": [
@@ -198,46 +208,129 @@
 }
 </script>
 </head>
-<body class="guide">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 20 4l-4 16-4-6Z"/><path d="m12 14 8-10"/></symbol><symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-3 3-3 15 0 18M12 3c3 3 3 15 0 18"/></symbol><symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 4 13 8-13 8Z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14M16 5v14"/></symbol><symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol><symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></symbol><symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol></svg>
-<a class="skip" href="#main">Skip to content</a>
-<header class="topbar" v-data="{ open: false }" @keydown.escape="open = false">
-  <div class="topbar-in">
-    <a class="brand" href="../../" aria-label="filefinch home"><img src="../../favicon.svg" width="28" height="28" alt=""><span class="brand-word">filefinch</span></a>
-    <nav id="topnav" class="topnav" :class="open ? 'is-open' : ''" aria-label="Main">
+<body class="tb-body tb-guide-page" data-copied="Copied" data-season-mode="%s mode" data-season-off="Turn off" data-season-off-label="Turn off %s mode">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="g-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L3 10l7 3 2.34 7.22Z"/><path d="M10 13L21 3"/><path d="M2.5 19.5l3-3"/><path d="M5.5 21.5l2-2"/></symbol><symbol id="g-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><path d="M11 15.5a1 1 0 1 0 2 0a1 1 0 1 0-2 0Zm1 0h.01"/><path d="M12 15.5v2"/></symbol><symbol id="g-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></symbol><symbol id="g-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 4.5L12 2"/><path d="M19.5 12L22 12"/><path d="M12 19.5L12 22"/><path d="M4.5 12L2 12"/><path d="M17.66 6.34L18.72 5.28"/><path d="M17.66 17.66L18.72 18.72"/><path d="M6.34 17.66L5.28 18.72"/><path d="M6.34 6.34L5.28 5.28"/></symbol><symbol id="g-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.44 3.5A9 9 0 1 0 20.46 13.34A7 7 0 0 1 11.44 3.5Z"/><path d="M17 4.5Q17.3 6.7 19.5 7Q17.3 7.3 17 9.5Q16.7 7.3 14.5 7Q16.7 6.7 17 4.5Z"/></symbol><symbol id="g-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol><symbol id="g-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol><symbol id="g-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></symbol><symbol id="g-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/><path d="M14 6l6 6-6 6"/></symbol><symbol id="g-brand-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 21.5v-3c0-1.2 .3-2 .9-2.6A6.3 6.3 0 0 1 5 10a5.9 5.9 0 0 1 1.3-3.6V2.6l3.2 1.9a10.5 10.5 0 0 1 5 0l3.2-1.9v3.8A5.9 5.9 0 0 1 19 10a6.3 6.3 0 0 1-5.4 5.9c.6 .6 .9 1.4 .9 2.6v3"/><path d="M9.5 19.4c-2.7 .7-4.2-.3-5.2-1.6-.6-.8-1.2-1.2-2-1.3"/></symbol><symbol id="g-brand-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 7h.01M7 10.5V17"/><path d="M11.5 10.5V17m0-3.75a2.75 2.75 0 0 1 5.5 0V17"/></symbol><symbol id="g-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></symbol><symbol id="g-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.4 10.23L4.58 13.06A4.5 4.5 0 0 0 10.94 19.42L13.77 16.6"/><path d="M10.23 7.4L13.06 4.58A4.5 4.5 0 0 1 19.42 10.94L16.6 13.77"/><path d="M9.17 14.83L14.83 9.17"/></symbol><symbol id="g-external-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/><path d="M11 13l9-9"/><path d="M14 4h6v6"/></symbol><symbol id="g-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"/><path d="M2 11h20"/></symbol><symbol id="g-laptop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="11" rx="2"/><path d="M2.5 19.5L4 15h16l1.5 4.5a1 1 0 0 1-.95 1.5H3.45a1 1 0 0 1-.95-1.5Z"/></symbol><symbol id="g-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="16.5" r="4.5"/><path d="M10.68 13.32L20 4"/><path d="M18 6l2.5 2.5"/><path d="M15 9l2 2"/></symbol><symbol id="g-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6.5c0 4.8-3.3 8.6-8 10.5-4.7-1.9-8-5.7-8-10.5V5Z"/></symbol><symbol id="g-fingerprint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17V11a8 8 0 0 1 16 0v3"/><path d="M8 19.5V11a4 4 0 0 1 8 0v6.5"/><path d="M12 11v10"/></symbol><symbol id="g-qr-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M15 15h.01"/><path d="M19 15h.01"/><path d="M15 19h.01"/><path d="M19 19h.01"/></symbol><symbol id="g-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.79 9.8A8.5 8.5 0 0 1 19.99 9.09"/><path d="M20.68 5.15L19.99 9.09L16.05 8.4"/><path d="M20.21 14.2A8.5 8.5 0 0 1 4.01 14.91"/><path d="M3.32 18.85L4.01 14.91L7.95 15.6"/></symbol><symbol id="g-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol><symbol id="g-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.25 19.5H6.25A4 4 0 0 1 5.35 11.6A6 6 0 1 1 17.25 10.5A4.5 4.5 0 0 1 17.25 19.5Z"/><path d="M8.79 10.07A2.5 2.5 0 0 1 11.25 8"/></symbol><symbol id="g-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12C4.5 7.33 8 5 12 5s7.5 2.33 10 7c-2.5 4.67-6 7-10 7s-7.5-2.33-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="g-library" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="4" height="15" rx="1"/><rect x="9" y="6" width="4" height="13" rx="1"/><path d="M14.5 19l3.38-.91 3.37-12.56-3.38 .91Z"/><path d="M2 21h20"/><path d="M3 7.5h4M9 9.5h4"/></symbol><symbol id="g-clipboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2"/><rect x="8" y="2" width="8" height="4" rx="1"/></symbol><symbol id="g-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4"/><path d="M8 21h8"/></symbol><symbol id="g-smartphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></symbol><symbol id="g-rotate-ccw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.54 5.49A8.5 8.5 0 1 0 14.91 4.01"/><path d="M19.34 3.23L14.91 4.01L15.69 8.44"/></symbol><symbol id="g-route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></symbol><symbol id="g-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></symbol><symbol id="g-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.21 18.5A9 9 0 1 1 19.79 18.5"/><path d="M12 14l4-4"/><path d="M11 14a1 1 0 1 0 2 0a1 1 0 1 0-2 0Zm1 0h.01"/></symbol><symbol id="g-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 6 0 0 1 16 0Z"/><path d="M10 15.2l2 2.3 2-2.3"/></symbol><symbol id="g-package" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7Z"/><path d="M3 7l9 5 9-5"/><path d="M12 12v10"/><path d="M7.5 4.5l9 5"/></symbol><symbol id="g-bird" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 8.5l-3-.7A3.5 3.5 0 0 0 12 8v1.5c0 2-3.5 3.5-8 3.5H2.5c1 3.5 4.5 5.5 8.5 5.5 4.5 0 8-3.5 8-8V10Z"/><path d="M15.5 8h.01"/><path d="M10 18.5V21"/><path d="M13.5 18V21"/></symbol><symbol id="g-infinity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 1 0 0-8c-2 0-4 1.33-6 4Z"/></symbol><symbol id="g-wifi-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.82 15.32A4.5 4.5 0 0 1 9.27 14.93"/><path d="M5.99 12.49A8.5 8.5 0 0 1 6.43 12.08"/><path d="M3.16 9.66A12.5 12.5 0 0 1 3.59 9.25"/><path d="M11.66 6A12.5 12.5 0 0 1 20.84 9.66"/><path d="M12 18.5h.01"/><path d="M3 3l18 18"/></symbol><symbol id="g-book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-2-2-5-3-9-3v14c4 0 7 1 9 3 2-2 5-3 9-3V4c-4 0-7 1-9 3Z"/><path d="M12 7v14"/><path d="M6.25 9.5c.9 0 1.7 .1 2.5 .4"/><path d="M17.75 9.5c-.9 0-1.7 .1-2.5 .4"/><path d="M6.25 13.5c.9 0 1.7 .1 2.5 .4"/><path d="M17.75 13.5c-.9 0-1.7 .1-2.5 .4"/></symbol></svg>
+<a class="tb-skip" href="#main">Skip to content</a>
+<header class="tb-top" v-data="{ open: false }" @keydown.escape="open = false">
+  <div class="tb-top-in">
+    <a class="tb-brand" href="../../" aria-label="filefinch home"><img src="../../favicon.svg" width="34" height="34" alt=""><span>filefinch</span></a>
+    <nav id="tb-nav" class="tb-nav" :class="open ? 'is-open' : ''" aria-label="Main">
       <a href="../../#how">How it works</a>
       <a href="../../#privacy">Privacy</a>
       <a href="../../#features">Features</a>
       <a href="../../#faq">FAQ</a>
       <a href="../../guides/" aria-current="page">Guides</a>
-      <a class="topnav-cta btn btn-primary btn-sm" href="../../app/"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Start sending</a>
+      <a class="tb-btn tb-btn-coral tb-btn-sm tb-nav-cta" href="../../app/"><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-send"/></svg><span>Start sending</span></a>
     </nav>
-    <div class="topbar-tools">
-      <a class="icon-btn lang-btn" href="../../pt/guias/" hreflang="pt-BR" lang="pt-BR" title="Guias em português" aria-label="Guias em português"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><span>PT</span></a>
-      <button type="button" class="theme-switch" role="switch" aria-checked="false" aria-label="Dark theme" title="Dark theme"><svg class="ic ts-sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ic ts-moon" aria-hidden="true"><use href="#i-moon"/></svg><span class="ts-thumb" aria-hidden="true"></span></button>
-      <a class="icon-btn" href="https://github.com/kwy404/filefinch" rel="noopener" aria-label="filefinch on GitHub"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg></a>
-      <button type="button" class="icon-btn nav-btn" aria-controls="topnav" :aria-expanded="open ? 'true' : 'false'" aria-expanded="false" @click="open = !open" aria-label="Menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    <div class="tb-tools">
+      <div class="tb-lang" v-data="{ open: false }" v-langmenu @keydown.escape.stop="open = false; $refs.btn.focus()" @click.outside="open = false">
+        <button type="button" class="tb-tool tb-lang-btn" v-ref="btn" aria-haspopup="true" aria-controls="tb-lang-list" :aria-expanded="open ? 'true' : 'false'" aria-expanded="false" @click="open = !open" aria-label="Language: English"><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-globe"/></svg><span>EN</span><svg class="tb-ic tb-chev" aria-hidden="true" focusable="false"><use href="#g-chevron-down"/></svg></button>
+        <ul id="tb-lang-list" class="tb-lang-list" v-show="open" style="display:none">
+          <li><a href="../../guides/sync-folders-between-computers-without-cloud/" hreflang="en" lang="en" data-lang="en" aria-current="true"><span class="tb-lang-code">EN</span><span>English</span><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-check"/></svg></a></li><li><a href="../../pt/guias/" hreflang="pt-BR" lang="pt-BR" data-lang="pt"><span class="tb-lang-code">PT</span><span>Português (Brasil)</span></a></li><li><a href="../../es/guias/" hreflang="es" lang="es" data-lang="es"><span class="tb-lang-code">ES</span><span>Español</span></a></li><li><a href="../../ja/guides/" hreflang="ja" lang="ja" data-lang="ja"><span class="tb-lang-code">JA</span><span>日本語</span></a></li>
+        </ul>
+      </div>
+      <button type="button" class="tb-lever" role="switch" aria-checked="false" aria-label="Dark theme" title="Dark theme"><span class="tb-lever-track" aria-hidden="true"><svg class="tb-ic tb-lever-sun" aria-hidden="true" focusable="false"><use href="#g-sun"/></svg><svg class="tb-ic tb-lever-moon" aria-hidden="true" focusable="false"><use href="#g-moon"/></svg><span class="tb-lever-knob"></span></span></button>
+      <a class="tb-tool" href="https://github.com/kwy404/filefinch" rel="noopener" aria-label="filefinch on GitHub"><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-brand-github"/></svg></a>
+      <button type="button" class="tb-tool tb-menu-btn" aria-controls="tb-nav" :aria-expanded="open ? 'true' : 'false'" aria-expanded="false" @click="open = !open" aria-label="Menu"><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-menu"/></svg></button>
     </div>
   </div>
 </header>
 <main id="main">
-<div class="guide-wrap">
-<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../guides/">Guides</a></li><li aria-current="page">Keep a folder in sync between two computers</li></ol></nav>
-<header class="guide-head">
-  <div class="guide-head-text">
-    <p class="kicker">Guide: Sync</p>
+<div class="tb-wrap tb-guide">
+<nav class="tb-crumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../guides/">Guides</a></li><li aria-current="page">Keep a folder in sync between two computers</li></ol></nav>
+<header class="tb-guide-head">
+  <div>
+    <p class="tb-plate"><span>Guide: Sync</span></p>
     <h1>Keep a folder in sync between two computers</h1>
-    <p class="lede">How folder sync works in filefinch: two way, push or pull, a plan of changes you approve first, and conflicts kept as copies.</p>
-    <p class="guide-meta"><span>5 min read</span><span>Updated <time datetime="2026-10-14">2026-10-14</time></span></p>
+    <p class="tb-lede">How folder sync works in filefinch: two way, push or pull, a plan of changes you approve first, and conflicts kept as copies.</p>
+    <p class="tb-guide-meta"><span>5 min read</span><span>Updated <time datetime="2026-12-04">2026-12-04</time></span></p>
   </div>
-  <figure class="guide-art"><span class="art "><img class="art-l" src="../../assets/art/sync-twins.svg" width="640" height="400" alt="Two computers keeping one folder in step with circular arrows" fetchpriority="high"><img class="art-d" src="../../assets/art/sync-twins-dark.svg" width="640" height="400" alt="" aria-hidden="true" fetchpriority="high"></span></figure>
+  <figure class="tb-guide-art"><span class="tb-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="Two computers keeping one folder in step with circular arrows" class="tb-spot tb-spot-stations"><defs><pattern id="tbg-pc-u32" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".8" fill="var(--tb-grain)"/><circle cx="4.5" cy="4.5" r=".6" fill="var(--tb-grain)"/></pattern></defs><ellipse cx="320" cy="372" rx="290" ry="16" fill="var(--tb-shadow)"/><rect x="40" y="330" width="560" height="36" rx="8" fill="var(--tb-enamel2)"/><rect x="40" y="330" width="560" height="36" rx="8" fill="url(#tbg-pc-u32)"/><rect x="40" y="326" width="560" height="9" rx="4" fill="var(--tb-brass)"/><defs><path id="tbp-pc-u32" d="M150 200 C150 70 230 50 320 50 C410 50 490 70 490 200"/></defs>
+<path d="M150 200 C150 70 230 50 320 50 C410 50 490 70 490 200" fill="none" stroke="var(--tb-glass)" stroke-width="30" stroke-linecap="round" opacity=".55"/>
+<path d="M150 200 C150 70 230 50 320 50 C410 50 490 70 490 200" fill="none" stroke="var(--tb-glass-soft)" stroke-width="26" stroke-linecap="round"/>
+<path d="M150 200 C150 70 230 50 320 50 C410 50 490 70 490 200" fill="none" stroke="var(--tb-glass-hi)" stroke-width="3" stroke-linecap="round" opacity=".75" transform="translate(0 -7.280000000000001)"/>
+<g transform="translate(320 50)"><g class="tb-capsule">
+<rect x="-26" y="-11" width="52" height="22" rx="11" fill="var(--tb-glass-soft)" stroke="var(--tb-glass)" stroke-width="2.4"/>
+<rect x="-16.1" y="-6" width="32.2" height="12" rx="3" fill="var(--tb-coral)" opacity=".9"/>
+<path d="M-12.100000000000001 -2h24.200000000000003" stroke="var(--tb-cream)" stroke-width="2" opacity=".6"/>
+<path d="M-26 0a11 11 0 0 1 11 -11h4v22h-4a11 11 0 0 1 -11 -11Z" fill="var(--tb-brass)"/>
+<path d="M26 0a11 11 0 0 0 -11 -11h-4v22h4a11 11 0 0 0 11 -11Z" fill="var(--tb-brass)"/>
+<path d="M-22 -4.95a7.699999999999999 7.699999999999999 0 0 1 6.6 -3.8499999999999996" stroke="var(--tb-brass-hi)" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+<path d="M-15 -8h30" stroke="var(--tb-glass-hi)" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+
+</g></g>
+<g transform="translate(206 84) rotate(-38)"><g class="tb-capsule">
+<rect x="-20" y="-9" width="40" height="18" rx="9" fill="var(--tb-glass-soft)" stroke="var(--tb-glass)" stroke-width="2.4"/>
+<rect x="-11.9" y="-4" width="23.8" height="8" rx="3" fill="var(--tb-coral)" opacity=".9"/>
+<path d="M-7.9 0h15.8" stroke="var(--tb-cream)" stroke-width="2" opacity=".6"/>
+<path d="M-20 0a9 9 0 0 1 9 -9h4v18h-4a9 9 0 0 1 -9 -9Z" fill="var(--tb-brass)"/>
+<path d="M20 0a9 9 0 0 0 -9 -9h-4v18h4a9 9 0 0 0 9 -9Z" fill="var(--tb-brass)"/>
+<path d="M-16 -4.05a6.3 6.3 0 0 1 5.3999999999999995 -3.15" stroke="var(--tb-brass-hi)" stroke-width="2" fill="none" stroke-linecap="round"/>
+<rect x="-5" y="-11" width="10" height="22" rx="2" fill="var(--tb-ink)"/><circle cx="0" cy="0" r="2.4" fill="var(--tb-lamp)"/>
+<path d="M-11 -6h22" stroke="var(--tb-glass-hi)" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+
+</g></g>
+<g transform="translate(150 330) scale(0.72)">
+<path d="M-120 0h240l-14 -18h-212Z" fill="var(--tb-enamel2)"/>
+<rect x="-112" y="-158" width="224" height="140" rx="10" fill="var(--tb-enamel)"/>
+<rect x="-102" y="-148" width="204" height="120" rx="5" fill="var(--tb-screen)"/>
+<rect x="-94" y="-140" width="96" height="10" rx="3" fill="var(--tb-screen-hi)"/>
+<rect x="-94" y="-122" width="188" height="26" rx="5" fill="var(--tb-screen-hi)"/>
+<rect x="-86" y="-114" width="28" height="10" rx="3" fill="var(--tb-coral)"/>
+<rect x="-52" y="-114" width="86" height="4" rx="2" fill="var(--tb-glass)" opacity=".9"/>
+<rect x="-52" y="-106" width="56" height="4" rx="2" fill="var(--tb-ink2)" opacity=".6"/>
+<rect x="-94" y="-88" width="188" height="8" rx="4" fill="var(--tb-screen-hi)"/>
+<rect x="-94" y="-88" width="124" height="8" rx="4" fill="var(--tb-glass)"/>
+<rect x="-94" y="-72" width="60" height="22" rx="4" fill="var(--tb-screen-hi)"/>
+<rect x="-28" y="-72" width="60" height="22" rx="4" fill="var(--tb-screen-hi)"/>
+<rect x="38" y="-72" width="56" height="22" rx="4" fill="var(--tb-screen-hi)"/>
+<path d="M-112 -18h224" stroke="var(--tb-brass)" stroke-width="3"/>
+<path d="M-20 -6h40" stroke="var(--tb-ink2)" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+</g><g transform="translate(490 330) scale(0.78)">
+<path d="M-70 0h140l-10 -14h-120Z" fill="var(--tb-enamel2)"/>
+<path d="M-14 -14h28l-6 -30h-16Z" fill="var(--tb-brass)"/>
+<rect x="-110" y="-176" width="220" height="134" rx="10" fill="var(--tb-enamel)"/>
+<rect x="-100" y="-166" width="200" height="114" rx="5" fill="var(--tb-screen)"/>
+<rect x="-92" y="-158" width="56" height="98" rx="4" fill="var(--tb-screen-hi)"/>
+<rect x="-28" y="-158" width="120" height="44" rx="4" fill="var(--tb-screen-hi)"/>
+<path d="M-20 -122l14 -18 10 12 8 -8 16 14Z" fill="var(--tb-glass)" opacity=".8"/>
+<rect x="-28" y="-106" width="120" height="6" rx="3" fill="var(--tb-glass)"/>
+<rect x="-28" y="-94" width="80" height="6" rx="3" fill="var(--tb-ink2)" opacity=".5"/>
+<rect x="-28" y="-80" width="44" height="16" rx="4" fill="var(--tb-coral)"/>
+</g></svg></span></figure>
 </header>
-<div class="guide-grid">
-  <aside class="guide-side" aria-label="On this page">
-    <div class="toc"><p class="toc-h">On this page</p><ol><li><a href="#how-folder-sync-works">How folder sync works</a></li><li><a href="#the-three-sync-modes">The three sync modes</a></li><li><a href="#the-plan-you-approve-first">The plan you approve first</a></li><li><a href="#how-conflicts-are-handled">How conflicts are handled</a></li><li><a href="#safety-around-paths-and-file-names">Safety around paths and file names</a></li><li><a href="#which-browsers-and-setups-work-best">Which browsers and setups work best</a></li><li><a href="#sync-or-a-one-time-folder-transfer">Sync or a one time folder transfer?</a></li><li><a href="#when-filefinch-is-not-the-right-tool">When filefinch is not the right tool</a></li><li><a href="#steps">Step by step</a></li><li><a href="#faq">Questions people ask</a></li></ol></div>
-    <div class="try-card"><img src="../../assets/art/finn-head-dark.svg" width="96" height="83" alt="" loading="lazy"><p class="try-h">Try it now</p><p>Open filefinch on two devices, scan the QR code or type the 6 words, and the files fly straight across. Free, no account.</p><a class="btn btn-primary btn-sm" href="../../app/">Start sending</a><a class="btn btn-ghost btn-sm" href="../../#how">How it works</a></div>
+<div class="tb-guide-grid">
+  <aside class="tb-guide-side" aria-label="On this page">
+    <div class="tb-toc"><p class="tb-toc-h">On this page</p><ol><li><a href="#how-folder-sync-works">How folder sync works</a></li><li><a href="#the-three-sync-modes">The three sync modes</a></li><li><a href="#the-plan-you-approve-first">The plan you approve first</a></li><li><a href="#how-conflicts-are-handled">How conflicts are handled</a></li><li><a href="#safety-around-paths-and-file-names">Safety around paths and file names</a></li><li><a href="#which-browsers-and-setups-work-best">Which browsers and setups work best</a></li><li><a href="#sync-or-a-one-time-folder-transfer">Sync or a one time folder transfer?</a></li><li><a href="#when-filefinch-is-not-the-right-tool">When filefinch is not the right tool</a></li><li><a href="#steps">Step by step</a></li><li><a href="#faq">Questions people ask</a></li></ol></div>
+    <div class="tb-try"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 250" width="240" height="250" aria-hidden="true" class="tb-finn-svg"><g class="tb-finn">
+<ellipse cx="120" cy="238" rx="66" ry="8" fill="var(--tb-shadow)"/>
+<path d="M98 214v20M92 236h12M140 214v20M134 236h12" stroke="var(--tb-beak)" stroke-width="5" stroke-linecap="round"/>
+<path d="M58 150c-22 4-40 14-52 26 14 2 26 0 36-4-8 10-12 20-12 30 18-8 32-22 40-38Z" fill="var(--tb-coral2)"/>
+<path d="M120 96c44 0 72 30 72 68s-30 58-72 58-72-22-72-58 28-68 72-68Z" fill="var(--tb-coral)"/>
+<path d="M140 120c30 6 44 30 40 56-4 26-24 40-48 42-22-6-30-28-28-52 2-24 14-42 36-46Z" fill="var(--tb-cream)"/>
+<path d="M96 132l34 18v54l-34-14Z" fill="var(--tb-enamel2)"/>
+<path d="M96 132l34 18" stroke="var(--tb-brass)" stroke-width="3"/>
+<circle cx="112" cy="158" r="3" fill="var(--tb-brass)"/>
+<circle cx="112" cy="174" r="3" fill="var(--tb-brass)"/>
+<path d="M120 22c38 0 62 26 62 58s-26 54-62 54-62-22-62-54 24-58 62-58Z" fill="var(--tb-coral)"/>
+<path d="M150 46c18 6 28 22 28 38" stroke="var(--tb-coral2)" stroke-width="4" fill="none" stroke-linecap="round" opacity=".5"/>
+<path d="M76 34c2-14 20-24 44-24s42 10 44 24l-4 14H80Z" fill="var(--tb-enamel)"/>
+<path d="M78 46h84" stroke="var(--tb-brass)" stroke-width="6" stroke-linecap="round"/>
+<rect x="112" y="20" width="16" height="14" rx="3" fill="var(--tb-brass)"/>
+<path d="M115 27h10" stroke="var(--tb-brass-hi)" stroke-width="2"/>
+<path d="M162 44c14-2 26 2 32 10-10 4-22 4-32 0Z" fill="var(--tb-enamel2)"/>
+<circle cx="142" cy="78" r="9" fill="#1c2427"/>
+<circle cx="145" cy="75" r="3" fill="#fff"/>
+<path d="M130 64c6-4 14-4 20 0" stroke="#1c2427" stroke-width="3" stroke-linecap="round" fill="none"/>
+<path d="M166 84c14 0 26 6 30 14-8 6-20 8-30 6Z" fill="var(--tb-beak)"/>
+<path d="M166 94h26" stroke="var(--tb-brass2)" stroke-width="2"/>
+<circle cx="150" cy="100" r="7" fill="var(--tb-coral2)" opacity=".45"/>
+<path d="M70 150c10-24 34-34 56-28 18 6 26 24 20 40-14 12-40 12-60 4-12-4-18-8-16-16Z" fill="var(--tb-coral2)"/>
+<g transform="translate(150 150) rotate(-8)"><rect x="0" y="0" width="58" height="40" rx="3" fill="var(--tb-card)" stroke="var(--tb-ink2)" stroke-width="1.5"/><path d="M0 8h58" stroke="var(--tb-coral)" stroke-width="3"/><rect x="6" y="14" width="40" height="3" rx="1.5" fill="var(--tb-ink2)" opacity=".6"/><rect x="6" y="22" width="30" height="3" rx="1.5" fill="var(--tb-ink2)" opacity=".6"/><rect x="6" y="30" width="36" height="3" rx="1.5" fill="var(--tb-ink2)" opacity=".6"/><circle cx="6" cy="37" r="1.4" fill="var(--tb-ink2)"/><circle cx="15.2" cy="37" r="1.4" fill="var(--tb-ink2)"/><circle cx="24.4" cy="37" r="1.4" fill="var(--tb-ink2)"/><circle cx="33.599999999999994" cy="37" r="1.4" fill="var(--tb-ink2)"/><circle cx="42.8" cy="37" r="1.4" fill="var(--tb-ink2)"/><circle cx="52" cy="37" r="1.4" fill="var(--tb-ink2)"/></g>
+</g></svg><p class="tb-try-h">Try it now</p><p>Open filefinch on two devices, scan the QR code or type the six words, and the files go straight across. Free, no account.</p><a class="tb-btn tb-btn-coral tb-btn-sm" href="../../app/"><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-send"/></svg><span>Start sending</span></a><a class="tb-btn tb-btn-line tb-btn-sm" href="../../#how"><span>How it works</span></a></div>
   </aside>
-  <article class="prose" id="article">
+  <article class="prose tb-prose" id="article">
 <p>Keeping one folder identical on two computers usually means paying for cloud storage, installing a sync client on both machines and trusting a company with a copy of everything inside. If all you really want is your work laptop and your desktop to agree on a project folder, there is a simpler route: compare the two folders directly and send only the differences.</p>
 <p>filefinch does that in the browser, for free, with no account. You pick the folder on each computer, choose a direction, review a plan of exactly what will change, and approve it. The files go straight from one machine to the other.</p>
 <section id="how-folder-sync-works" class="prose-sec"><h2>How folder sync works</h2>
@@ -277,35 +370,178 @@
 <p>It is also not a backup. Sync faithfully copies mistakes and deletes along with good changes. Keep a separate backup of anything important, ideally on a disk that is not part of the sync.</p>
 <p>For two computers you own, a project folder you care about and a preference for keeping files off other people's servers, a direct sync is a clean fit. Open <a href="../../app/">filefinch</a> on both machines and run your first plan. You can read more about how your data stays on your devices in the <a href="../../#privacy">privacy section</a>.</p>
 </section>
-    <section id="steps" class="prose-sec steps-sec"><h2>Step by step</h2><ol class="steps"><li id="step-1"><span class="step-n">1</span><div><h3>Connect the two computers</h3><p>Open filefinch on both computers. Tap Show pairing code on one and type the 6 words or scan the QR code on the other. If the network blocks the public relays, use Connect with no relays (advanced) under Options instead.</p></div></li><li id="step-2"><span class="step-n">2</span><div><h3>Choose the folder on each side</h3><p>Pick the folder you want to keep in step on each computer. A desktop browser that can write into a chosen folder works best.</p></div></li><li id="step-3"><span class="step-n">3</span><div><h3>Pick a sync mode</h3><p>Choose two way to merge changes from both sides, push to copy this side over, or pull to bring the other side here.</p></div></li><li id="step-4"><span class="step-n">4</span><div><h3>Review the plan</h3><p>filefinch lists every copy, update, delete and conflict it intends to make. Nothing is written until you approve it.</p></div></li><li id="step-5"><span class="step-n">5</span><div><h3>Approve and run</h3><p>Approve the plan and let it finish. Next time, only files that changed since the last sync are sent.</p></div></li></ol></section>
-    <section id="faq" class="prose-sec"><h2>Questions people ask</h2><div class="faq"><details><summary>Can I sync folders between two computers without the cloud?</summary><p>Yes. filefinch connects the two computers directly in the browser and compares the chosen folders, then sends only what is needed. Only the short pairing handshake passes, encrypted, through public relays that cannot read it, and your files go device to device.</p></details><details><summary>What happens if the same file changed on both computers?</summary><p>That is a conflict. filefinch keeps both versions as separate copies instead of overwriting one with the other, so you can decide which to keep.</p></details><details><summary>Does filefinch sync automatically in the background?</summary><p>No. A sync runs when both computers are online with filefinch open and you approve the plan. It is a deliberate, on demand sync rather than a background service.</p></details><details><summary>Can a sync delete files?</summary><p>It can, if a file was removed on one side and the mode calls for mirroring that. Deletes are listed in the plan before anything happens, so review them carefully before you approve.</p></details><details><summary>Does folder sync work between Windows and Mac?</summary><p>Yes, filefinch works across operating systems. File names that one system refuses are cleaned up, and paths from the other computer are checked so nothing can be written outside the folder you chose.</p></details></div></section>
+    <section id="steps" class="prose-sec tb-steps-sec"><h2>Step by step</h2><ol class="tb-gsteps"><li id="step-1"><span class="tb-stop" aria-hidden="true">1</span><div><h3>Connect the two computers</h3><p>Open filefinch on both computers. Tap Show pairing code on one and type the 6 words or scan the QR code on the other. If the network blocks the public relays, use Connect with no relays (advanced) under Options instead.</p></div></li><li id="step-2"><span class="tb-stop" aria-hidden="true">2</span><div><h3>Choose the folder on each side</h3><p>Pick the folder you want to keep in step on each computer. A desktop browser that can write into a chosen folder works best.</p></div></li><li id="step-3"><span class="tb-stop" aria-hidden="true">3</span><div><h3>Pick a sync mode</h3><p>Choose two way to merge changes from both sides, push to copy this side over, or pull to bring the other side here.</p></div></li><li id="step-4"><span class="tb-stop" aria-hidden="true">4</span><div><h3>Review the plan</h3><p>filefinch lists every copy, update, delete and conflict it intends to make. Nothing is written until you approve it.</p></div></li><li id="step-5"><span class="tb-stop" aria-hidden="true">5</span><div><h3>Approve and run</h3><p>Approve the plan and let it finish. Next time, only files that changed since the last sync are sent.</p></div></li></ol></section>
+    <section id="faq" class="prose-sec"><h2>Questions people ask</h2><div class="tb-drawers"><div class="tb-drawer" v-data="{ o: false }" :class="o ? 'is-open' : ''"><h3><button type="button" id="gq0" aria-controls="ga0" :aria-expanded="o ? 'true' : 'false'" aria-expanded="false" @click="o = !o"><span class="tb-drawer-cap" aria-hidden="true"></span><span class="tb-drawer-q">Can I sync folders between two computers without the cloud?</span><svg class="tb-ic tb-chev" aria-hidden="true" focusable="false"><use href="#g-chevron-down"/></svg></button></h3><div class="tb-drawer-body" id="ga0" role="region" aria-labelledby="gq0"><p>Yes. filefinch connects the two computers directly in the browser and compares the chosen folders, then sends only what is needed. Only the short pairing handshake passes, encrypted, through public relays that cannot read it, and your files go device to device.</p></div></div><div class="tb-drawer" v-data="{ o: false }" :class="o ? 'is-open' : ''"><h3><button type="button" id="gq1" aria-controls="ga1" :aria-expanded="o ? 'true' : 'false'" aria-expanded="false" @click="o = !o"><span class="tb-drawer-cap" aria-hidden="true"></span><span class="tb-drawer-q">What happens if the same file changed on both computers?</span><svg class="tb-ic tb-chev" aria-hidden="true" focusable="false"><use href="#g-chevron-down"/></svg></button></h3><div class="tb-drawer-body" id="ga1" role="region" aria-labelledby="gq1"><p>That is a conflict. filefinch keeps both versions as separate copies instead of overwriting one with the other, so you can decide which to keep.</p></div></div><div class="tb-drawer" v-data="{ o: false }" :class="o ? 'is-open' : ''"><h3><button type="button" id="gq2" aria-controls="ga2" :aria-expanded="o ? 'true' : 'false'" aria-expanded="false" @click="o = !o"><span class="tb-drawer-cap" aria-hidden="true"></span><span class="tb-drawer-q">Does filefinch sync automatically in the background?</span><svg class="tb-ic tb-chev" aria-hidden="true" focusable="false"><use href="#g-chevron-down"/></svg></button></h3><div class="tb-drawer-body" id="ga2" role="region" aria-labelledby="gq2"><p>No. A sync runs when both computers are online with filefinch open and you approve the plan. It is a deliberate, on demand sync rather than a background service.</p></div></div><div class="tb-drawer" v-data="{ o: false }" :class="o ? 'is-open' : ''"><h3><button type="button" id="gq3" aria-controls="ga3" :aria-expanded="o ? 'true' : 'false'" aria-expanded="false" @click="o = !o"><span class="tb-drawer-cap" aria-hidden="true"></span><span class="tb-drawer-q">Can a sync delete files?</span><svg class="tb-ic tb-chev" aria-hidden="true" focusable="false"><use href="#g-chevron-down"/></svg></button></h3><div class="tb-drawer-body" id="ga3" role="region" aria-labelledby="gq3"><p>It can, if a file was removed on one side and the mode calls for mirroring that. Deletes are listed in the plan before anything happens, so review them carefully before you approve.</p></div></div><div class="tb-drawer" v-data="{ o: false }" :class="o ? 'is-open' : ''"><h3><button type="button" id="gq4" aria-controls="ga4" :aria-expanded="o ? 'true' : 'false'" aria-expanded="false" @click="o = !o"><span class="tb-drawer-cap" aria-hidden="true"></span><span class="tb-drawer-q">Does folder sync work between Windows and Mac?</span><svg class="tb-ic tb-chev" aria-hidden="true" focusable="false"><use href="#g-chevron-down"/></svg></button></h3><div class="tb-drawer-body" id="ga4" role="region" aria-labelledby="gq4"><p>Yes, filefinch works across operating systems. File names that one system refuses are cleaned up, and paths from the other computer are checked so nothing can be written outside the folder you chose.</p></div></div></div></section>
   </article>
 </div>
-<section class="related" aria-labelledby="related-h"><h2 id="related-h">Keep reading</h2><div class="cards"><a class="gcard" href="../../guides/send-a-whole-folder/"><span class="art "><img class="art-l" src="../../assets/art/folder-flock.svg" width="640" height="400" alt="" loading="lazy" decoding="async"><img class="art-d" src="../../assets/art/folder-flock-dark.svg" width="640" height="400" alt="" aria-hidden="true" loading="lazy" decoding="async"></span><span class="gcard-k">Folders</span><span class="gcard-t">Send a whole folder, subfolders and all</span><span class="gcard-more">Read the guide <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></a><a class="gcard" href="../../guides/is-webrtc-file-sharing-safe/"><span class="art "><img class="art-l" src="../../assets/art/fingerprint-match.svg" width="640" height="400" alt="" loading="lazy" decoding="async"><img class="art-d" src="../../assets/art/fingerprint-match-dark.svg" width="640" height="400" alt="" aria-hidden="true" loading="lazy" decoding="async"></span><span class="gcard-k">Security</span><span class="gcard-t">What a filefinch transfer protects, and what it does not</span><span class="gcard-more">Read the guide <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></a></div></section>
+<section class="tb-related" aria-labelledby="related-h"><h2 id="related-h">Keep reading</h2><div class="tb-dockets"><a class="tb-docket" href="../../guides/send-a-whole-folder/"><span class="tb-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" aria-hidden="true" class="tb-spot tb-spot-rack"><defs><pattern id="tbg-rack-u33" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".8" fill="var(--tb-grain)"/><circle cx="4.5" cy="4.5" r=".6" fill="var(--tb-grain)"/></pattern></defs><ellipse cx="320" cy="372" rx="290" ry="16" fill="var(--tb-shadow)"/><rect x="40" y="330" width="560" height="36" rx="8" fill="var(--tb-enamel2)"/><rect x="40" y="330" width="560" height="36" rx="8" fill="url(#tbg-rack-u33)"/><rect x="40" y="326" width="560" height="9" rx="4" fill="var(--tb-brass)"/>
+<rect x="60" y="60" width="520" height="250" rx="14" fill="var(--tb-enamel)"/>
+<rect x="60" y="60" width="520" height="18" rx="9" fill="var(--tb-brass)"/>
+<rect x="80" y="40" width="200" height="34" rx="6" fill="var(--tb-card)" stroke="var(--tb-brass)" stroke-width="3"/>
+<path d="M96 52h40l8 8h120" stroke="var(--tb-coral2)" stroke-width="4" fill="none" stroke-linecap="round"/>
+<g transform="translate(100 150)"><rect x="-30" y="-46" width="60" height="92" rx="8" fill="var(--tb-enamel2)"/><g transform="rotate(-90)"><g class="tb-capsule">
+<rect x="-35" y="-14" width="70" height="28" rx="14" fill="var(--tb-glass-soft)" stroke="var(--tb-glass)" stroke-width="2.4"/>
+<rect x="-22.4" y="-9" width="44.8" height="18" rx="3" fill="var(--tb-coral)" opacity=".9"/>
+<path d="M-18.4 -5h36.8" stroke="var(--tb-cream)" stroke-width="2" opacity=".6"/>
+<path d="M-35 0a14 14 0 0 1 14 -14h4v28h-4a14 14 0 0 1 -14 -14Z" fill="var(--tb-brass)"/>
+<path d="M35 0a14 14 0 0 0 -14 -14h-4v28h4a14 14 0 0 0 14 -14Z" fill="var(--tb-brass)"/>
+<path d="M-31 -6.3a9.799999999999999 9.799999999999999 0 0 1 8.4 -4.8999999999999995" stroke="var(--tb-brass-hi)" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+<path d="M-21 -11h42" stroke="var(--tb-glass-hi)" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+
+</g></g></g><g transform="translate(188 150)"><rect x="-30" y="-46" width="60" height="92" rx="8" fill="var(--tb-enamel2)"/><g transform="rotate(-90)"><g class="tb-capsule">
+<rect x="-35" y="-14" width="70" height="28" rx="14" fill="var(--tb-glass-soft)" stroke="var(--tb-glass)" stroke-width="2.4"/>
+<rect x="-22.4" y="-9" width="44.8" height="18" rx="3" fill="var(--tb-coral)" opacity=".9"/>
+<path d="M-18.4 -5h36.8" stroke="var(--tb-cream)" stroke-width="2" opacity=".6"/>
+<path d="M-35 0a14 14 0 0 1 14 -14h4v28h-4a14 14 0 0 1 -14 -14Z" fill="var(--tb-brass)"/>
+<path d="M35 0a14 14 0 0 0 -14 -14h-4v28h4a14 14 0 0 0 14 -14Z" fill="var(--tb-brass)"/>
+<path d="M-31 -6.3a9.799999999999999 9.799999999999999 0 0 1 8.4 -4.8999999999999995" stroke="var(--tb-brass-hi)" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+<path d="M-21 -11h42" stroke="var(--tb-glass-hi)" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+
+</g></g></g><g transform="translate(276 150)"><rect x="-30" y="-46" width="60" height="92" rx="8" fill="var(--tb-enamel2)"/><g transform="rotate(-90)"><g class="tb-capsule">
+<rect x="-35" y="-14" width="70" height="28" rx="14" fill="var(--tb-glass-soft)" stroke="var(--tb-glass)" stroke-width="2.4"/>
+<rect x="-22.4" y="-9" width="44.8" height="18" rx="3" fill="var(--tb-coral)" opacity=".9"/>
+<path d="M-18.4 -5h36.8" stroke="var(--tb-cream)" stroke-width="2" opacity=".6"/>
+<path d="M-35 0a14 14 0 0 1 14 -14h4v28h-4a14 14 0 0 1 -14 -14Z" fill="var(--tb-brass)"/>
+<path d="M35 0a14 14 0 0 0 -14 -14h-4v28h4a14 14 0 0 0 14 -14Z" fill="var(--tb-brass)"/>
+<path d="M-31 -6.3a9.799999999999999 9.799999999999999 0 0 1 8.4 -4.8999999999999995" stroke="var(--tb-brass-hi)" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+<path d="M-21 -11h42" stroke="var(--tb-glass-hi)" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+
+</g></g></g><g transform="translate(364 150)"><rect x="-30" y="-46" width="60" height="92" rx="8" fill="var(--tb-enamel2)"/><g transform="rotate(-90)"><g class="tb-capsule">
+<rect x="-35" y="-14" width="70" height="28" rx="14" fill="var(--tb-glass-soft)" stroke="var(--tb-glass)" stroke-width="2.4"/>
+<rect x="-22.4" y="-9" width="44.8" height="18" rx="3" fill="var(--tb-coral)" opacity=".9"/>
+<path d="M-18.4 -5h36.8" stroke="var(--tb-cream)" stroke-width="2" opacity=".6"/>
+<path d="M-35 0a14 14 0 0 1 14 -14h4v28h-4a14 14 0 0 1 -14 -14Z" fill="var(--tb-brass)"/>
+<path d="M35 0a14 14 0 0 0 -14 -14h-4v28h4a14 14 0 0 0 14 -14Z" fill="var(--tb-brass)"/>
+<path d="M-31 -6.3a9.799999999999999 9.799999999999999 0 0 1 8.4 -4.8999999999999995" stroke="var(--tb-brass-hi)" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+<path d="M-21 -11h42" stroke="var(--tb-glass-hi)" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+
+</g></g></g><g transform="translate(452 150)"><rect x="-30" y="-46" width="60" height="92" rx="8" fill="var(--tb-enamel2)"/><g transform="rotate(-90)"><g class="tb-capsule">
+<rect x="-35" y="-14" width="70" height="28" rx="14" fill="var(--tb-glass-soft)" stroke="var(--tb-glass)" stroke-width="2.4"/>
+<rect x="-22.4" y="-9" width="44.8" height="18" rx="3" fill="var(--tb-coral)" opacity=".9"/>
+<path d="M-18.4 -5h36.8" stroke="var(--tb-cream)" stroke-width="2" opacity=".6"/>
+<path d="M-35 0a14 14 0 0 1 14 -14h4v28h-4a14 14 0 0 1 -14 -14Z" fill="var(--tb-brass)"/>
+<path d="M35 0a14 14 0 0 0 -14 -14h-4v28h4a14 14 0 0 0 14 -14Z" fill="var(--tb-brass)"/>
+<path d="M-31 -6.3a9.799999999999999 9.799999999999999 0 0 1 8.4 -4.8999999999999995" stroke="var(--tb-brass-hi)" stroke-width="2" fill="none" stroke-linecap="round"/>
+<rect x="-5" y="-16" width="10" height="32" rx="2" fill="var(--tb-ink)"/><circle cx="0" cy="0" r="2.4" fill="var(--tb-lamp)"/>
+<path d="M-21 -11h42" stroke="var(--tb-glass-hi)" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+
+</g></g></g><g transform="translate(540 150)"><rect x="-30" y="-46" width="60" height="92" rx="8" fill="var(--tb-enamel2)"/><g transform="rotate(-90)"><g class="tb-capsule">
+<rect x="-35" y="-14" width="70" height="28" rx="14" fill="var(--tb-glass-soft)" stroke="var(--tb-glass)" stroke-width="2.4"/>
+<rect x="-22.4" y="-9" width="44.8" height="18" rx="3" fill="var(--tb-coral)" opacity=".9"/>
+<path d="M-18.4 -5h36.8" stroke="var(--tb-cream)" stroke-width="2" opacity=".6"/>
+<path d="M-35 0a14 14 0 0 1 14 -14h4v28h-4a14 14 0 0 1 -14 -14Z" fill="var(--tb-brass)"/>
+<path d="M35 0a14 14 0 0 0 -14 -14h-4v28h4a14 14 0 0 0 14 -14Z" fill="var(--tb-brass)"/>
+<path d="M-31 -6.3a9.799999999999999 9.799999999999999 0 0 1 8.4 -4.8999999999999995" stroke="var(--tb-brass-hi)" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+<path d="M-21 -11h42" stroke="var(--tb-glass-hi)" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+
+</g></g></g><g transform="translate(100 250)"><rect x="-30" y="-46" width="60" height="92" rx="8" fill="var(--tb-enamel2)"/><g transform="rotate(-90)"><g class="tb-capsule">
+<rect x="-35" y="-14" width="70" height="28" rx="14" fill="var(--tb-glass-soft)" stroke="var(--tb-glass)" stroke-width="2.4"/>
+<rect x="-22.4" y="-9" width="44.8" height="18" rx="3" fill="var(--tb-coral)" opacity=".9"/>
+<path d="M-18.4 -5h36.8" stroke="var(--tb-cream)" stroke-width="2" opacity=".6"/>
+<path d="M-35 0a14 14 0 0 1 14 -14h4v28h-4a14 14 0 0 1 -14 -14Z" fill="var(--tb-brass)"/>
+<path d="M35 0a14 14 0 0 0 -14 -14h-4v28h4a14 14 0 0 0 14 -14Z" fill="var(--tb-brass)"/>
+<path d="M-31 -6.3a9.799999999999999 9.799999999999999 0 0 1 8.4 -4.8999999999999995" stroke="var(--tb-brass-hi)" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+<path d="M-21 -11h42" stroke="var(--tb-glass-hi)" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+
+</g></g></g><g transform="translate(188 250)"><rect x="-30" y="-46" width="60" height="92" rx="8" fill="var(--tb-enamel2)"/><g transform="rotate(-90)"><g class="tb-capsule">
+<rect x="-35" y="-14" width="70" height="28" rx="14" fill="var(--tb-glass-soft)" stroke="var(--tb-glass)" stroke-width="2.4"/>
+<rect x="-22.4" y="-9" width="44.8" height="18" rx="3" fill="var(--tb-coral)" opacity=".9"/>
+<path d="M-18.4 -5h36.8" stroke="var(--tb-cream)" stroke-width="2" opacity=".6"/>
+<path d="M-35 0a14 14 0 0 1 14 -14h4v28h-4a14 14 0 0 1 -14 -14Z" fill="var(--tb-brass)"/>
+<path d="M35 0a14 14 0 0 0 -14 -14h-4v28h4a14 14 0 0 0 14 -14Z" fill="var(--tb-brass)"/>
+<path d="M-31 -6.3a9.799999999999999 9.799999999999999 0 0 1 8.4 -4.8999999999999995" stroke="var(--tb-brass-hi)" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+<path d="M-21 -11h42" stroke="var(--tb-glass-hi)" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+
+</g></g></g><g transform="translate(276 250)"><rect x="-30" y="-46" width="60" height="92" rx="8" fill="var(--tb-enamel2)"/><g transform="rotate(-90)"><g class="tb-capsule">
+<rect x="-35" y="-14" width="70" height="28" rx="14" fill="var(--tb-glass-soft)" stroke="var(--tb-glass)" stroke-width="2.4"/>
+<rect x="-22.4" y="-9" width="44.8" height="18" rx="3" fill="var(--tb-coral)" opacity=".9"/>
+<path d="M-18.4 -5h36.8" stroke="var(--tb-cream)" stroke-width="2" opacity=".6"/>
+<path d="M-35 0a14 14 0 0 1 14 -14h4v28h-4a14 14 0 0 1 -14 -14Z" fill="var(--tb-brass)"/>
+<path d="M35 0a14 14 0 0 0 -14 -14h-4v28h4a14 14 0 0 0 14 -14Z" fill="var(--tb-brass)"/>
+<path d="M-31 -6.3a9.799999999999999 9.799999999999999 0 0 1 8.4 -4.8999999999999995" stroke="var(--tb-brass-hi)" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+<path d="M-21 -11h42" stroke="var(--tb-glass-hi)" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+
+</g></g></g><g transform="translate(364 250)"><rect x="-30" y="-46" width="60" height="92" rx="8" fill="var(--tb-enamel2)"/><g transform="rotate(-90)"><g class="tb-capsule">
+<rect x="-35" y="-14" width="70" height="28" rx="14" fill="var(--tb-glass-soft)" stroke="var(--tb-glass)" stroke-width="2.4"/>
+<rect x="-22.4" y="-9" width="44.8" height="18" rx="3" fill="var(--tb-coral)" opacity=".9"/>
+<path d="M-18.4 -5h36.8" stroke="var(--tb-cream)" stroke-width="2" opacity=".6"/>
+<path d="M-35 0a14 14 0 0 1 14 -14h4v28h-4a14 14 0 0 1 -14 -14Z" fill="var(--tb-brass)"/>
+<path d="M35 0a14 14 0 0 0 -14 -14h-4v28h4a14 14 0 0 0 14 -14Z" fill="var(--tb-brass)"/>
+<path d="M-31 -6.3a9.799999999999999 9.799999999999999 0 0 1 8.4 -4.8999999999999995" stroke="var(--tb-brass-hi)" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+<path d="M-21 -11h42" stroke="var(--tb-glass-hi)" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+
+</g></g></g><g transform="translate(452 250)"><rect x="-30" y="-46" width="60" height="92" rx="8" fill="var(--tb-enamel2)"/><g transform="rotate(-90)"><g class="tb-capsule">
+<rect x="-35" y="-14" width="70" height="28" rx="14" fill="var(--tb-glass-soft)" stroke="var(--tb-glass)" stroke-width="2.4"/>
+<rect x="-22.4" y="-9" width="44.8" height="18" rx="3" fill="var(--tb-coral)" opacity=".9"/>
+<path d="M-18.4 -5h36.8" stroke="var(--tb-cream)" stroke-width="2" opacity=".6"/>
+<path d="M-35 0a14 14 0 0 1 14 -14h4v28h-4a14 14 0 0 1 -14 -14Z" fill="var(--tb-brass)"/>
+<path d="M35 0a14 14 0 0 0 -14 -14h-4v28h4a14 14 0 0 0 14 -14Z" fill="var(--tb-brass)"/>
+<path d="M-31 -6.3a9.799999999999999 9.799999999999999 0 0 1 8.4 -4.8999999999999995" stroke="var(--tb-brass-hi)" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+<path d="M-21 -11h42" stroke="var(--tb-glass-hi)" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+
+</g></g></g><g transform="translate(540 250)"><rect x="-30" y="-46" width="60" height="92" rx="8" fill="var(--tb-enamel2)"/><g transform="rotate(-90)"><g class="tb-capsule">
+<rect x="-35" y="-14" width="70" height="28" rx="14" fill="var(--tb-glass-soft)" stroke="var(--tb-glass)" stroke-width="2.4"/>
+<rect x="-22.4" y="-9" width="44.8" height="18" rx="3" fill="var(--tb-coral)" opacity=".9"/>
+<path d="M-18.4 -5h36.8" stroke="var(--tb-cream)" stroke-width="2" opacity=".6"/>
+<path d="M-35 0a14 14 0 0 1 14 -14h4v28h-4a14 14 0 0 1 -14 -14Z" fill="var(--tb-brass)"/>
+<path d="M35 0a14 14 0 0 0 -14 -14h-4v28h4a14 14 0 0 0 14 -14Z" fill="var(--tb-brass)"/>
+<path d="M-31 -6.3a9.799999999999999 9.799999999999999 0 0 1 8.4 -4.8999999999999995" stroke="var(--tb-brass-hi)" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+<path d="M-21 -11h42" stroke="var(--tb-glass-hi)" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+
+</g></g></g>
+<circle cx="80" cy="290" r="4" fill="var(--tb-brass)"/><circle cx="78.8" cy="288.8" r="1.6" fill="var(--tb-brass-hi)"/><circle cx="560" cy="290" r="4" fill="var(--tb-brass)"/><circle cx="558.8" cy="288.8" r="1.6" fill="var(--tb-brass-hi)"/></svg></span><span class="tb-docket-k">Folders</span><span class="tb-docket-t">Send a whole folder, subfolders and all</span><span class="tb-docket-more">Read the guide <svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-arrow-right"/></svg></span></a><a class="tb-docket" href="../../guides/is-webrtc-file-sharing-safe/"><span class="tb-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" aria-hidden="true" class="tb-spot tb-spot-sealed"><defs><pattern id="tbg-sealed-u34" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".8" fill="var(--tb-grain)"/><circle cx="4.5" cy="4.5" r=".6" fill="var(--tb-grain)"/></pattern></defs><ellipse cx="320" cy="372" rx="290" ry="16" fill="var(--tb-shadow)"/><rect x="40" y="330" width="560" height="36" rx="8" fill="var(--tb-enamel2)"/><rect x="40" y="330" width="560" height="36" rx="8" fill="url(#tbg-sealed-u34)"/><rect x="40" y="326" width="560" height="9" rx="4" fill="var(--tb-brass)"/>
+<g transform="translate(320 200) rotate(-6)">
+<rect x="-210" y="-70" width="420" height="140" rx="70" fill="var(--tb-glass-soft)" stroke="var(--tb-glass)" stroke-width="5"/>
+<rect x="-150" y="-46" width="300" height="92" rx="10" fill="var(--tb-coral)"/>
+<rect x="-136" y="-34" width="120" height="68" rx="6" fill="var(--tb-cream)"/>
+<path d="M-124 -16h96M-124 0h80M-124 16h88" stroke="var(--tb-ink2)" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+<rect x="0" y="-34" width="56" height="68" rx="6" fill="var(--tb-cream)" opacity=".9"/><path d="M8 20l14 -22 10 14 6 -8 12 16Z" fill="var(--tb-glass)"/>
+<rect x="70" y="-34" width="66" height="68" rx="6" fill="var(--tb-cream)" opacity=".9"/><path d="M84 -20h38M84 -6h30" stroke="var(--tb-coral2)" stroke-width="5" stroke-linecap="round"/>
+<path d="M-210 0a70 70 0 0 1 70 -70h14v140h-14a70 70 0 0 1 -70 -70Z" fill="var(--tb-brass)"/>
+<path d="M210 0a70 70 0 0 0 -70 -70h-14v140h14a70 70 0 0 0 70 -70Z" fill="var(--tb-brass)"/>
+<path d="M-190 -30a50 50 0 0 1 30 -26" stroke="var(--tb-brass-hi)" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M-140 -62h280" stroke="var(--tb-glass-hi)" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+<rect x="-24" y="-82" width="48" height="164" rx="8" fill="var(--tb-ink)"/>
+<path d="M-24 -50h48M-24 50h48" stroke="var(--tb-brass)" stroke-width="3"/>
+<g transform="translate(0 0)"><rect x="-15" y="-10" width="30" height="24" rx="4" fill="var(--tb-lamp)"/><path d="M-9 -10v-8a9 9 0 0 1 18 0v8" stroke="var(--tb-lamp)" stroke-width="5" fill="none"/><circle cx="0" cy="2" r="3.5" fill="var(--tb-ink)"/></g>
+</g>
+<g transform="translate(110 96)"><circle r="34" fill="var(--tb-card)" stroke="var(--tb-brass)" stroke-width="4"/><rect x="-13" y="-6" width="26" height="22" rx="4" fill="var(--tb-glass)"/><path d="M-8 -6v-6a8 8 0 0 1 16 0v6" stroke="var(--tb-glass)" stroke-width="4.5" fill="none"/><text y="30" dy="22" text-anchor="middle" font-family="'Michroma', sans-serif" font-size="11" fill="var(--tb-ink2)">DTLS</text></g>
+<g transform="translate(540 300)"><circle r="30" fill="var(--tb-card)" stroke="var(--tb-brass)" stroke-width="4"/><path d="M-12 4a12 12 0 1 1 10 -12l14 0 0 8-4 0 0 6-6 0 0 -6" fill="none" stroke="var(--tb-coral2)" stroke-width="4" stroke-linejoin="round"/></g></svg></span><span class="tb-docket-k">Security</span><span class="tb-docket-t">What a filefinch transfer protects, and what it does not</span><span class="tb-docket-more">Read the guide <svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-arrow-right"/></svg></span></a></div></section>
 </div>
 </main>
-<footer class="foot">
-  <div class="foot-in">
-    <div class="foot-brand">
-      <a class="brand" href="../../"><img src="../../favicon.svg" width="28" height="28" alt=""><span class="brand-word">filefinch</span></a>
+<footer class="tb-foot">
+  <div class="tb-foot-in">
+    <div class="tb-foot-brand">
+      <a class="tb-brand" href="../../"><img src="../../favicon.svg" width="34" height="34" alt=""><span>filefinch</span></a>
       <p>Send files and whole folders straight between your own devices. Peer to peer in the browser: no server of ours, no account, nothing stored online.</p>
-      <p class="foot-made">Made by <strong>Alexandre Kohler</strong> (<a href="https://github.com/kwy404" rel="me noopener">GitHub</a> and <a href="https://www.linkedin.com/in/alexandre-silva-173687256/" rel="me noopener">LinkedIn</a>).</p>
-      <p class="foot-built">Built with <a href="https://kwy404.github.io/monsoon/" rel="noopener">Monsoon</a>. Interactive parts built with <a href="https://kwy404.github.io/Voodoo.js/" rel="noopener">Voodoo.js</a>.</p>
+      <p class="tb-foot-made">Made by <strong>Alexandre Kohler</strong> (<a href="https://github.com/kwy404" rel="me noopener">GitHub</a> and <a href="https://www.linkedin.com/in/alexandre-silva-173687256/" rel="me noopener">LinkedIn</a>).</p>
+      <p class="tb-foot-built">Built with <a href="https://github.com/kwy404/monsoon" rel="noopener">Monsoon</a>, <a href="https://github.com/kwy404/Voodoo.js" rel="noopener">Voodoo.js</a> and <a href="https://github.com/kwy404/glyphfox" rel="noopener">glyphfox</a>.</p>
     </div>
     <div>
-      <h2 class="foot-h">filefinch</h2>
-      <ul class="foot-list"><li><a href="../../app/">Open the app</a></li><li><a href="../../#how">How it works</a></li><li><a href="../../guides/">All guides</a></li><li><a href="https://github.com/kwy404/filefinch" rel="noopener">Source on GitHub</a></li><li><a href="https://github.com/kwy404/filefinch/blob/main/SECURITY.md" rel="noopener">Security policy</a></li><li><a href="https://github.com/kwy404/filefinch/blob/main/CHANGELOG.md" rel="noopener">Changelog</a></li></ul>
+      <h2 class="tb-foot-h">filefinch</h2>
+      <ul class="tb-foot-list"><li><a href="../../app/">Open the app</a></li><li><a href="../../#how">How it works</a></li><li><a href="../../guides/">All guides</a></li><li><a href="https://github.com/kwy404/filefinch" rel="noopener">Source on GitHub</a></li><li><a href="https://github.com/kwy404/filefinch/blob/main/SECURITY.md" rel="noopener">Security policy</a></li><li><a href="https://github.com/kwy404/filefinch/blob/main/CHANGELOG.md" rel="noopener">Changelog</a></li></ul>
     </div>
     <div>
-      <h2 class="foot-h">Guides</h2>
-      <ul class="foot-list"><li><a href="../../guides/transfer-files-from-phone-to-pc-without-cable/">Phone to computer</a></li><li><a href="../../guides/send-a-whole-folder/">Send a whole folder</a></li><li><a href="../../guides/sync-folders-between-computers-without-cloud/">Keep a folder in sync</a></li><li><a href="../../guides/is-webrtc-file-sharing-safe/">Security</a></li></ul>
+      <h2 class="tb-foot-h">Guides</h2>
+      <ul class="tb-foot-list"><li><a href="../../guides/transfer-files-from-phone-to-pc-without-cable/">Phone to computer</a></li><li><a href="../../guides/send-a-whole-folder/">Folders</a></li><li><a href="../../guides/sync-folders-between-computers-without-cloud/">Sync</a></li><li><a href="../../guides/is-webrtc-file-sharing-safe/">Security</a></li></ul>
     </div>
     <div>
-      <h2 class="foot-h">More from kwy404</h2>
-      <ul class="foot-list foot-more"><li><a href="https://kwy404.github.io/monsoon/" rel="noopener">Monsoon</a><small>CSS framework with no build step</small></li><li><a href="https://kwy404.github.io/Voodoo.js/" rel="noopener">Voodoo.js</a><small>reactive HTML attributes</small></li><li><a href="https://kwy404.github.io/howlden/" rel="noopener">howlden</a><small>serverless peer to peer voice and chat rooms</small></li><li><a href="https://kwy404.github.io/breakhound/" rel="noopener">breakhound</a><small>finds bugs in any JS library</small></li><li><a href="https://kwy404.github.io/vueleap/" rel="noopener">vueleap</a><small>migrate Vue 2 to Vue 3</small></li><li><a href="https://kwy404.github.io/graphemely/" rel="noopener">graphemely</a><small>emoji safe string utilities</small></li><li><a href="https://kwy404.github.io/numberparrot/" rel="noopener">numberparrot</a><small>parse localized numbers</small></li><li><a href="https://kwy404.github.io/edgegoat/" rel="noopener">edgegoat</a><small>edge case test inputs</small></li><li><a href="https://kwy404.github.io/cookieowl/" rel="noopener">cookieowl</a><small>cookie consent for LGPD and GDPR</small></li><li><a href="https://kwy404.github.io/installkite/" rel="noopener">installkite</a><small>make any site an installable PWA</small></li><li><a href="https://kwy404.github.io/a11ymedic/" rel="noopener">a11ymedic</a><small>accessibility checker with fixes</small></li><li><a href="https://kwy404.github.io/fontsketch/" rel="noopener">fontsketch</a><small>turn your handwriting into a font</small></li><li><a href="https://kwy404.github.io/kastor/" rel="noopener">kastor</a><small>TypeScript ORM for almost every database</small></li></ul>
+      <h2 class="tb-foot-h">More from kwy404</h2>
+      <ul class="tb-foot-list tb-foot-more"><li><a href="https://kwy404.github.io/monsoon/" rel="noopener">Monsoon</a><small>CSS framework with no build step</small></li><li><a href="https://kwy404.github.io/Voodoo.js/" rel="noopener">Voodoo.js</a><small>reactive HTML attributes</small></li><li><a href="https://kwy404.github.io/glyphfox/" rel="noopener">glyphfox</a><small>icons that move, morph and fuse</small></li><li><a href="https://kwy404.github.io/howlden/" rel="noopener">howlden</a><small>serverless peer to peer voice and chat rooms</small></li><li><a href="https://kwy404.github.io/installkite/" rel="noopener">installkite</a><small>make any site an installable PWA</small></li><li><a href="https://kwy404.github.io/kastor/" rel="noopener">kastor</a><small>TypeScript ORM for almost every database</small></li></ul>
     </div>
   </div>
-  <p class="foot-legal">MIT License. Free and open source, no tracking. <span>filefinch 0.3.0</span></p>
+  <p class="tb-foot-legal"><span>MIT License. Free and open source, no tracking.</span> <span>filefinch 0.4.0</span></p>
 </footer>
 </body>
 </html>

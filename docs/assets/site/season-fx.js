@@ -26,15 +26,16 @@ const cleanups = [];
 const pair = (id, name, cls, alt = '') => `<img class="art-l ${cls}" src="${base}${id}/${name}.svg" alt="${alt}" decoding="async"><img class="art-d ${cls}" src="${base}${id}/${name}-dark.svg" alt="" aria-hidden="true" decoding="async">`;
 
 function chip(id) {
-  const pt = /^pt/i.test(root.lang);
+  // The strings come from the page (data attributes on <body>, one per language).
+  const b = document.body.dataset;
   const name = S.label(id, root.lang);
   const el = document.createElement('div');
   el.className = 'season-chip';
-  el.innerHTML = `<span class="art" aria-hidden="true">${pair(id, `icon-${ICON[id]}`, 'season-chip-ic')}</span><span class="season-chip-t"></span><button type="button" class="season-chip-x"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg><span></span></button>`;
-  el.querySelector('.season-chip-t').textContent = pt ? `Modo ${name}` : `${name} mode`;
+  el.innerHTML = `<span class="art" aria-hidden="true">${pair(id, `icon-${ICON[id]}`, 'season-chip-ic')}</span><span class="season-chip-t"></span><button type="button" class="season-chip-x"><svg class="tb-ic" aria-hidden="true"><use href="#g-x"/></svg><span></span></button>`;
+  el.querySelector('.season-chip-t').textContent = (b.seasonMode || '%s mode').replace('%s', name);
   const btn = el.querySelector('button');
-  btn.querySelector('span').textContent = pt ? 'Desligar' : 'Turn off';
-  btn.setAttribute('aria-label', pt ? `Desligar o modo ${name}` : `Turn off ${name} mode`);
+  btn.querySelector('span').textContent = b.seasonOff || 'Turn off';
+  btn.setAttribute('aria-label', (b.seasonOffLabel || 'Turn off %s mode').replace('%s', name));
   btn.addEventListener('click', () => S.off());
   document.body.append(el);
   cleanups.push(() => el.remove());

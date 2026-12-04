@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="es">
+<head><script>/*cs-force*/(function(){var r=document.documentElement,q=matchMedia('(prefers-color-scheme: light)');function t(){var a=r.getAttribute('data-theme');if(a==='light'||a==='dark')return a;return q.matches?'light':'dark'}function p(){var c='only '+t(),m=document.querySelectorAll('meta[name=color-scheme]'),i;if(r.style.colorScheme!==c)r.style.colorScheme=c;if(!m.length&&document.head){var n=document.createElement('meta');n.name='color-scheme';document.head.appendChild(n);m=[n]}for(i=0;i<m.length;i++)if(m[i].content!==c)m[i].content=c}var z=document.createElement('style');z.textContent=':root[data-theme=light],:root.light{color-scheme:only light!important}:root[data-theme=dark],:root.dark{color-scheme:only dark!important}';(document.head||r).appendChild(z);p();new MutationObserver(p).observe(r,{attributes:true,attributeFilter:['data-theme','style']});if(q.addEventListener)q.addEventListener('change',p);document.addEventListener('DOMContentLoaded',p)})();</script>
+<script>document.documentElement.classList.add('tb-js')</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem("voodoo:theme");if(t&&t.charAt(0)==='"')t=JSON.parse(t);if(t==="light"||t==="dark"){var r=document.documentElement;r.setAttribute("data-theme",t);r.style.colorScheme="only "+t}}catch(e){}})();</script>
+<script src="../../../assets/site/seasons.js"></script>
+<title>Enviar archivos del celular a la computadora | filefinch</title>
+<meta name="description" content="Cómo pasar fotos, videos y otros archivos de un celular Android o iPhone a una computadora con filefinch, por una conexión directa.">
+<link rel="canonical" href="https://kwy404.github.io/filefinch/es/guias/transferir-archivos-del-celular-a-la-pc-sin-cable/">
+<link rel="alternate" hreflang="en" href="https://kwy404.github.io/filefinch/guides/transfer-files-from-phone-to-pc-without-cable/">
+<link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/filefinch/pt/guias/transferir-arquivos-do-celular-para-o-pc-sem-cabo/">
+<link rel="alternate" hreflang="es" href="https://kwy404.github.io/filefinch/es/guias/transferir-archivos-del-celular-a-la-pc-sin-cable/">
+<link rel="alternate" hreflang="ja" href="https://kwy404.github.io/filefinch/ja/guides/smartphone-to-pc-without-cable/">
+<link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/filefinch/guides/transfer-files-from-phone-to-pc-without-cable/">
+<meta name="author" content="Alexandre Kohler">
+<meta name="theme-color" content="#e9efe4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1613" media="(prefers-color-scheme: dark)">
+<script>(function(){var r=document.documentElement,m=document.querySelectorAll('meta[name="theme-color"]'),c=[],d,l,i;for(i=0;i<m.length;i++){c.push(m[i].content);var q=m[i].media||"";if(/dark/.test(q))d=m[i].content;else if(/light/.test(q))l=m[i].content}function s(){var t=r.getAttribute("data-theme");for(var j=0;j<m.length;j++)m[j].content=t==="dark"&&d?d:t==="light"&&l?l:c[j]}s();new MutationObserver(s).observe(r,{attributes:true,attributeFilter:["data-theme"]})})();</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="filefinch">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:title" content="Enviar archivos del celular a la computadora | filefinch">
+<meta property="og:description" content="Cómo pasar fotos, videos y otros archivos de un celular Android o iPhone a una computadora con filefinch, por una conexión directa.">
+<meta property="og:url" content="https://kwy404.github.io/filefinch/es/guias/transferir-archivos-del-celular-a-la-pc-sin-cable/">
+<meta property="og:image" content="https://kwy404.github.io/filefinch/assets/og/transferir-archivos-del-celular-a-la-pc-sin-cable.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fotos y videos volando de un celular directo a una computadora de escritorio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Enviar archivos del celular a la computadora | filefinch">
+<meta name="twitter:description" content="Cómo pasar fotos, videos y otros archivos de un celular Android o iPhone a una computadora con filefinch, por una conexión directa.">
+<meta name="twitter:image" content="https://kwy404.github.io/filefinch/assets/og/transferir-archivos-del-celular-a-la-pc-sin-cable.png">
+<meta name="twitter:image:alt" content="Fotos y videos volando de un celular directo a una computadora de escritorio">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Michroma&family=Reddit+Mono:wght@400;600&family=Young+Serif&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@0.2.1/dist/monsoon.min.css">
+<style>:root{--tb-paper:#e9efe4;--tb-paper2:#dde6d6;--tb-card:#f7f9f3;--tb-ink:#1c2427;--tb-ink2:#45524f;--tb-line:#c3cfc0;--tb-brass:#b07d2b;--tb-brass2:#7d5714;--tb-brass-hi:#ecd08e;--tb-glass:#2f9fb0;--tb-glass-soft:#cfecee;--tb-glass-hi:#ffffff;--tb-coral:#e85f3f;--tb-coral2:#c2452a;--tb-cream:#fbf3e3;--tb-beak:#f2a33a;--tb-enamel:#8fb8a3;--tb-enamel2:#6c9a85;--tb-enamel3:#b9d4c6;--tb-screen:#1f2b2c;--tb-screen-hi:#2c3d3e;--tb-lamp:#f2b850;--tb-lamp-off:#d9d2bd;--tb-shadow:rgba(28,36,39,.16);--tb-grain:rgba(28,36,39,.22)}:root[data-theme=dark]{--tb-paper:#0c1613;--tb-paper2:#12201c;--tb-card:#15241f;--tb-ink:#e8efe6;--tb-ink2:#a9bab2;--tb-line:#24352f;--tb-brass:#d6a64e;--tb-brass2:#9c7429;--tb-brass-hi:#f6d58c;--tb-glass:#72e3ec;--tb-glass-soft:#16353a;--tb-glass-hi:#d9fbff;--tb-coral:#ff7a59;--tb-coral2:#e05e3e;--tb-cream:#f6ead2;--tb-beak:#f6ae49;--tb-enamel:#2c4a3f;--tb-enamel2:#223a32;--tb-enamel3:#3b6153;--tb-screen:#08100e;--tb-screen-hi:#163029;--tb-lamp:#f2b850;--tb-lamp-off:#3a4a40;--tb-shadow:rgba(0,0,0,.5);--tb-grain:rgba(0,0,0,.35)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--tb-paper:#0c1613;--tb-paper2:#12201c;--tb-card:#15241f;--tb-ink:#e8efe6;--tb-ink2:#a9bab2;--tb-line:#24352f;--tb-brass:#d6a64e;--tb-brass2:#9c7429;--tb-brass-hi:#f6d58c;--tb-glass:#72e3ec;--tb-glass-soft:#16353a;--tb-glass-hi:#d9fbff;--tb-coral:#ff7a59;--tb-coral2:#e05e3e;--tb-cream:#f6ead2;--tb-beak:#f6ae49;--tb-enamel:#2c4a3f;--tb-enamel2:#223a32;--tb-enamel3:#3b6153;--tb-screen:#08100e;--tb-screen-hi:#163029;--tb-lamp:#f2b850;--tb-lamp-off:#3a4a40;--tb-shadow:rgba(0,0,0,.5);--tb-grain:rgba(0,0,0,.35)}}</style>
+<link rel="stylesheet" href="../../../assets/site/site.css">
+<script src="https://cdn.jsdelivr.net/npm/voodoojs@1.1.1/dist/voodoo.full.min.js" data-manual defer></script>
+<script type="module" src="../../../assets/site/site.js"></script>
+<script type="module" src="../../../assets/site/season-fx.js"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://kwy404.github.io/filefinch/es/guias/transferir-archivos-del-celular-a-la-pc-sin-cable/#article",
+   "headline": "Enviar archivos del celular a la computadora",
+   "description": "Cómo pasar fotos, videos y otros archivos de un celular Android o iPhone a una computadora con filefinch, por una conexión directa.",
+   "image": "https://kwy404.github.io/filefinch/assets/og/transferir-archivos-del-celular-a-la-pc-sin-cable.png",
+   "inLanguage": "es",
+   "datePublished": "2026-10-14",
+   "dateModified": "2026-12-04",
+   "wordCount": 1451,
+   "author": {
+    "@type": "Person",
+    "name": "Alexandre Kohler",
+    "url": "https://github.com/kwy404"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "Alexandre Kohler",
+    "url": "https://github.com/kwy404"
+   },
+   "mainEntityOfPage": "https://kwy404.github.io/filefinch/es/guias/transferir-archivos-del-celular-a-la-pc-sin-cable/",
+   "about": {
+    "@type": "WebApplication",
+    "name": "filefinch",
+    "url": "https://kwy404.github.io/filefinch/"
+   }
+  },
+  {
+   "@type": "HowTo",
+   "@id": "https://kwy404.github.io/filefinch/es/guias/transferir-archivos-del-celular-a-la-pc-sin-cable/#howto",
+   "name": "Cómo pasar archivos del celular a la PC con filefinch",
+   "description": "Cómo pasar fotos, videos y otros archivos de un celular Android o iPhone a una computadora con filefinch, por una conexión directa.",
+   "image": "https://kwy404.github.io/filefinch/assets/og/transferir-archivos-del-celular-a-la-pc-sin-cable.png",
+   "inLanguage": "es",
+   "totalTime": "PT3M",
+   "estimatedCost": {
+    "@type": "MonetaryAmount",
+    "currency": "USD",
+    "value": "0"
+   },
+   "tool": [
+    {
+     "@type": "HowToTool",
+     "name": "filefinch"
+    }
+   ],
+   "step": [
+    {
+     "@type": "HowToStep",
+     "position": 1,
+     "name": "Muestra el código de emparejamiento en la computadora",
+     "text": "Abre la app de filefinch en un navegador de tu PC o Mac y toca Mostrar código de emparejamiento. Aparecen lado a lado 6 palabras y un QR code.",
+     "url": "https://kwy404.github.io/filefinch/es/guias/transferir-archivos-del-celular-a-la-pc-sin-cable/#step-1"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 2,
+     "name": "Escanea el QR code o escribe las 6 palabras en el celular",
+     "text": "Abre filefinch en el celular, luego escanea el QR code con la cámara o escribe las 6 palabras en el cuadro ¿Tienes un código de emparejamiento? El QR code lleva las mismas palabras.",
+     "url": "https://kwy404.github.io/filefinch/es/guias/transferir-archivos-del-celular-a-la-pc-sin-cable/#step-2"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 3,
+     "name": "O conecta sin relays",
+     "text": "Si la red bloquea los relays públicos, abre Opciones y elige Conectar sin relays (avanzado). Cada dispositivo muestra un QR code y un botón Copiar código, así que escanea el QR code en cada sentido o copia y pega los códigos.",
+     "url": "https://kwy404.github.io/filefinch/es/guias/transferir-archivos-del-celular-a-la-pc-sin-cable/#step-3"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 4,
+     "name": "Escribe las palabras de confirmación en la computadora",
+     "text": "El celular muestra 6 palabras nuevas de confirmación. Escríbelas en la computadora. Si coinciden, los dos dispositivos se están comunicando directamente. En el modo sin relays, compara en cambio la huella de 12 dígitos en las dos pantallas.",
+     "url": "https://kwy404.github.io/filefinch/es/guias/transferir-archivos-del-celular-a-la-pc-sin-cable/#step-4"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 5,
+     "name": "Elige fotos, videos o archivos en el celular",
+     "text": "Escoge qué enviar. Los archivos pasan byte por byte y puedes verlos en la computadora antes de guardarlos.",
+     "url": "https://kwy404.github.io/filefinch/es/guias/transferir-archivos-del-celular-a-la-pc-sin-cable/#step-5"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://kwy404.github.io/filefinch/es/guias/transferir-archivos-del-celular-a-la-pc-sin-cable/#faq",
+   "inLanguage": "es",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "¿Puedo pasar archivos de un iPhone a una PC con Windows sin cable?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sí. filefinch funciona en Safari en el iPhone y en Chrome, Edge o Firefox en Windows, así que cualquier pareja puede conectarse. Los dos dispositivos solo necesitan un navegador moderno y conexión a una red."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿El celular y la PC tienen que estar en el mismo Wi-Fi?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No, pero ayuda. En el mismo Wi-Fi el tráfico se queda en la red local y suele ser mucho más rápido. Entre redes distintas también funciona, limitado por la conexión más lenta. El emparejamiento con 6 palabras necesita internet en los dos dispositivos, mientras que Conectar sin relays (avanzado) también funciona en una red local sin internet una vez que la app está cargada."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Tengo que escribir las 6 palabras en el celular?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Puedes escanear el QR code que aparece junto a las palabras, porque lleva las mismas 6 palabras. Si las escribes, bastan las primeras cuatro letras de cada una y un solo error de tecleo se corrige solo."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Mis fotos y videos pierden calidad?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. filefinch envía los archivos byte por byte, sin recomprimir y con los metadatos tal cual. El archivo en la PC es idéntico al del celular."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Necesito instalar una app en el celular?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. filefinch funciona en el navegador del celular. Si lo usas seguido, puedes agregarlo a la pantalla de inicio como app web instalable, pero es opcional."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Por qué se pausó mi transferencia al cambiar de app en el celular?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Los navegadores móviles pueden pausar las pestañas en segundo plano para ahorrar batería. Mantén filefinch al frente y la pantalla encendida durante transferencias largas, y reconecta para reanudar si se detiene."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Inicio",
+     "item": "https://kwy404.github.io/filefinch/es/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guías",
+     "item": "https://kwy404.github.io/filefinch/es/guias/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Enviar archivos del celular a la computadora",
+     "item": "https://kwy404.github.io/filefinch/es/guias/transferir-archivos-del-celular-a-la-pc-sin-cable/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="tb-body tb-guide-page" data-copied="Copiado" data-season-mode="Modo %s" data-season-off="Desactivar" data-season-off-label="Desactivar el modo %s">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="g-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L3 10l7 3 2.34 7.22Z"/><path d="M10 13L21 3"/><path d="M2.5 19.5l3-3"/><path d="M5.5 21.5l2-2"/></symbol><symbol id="g-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><path d="M11 15.5a1 1 0 1 0 2 0a1 1 0 1 0-2 0Zm1 0h.01"/><path d="M12 15.5v2"/></symbol><symbol id="g-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></symbol><symbol id="g-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 4.5L12 2"/><path d="M19.5 12L22 12"/><path d="M12 19.5L12 22"/><path d="M4.5 12L2 12"/><path d="M17.66 6.34L18.72 5.28"/><path d="M17.66 17.66L18.72 18.72"/><path d="M6.34 17.66L5.28 18.72"/><path d="M6.34 6.34L5.28 5.28"/></symbol><symbol id="g-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.44 3.5A9 9 0 1 0 20.46 13.34A7 7 0 0 1 11.44 3.5Z"/><path d="M17 4.5Q17.3 6.7 19.5 7Q17.3 7.3 17 9.5Q16.7 7.3 14.5 7Q16.7 6.7 17 4.5Z"/></symbol><symbol id="g-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol><symbol id="g-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol><symbol id="g-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></symbol><symbol id="g-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/><path d="M14 6l6 6-6 6"/></symbol><symbol id="g-brand-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 21.5v-3c0-1.2 .3-2 .9-2.6A6.3 6.3 0 0 1 5 10a5.9 5.9 0 0 1 1.3-3.6V2.6l3.2 1.9a10.5 10.5 0 0 1 5 0l3.2-1.9v3.8A5.9 5.9 0 0 1 19 10a6.3 6.3 0 0 1-5.4 5.9c.6 .6 .9 1.4 .9 2.6v3"/><path d="M9.5 19.4c-2.7 .7-4.2-.3-5.2-1.6-.6-.8-1.2-1.2-2-1.3"/></symbol><symbol id="g-brand-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 7h.01M7 10.5V17"/><path d="M11.5 10.5V17m0-3.75a2.75 2.75 0 0 1 5.5 0V17"/></symbol><symbol id="g-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></symbol><symbol id="g-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.4 10.23L4.58 13.06A4.5 4.5 0 0 0 10.94 19.42L13.77 16.6"/><path d="M10.23 7.4L13.06 4.58A4.5 4.5 0 0 1 19.42 10.94L16.6 13.77"/><path d="M9.17 14.83L14.83 9.17"/></symbol><symbol id="g-external-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/><path d="M11 13l9-9"/><path d="M14 4h6v6"/></symbol><symbol id="g-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"/><path d="M2 11h20"/></symbol><symbol id="g-laptop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="11" rx="2"/><path d="M2.5 19.5L4 15h16l1.5 4.5a1 1 0 0 1-.95 1.5H3.45a1 1 0 0 1-.95-1.5Z"/></symbol><symbol id="g-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="16.5" r="4.5"/><path d="M10.68 13.32L20 4"/><path d="M18 6l2.5 2.5"/><path d="M15 9l2 2"/></symbol><symbol id="g-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6.5c0 4.8-3.3 8.6-8 10.5-4.7-1.9-8-5.7-8-10.5V5Z"/></symbol><symbol id="g-fingerprint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17V11a8 8 0 0 1 16 0v3"/><path d="M8 19.5V11a4 4 0 0 1 8 0v6.5"/><path d="M12 11v10"/></symbol><symbol id="g-qr-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M15 15h.01"/><path d="M19 15h.01"/><path d="M15 19h.01"/><path d="M19 19h.01"/></symbol><symbol id="g-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.79 9.8A8.5 8.5 0 0 1 19.99 9.09"/><path d="M20.68 5.15L19.99 9.09L16.05 8.4"/><path d="M20.21 14.2A8.5 8.5 0 0 1 4.01 14.91"/><path d="M3.32 18.85L4.01 14.91L7.95 15.6"/></symbol><symbol id="g-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol><symbol id="g-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.25 19.5H6.25A4 4 0 0 1 5.35 11.6A6 6 0 1 1 17.25 10.5A4.5 4.5 0 0 1 17.25 19.5Z"/><path d="M8.79 10.07A2.5 2.5 0 0 1 11.25 8"/></symbol><symbol id="g-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12C4.5 7.33 8 5 12 5s7.5 2.33 10 7c-2.5 4.67-6 7-10 7s-7.5-2.33-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="g-library" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="4" height="15" rx="1"/><rect x="9" y="6" width="4" height="13" rx="1"/><path d="M14.5 19l3.38-.91 3.37-12.56-3.38 .91Z"/><path d="M2 21h20"/><path d="M3 7.5h4M9 9.5h4"/></symbol><symbol id="g-clipboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2"/><rect x="8" y="2" width="8" height="4" rx="1"/></symbol><symbol id="g-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4"/><path d="M8 21h8"/></symbol><symbol id="g-smartphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></symbol><symbol id="g-rotate-ccw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.54 5.49A8.5 8.5 0 1 0 14.91 4.01"/><path d="M19.34 3.23L14.91 4.01L15.69 8.44"/></symbol><symbol id="g-route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></symbol><symbol id="g-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></symbol><symbol id="g-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.21 18.5A9 9 0 1 1 19.79 18.5"/><path d="M12 14l4-4"/><path d="M11 14a1 1 0 1 0 2 0a1 1 0 1 0-2 0Zm1 0h.01"/></symbol><symbol id="g-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 6 0 0 1 16 0Z"/><path d="M10 15.2l2 2.3 2-2.3"/></symbol><symbol id="g-package" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7Z"/><path d="M3 7l9 5 9-5"/><path d="M12 12v10"/><path d="M7.5 4.5l9 5"/></symbol><symbol id="g-bird" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 8.5l-3-.7A3.5 3.5 0 0 0 12 8v1.5c0 2-3.5 3.5-8 3.5H2.5c1 3.5 4.5 5.5 8.5 5.5 4.5 0 8-3.5 8-8V10Z"/><path d="M15.5 8h.01"/><path d="M10 18.5V21"/><path d="M13.5 18V21"/></symbol><symbol id="g-infinity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 1 0 0-8c-2 0-4 1.33-6 4Z"/></symbol><symbol id="g-wifi-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.82 15.32A4.5 4.5 0 0 1 9.27 14.93"/><path d="M5.99 12.49A8.5 8.5 0 0 1 6.43 12.08"/><path d="M3.16 9.66A12.5 12.5 0 0 1 3.59 9.25"/><path d="M11.66 6A12.5 12.5 0 0 1 20.84 9.66"/><path d="M12 18.5h.01"/><path d="M3 3l18 18"/></symbol><symbol id="g-book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-2-2-5-3-9-3v14c4 0 7 1 9 3 2-2 5-3 9-3V4c-4 0-7 1-9 3Z"/><path d="M12 7v14"/><path d="M6.25 9.5c.9 0 1.7 .1 2.5 .4"/><path d="M17.75 9.5c-.9 0-1.7 .1-2.5 .4"/><path d="M6.25 13.5c.9 0 1.7 .1 2.5 .4"/><path d="M17.75 13.5c-.9 0-1.7 .1-2.5 .4"/></symbol></svg>
+<a class="tb-skip" href="#main">Saltar al contenido</a>
+<header class="tb-top" v-data="{ open: false }" @keydown.escape="open = false">
+  <div class="tb-top-in">
+    <a class="tb-brand" href="../../../es/" aria-label="Inicio de filefinch"><img src="../../../favicon.svg" width="34" height="34" alt=""><span>filefinch</span></a>
+    <nav id="tb-nav" class="tb-nav" :class="open ? 'is-open' : ''" aria-label="Principal">
+      <a href="../../../es/#how">Cómo funciona</a>
+      <a href="../../../es/#privacy">Privacidad</a>
+      <a href="../../../es/#features">Funciones</a>
+      <a href="../../../es/#faq">Preguntas</a>
+      <a href="../../../es/guias/" aria-current="page">Guías</a>
+      <a class="tb-btn tb-btn-coral tb-btn-sm tb-nav-cta" href="../../../app/"><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-send"/></svg><span>Empezar a enviar</span></a>
+    </nav>
+    <div class="tb-tools">
+      <div class="tb-lang" v-data="{ open: false }" v-langmenu @keydown.escape.stop="open = false; $refs.btn.focus()" @click.outside="open = false">
+        <button type="button" class="tb-tool tb-lang-btn" v-ref="btn" aria-haspopup="true" aria-controls="tb-lang-list" :aria-expanded="open ? 'true' : 'false'" aria-expanded="false" @click="open = !open" aria-label="Idioma: Español"><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-globe"/></svg><span>ES</span><svg class="tb-ic tb-chev" aria-hidden="true" focusable="false"><use href="#g-chevron-down"/></svg></button>
+        <ul id="tb-lang-list" class="tb-lang-list" v-show="open" style="display:none">
+          <li><a href="../../../guides/transfer-files-from-phone-to-pc-without-cable/" hreflang="en" lang="en" data-lang="en"><span class="tb-lang-code">EN</span><span>English</span></a></li><li><a href="../../../pt/guias/transferir-arquivos-do-celular-para-o-pc-sem-cabo/" hreflang="pt-BR" lang="pt-BR" data-lang="pt"><span class="tb-lang-code">PT</span><span>Português (Brasil)</span></a></li><li><a href="../../../es/guias/transferir-archivos-del-celular-a-la-pc-sin-cable/" hreflang="es" lang="es" data-lang="es" aria-current="true"><span class="tb-lang-code">ES</span><span>Español</span><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-check"/></svg></a></li><li><a href="../../../ja/guides/smartphone-to-pc-without-cable/" hreflang="ja" lang="ja" data-lang="ja"><span class="tb-lang-code">JA</span><span>日本語</span></a></li>
+        </ul>
+      </div>
+      <button type="button" class="tb-lever" role="switch" aria-checked="false" aria-label="Tema oscuro" title="Tema oscuro"><span class="tb-lever-track" aria-hidden="true"><svg class="tb-ic tb-lever-sun" aria-hidden="true" focusable="false"><use href="#g-sun"/></svg><svg class="tb-ic tb-lever-moon" aria-hidden="true" focusable="false"><use href="#g-moon"/></svg><span class="tb-lever-knob"></span></span></button>
+      <a class="tb-tool" href="https://github.com/kwy404/filefinch" rel="noopener" aria-label="filefinch en GitHub"><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-brand-github"/></svg></a>
+      <button type="button" class="tb-tool tb-menu-btn" aria-controls="tb-nav" :aria-expanded="open ? 'true' : 'false'" aria-expanded="false" @click="open = !open" aria-label="Menú"><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="tb-wrap tb-guide">
+<nav class="tb-crumbs" aria-label="Ruta de navegación"><ol><li><a href="../../../es/">Inicio</a></li><li><a href="../../../es/guias/">Guías</a></li><li aria-current="page">Enviar archivos del celular a la computadora</li></ol></nav>
+<header class="tb-guide-head">
+  <div>
+    <p class="tb-plate"><span>Guía: Celular a computadora</span></p>
+    <h1>Enviar archivos del celular a la computadora</h1>
+    <p class="tb-lede">Cómo pasar fotos, videos y otros archivos de un celular Android o iPhone a una computadora con filefinch, por una conexión directa.</p>
+    <p class="tb-guide-meta"><span>7 min de lectura</span><span>Actualizado <time datetime="2026-12-04">2026-12-04</time></span></p>
+  </div>
+  <figure class="tb-guide-art"><span class="tb-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="Fotos y videos volando de un celular directo a una computadora de escritorio" class="tb-spot tb-spot-stations"><defs><pattern id="tbg-pp-u42" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".8" fill="var(--tb-grain)"/><circle cx="4.5" cy="4.5" r=".6" fill="var(--tb-grain)"/></pattern></defs><ellipse cx="320" cy="372" rx="290" ry="16" fill="var(--tb-shadow)"/><rect x="40" y="330" width="560" height="36" rx="8" fill="var(--tb-enamel2)"/><rect x="40" y="330" width="560" height="36" rx="8" fill="url(#tbg-pp-u42)"/><rect x="40" y="326" width="560" height="9" rx="4" fill="var(--tb-brass)"/><defs><path id="tbp-pp-u42" d="M150 200 C150 70 230 50 320 50 C410 50 490 70 490 200"/></defs>
+<path d="M150 200 C150 70 230 50 320 50 C410 50 490 70 490 200" fill="none" stroke="var(--tb-glass)" stroke-width="30" stroke-linecap="round" opacity=".55"/>
+<path d="M150 200 C150 70 230 50 320 50 C410 50 490 70 490 200" fill="none" stroke="var(--tb-glass-soft)" stroke-width="26" stroke-linecap="round"/>
+<path d="M150 200 C150 70 230 50 320 50 C410 50 490 70 490 200" fill="none" stroke="var(--tb-glass-hi)" stroke-width="3" stroke-linecap="round" opacity=".75" transform="translate(0 -7.280000000000001)"/>
+<g transform="translate(320 50)"><g class="tb-capsule">
+<rect x="-26" y="-11" width="52" height="22" rx="11" fill="var(--tb-glass-soft)" stroke="var(--tb-glass)" stroke-width="2.4"/>
+<rect x="-16.1" y="-6" width="32.2" height="12" rx="3" fill="var(--tb-coral)" opacity=".9"/>
+<path d="M-12.100000000000001 -2h24.200000000000003" stroke="var(--tb-cream)" stroke-width="2" opacity=".6"/>
+<path d="M-26 0a11 11 0 0 1 11 -11h4v22h-4a11 11 0 0 1 -11 -11Z" fill="var(--tb-brass)"/>
+<path d="M26 0a11 11 0 0 0 -11 -11h-4v22h4a11 11 0 0 0 11 -11Z" fill="var(--tb-brass)"/>
+<path d="M-22 -4.95a7.699999999999999 7.699999999999999 0 0 1 6.6 -3.8499999999999996" stroke="var(--tb-brass-hi)" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+<path d="M-15 -8h30" stroke="var(--tb-glass-hi)" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+
+</g></g>
+<g transform="translate(206 84) rotate(-38)"><g class="tb-capsule">
+<rect x="-20" y="-9" width="40" height="18" rx="9" fill="var(--tb-glass-soft)" stroke="var(--tb-glass)" stroke-width="2.4"/>
+<rect x="-11.9" y="-4" width="23.8" height="8" rx="3" fill="var(--tb-coral)" opacity=".9"/>
+<path d="M-7.9 0h15.8" stroke="var(--tb-cream)" stroke-width="2" opacity=".6"/>
+<path d="M-20 0a9 9 0 0 1 9 -9h4v18h-4a9 9 0 0 1 -9 -9Z" fill="var(--tb-brass)"/>
+<path d="M20 0a9 9 0 0 0 -9 -9h-4v18h4a9 9 0 0 0 9 -9Z" fill="var(--tb-brass)"/>
+<path d="M-16 -4.05a6.3 6.3 0 0 1 5.3999999999999995 -3.15" stroke="var(--tb-brass-hi)" stroke-width="2" fill="none" stroke-linecap="round"/>
+<rect x="-5" y="-11" width="10" height="22" rx="2" fill="var(--tb-ink)"/><circle cx="0" cy="0" r="2.4" fill="var(--tb-lamp)"/>
+<path d="M-11 -6h22" stroke="var(--tb-glass-hi)" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+
+</g></g>
+<g transform="translate(150 330) scale(0.84)">
+<path d="M-54 0h108l-8 -26h-92Z" fill="var(--tb-brass)"/>
+<path d="M-46 -26h92" stroke="var(--tb-brass-hi)" stroke-width="2"/>
+<rect x="-38" y="-176" width="76" height="160" rx="14" fill="var(--tb-ink)"/>
+<rect x="-32" y="-168" width="64" height="144" rx="9" fill="var(--tb-screen)"/>
+<rect x="-10" y="-164" width="20" height="5" rx="2.5" fill="var(--tb-ink)"/>
+<rect x="-24" y="-148" width="48" height="48" rx="6" fill="var(--tb-screen-hi)"/>
+<path d="M-18 -110l12 -16 8 10 6 -6 12 12Z" fill="var(--tb-glass)" opacity=".8"/>
+<circle cx="10" cy="-136" r="5" fill="var(--tb-lamp)"/>
+<rect x="-24" y="-92" width="48" height="6" rx="3" fill="var(--tb-screen-hi)"/>
+<rect x="-24" y="-92" width="30" height="6" rx="3" fill="var(--tb-coral)"/>
+<rect x="-24" y="-78" width="48" height="18" rx="5" fill="var(--tb-glass)" opacity=".85"/>
+<rect x="-24" y="-54" width="48" height="18" rx="5" fill="var(--tb-screen-hi)"/>
+</g><g transform="translate(490 330) scale(0.78)">
+<path d="M-70 0h140l-10 -14h-120Z" fill="var(--tb-enamel2)"/>
+<path d="M-14 -14h28l-6 -30h-16Z" fill="var(--tb-brass)"/>
+<rect x="-110" y="-176" width="220" height="134" rx="10" fill="var(--tb-enamel)"/>
+<rect x="-100" y="-166" width="200" height="114" rx="5" fill="var(--tb-screen)"/>
+<rect x="-92" y="-158" width="56" height="98" rx="4" fill="var(--tb-screen-hi)"/>
+<rect x="-28" y="-158" width="120" height="44" rx="4" fill="var(--tb-screen-hi)"/>
+<path d="M-20 -122l14 -18 10 12 8 -8 16 14Z" fill="var(--tb-glass)" opacity=".8"/>
+<rect x="-28" y="-106" width="120" height="6" rx="3" fill="var(--tb-glass)"/>
+<rect x="-28" y="-94" width="80" height="6" rx="3" fill="var(--tb-ink2)" opacity=".5"/>
+<rect x="-28" y="-80" width="44" height="16" rx="4" fill="var(--tb-coral)"/>
+</g></svg></span></figure>
+</header>
+<div class="tb-guide-grid">
+  <aside class="tb-guide-side" aria-label="En esta página">
+    <div class="tb-toc"><p class="tb-toc-h">En esta página</p><ol><li><a href="#que-necesitas">Qué necesitas</a></li><li><a href="#paso-a-paso-del-celular-a-la-pc-en-pocos-minutos">Paso a paso: del celular a la PC en pocos minutos</a></li><li><a href="#por-que-funciona-sin-cable">Por qué funciona sin cable</a></li><li><a href="#mismo-wi-fi-o-no">Mismo Wi-Fi o no</a></li><li><a href="#las-fotos-y-los-videos-conservan-su-calidad-original">Las fotos y los videos conservan su calidad original</a></li><li><a href="#consejos-para-transferencias-largas-desde-un-celular">Consejos para transferencias largas desde un celular</a></li><li><a href="#donde-terminan-los-archivos-en-la-computadora">Dónde terminan los archivos en la computadora</a></li><li><a href="#cuando-filefinch-no-es-la-herramienta-indicada">Cuándo filefinch no es la herramienta indicada</a></li><li><a href="#steps">Paso a paso</a></li><li><a href="#faq">Lo que la gente pregunta</a></li></ol></div>
+    <div class="tb-try"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 250" width="240" height="250" aria-hidden="true" class="tb-finn-svg"><g class="tb-finn">
+<ellipse cx="120" cy="238" rx="66" ry="8" fill="var(--tb-shadow)"/>
+<path d="M98 214v20M92 236h12M140 214v20M134 236h12" stroke="var(--tb-beak)" stroke-width="5" stroke-linecap="round"/>
+<path d="M58 150c-22 4-40 14-52 26 14 2 26 0 36-4-8 10-12 20-12 30 18-8 32-22 40-38Z" fill="var(--tb-coral2)"/>
+<path d="M120 96c44 0 72 30 72 68s-30 58-72 58-72-22-72-58 28-68 72-68Z" fill="var(--tb-coral)"/>
+<path d="M140 120c30 6 44 30 40 56-4 26-24 40-48 42-22-6-30-28-28-52 2-24 14-42 36-46Z" fill="var(--tb-cream)"/>
+<path d="M96 132l34 18v54l-34-14Z" fill="var(--tb-enamel2)"/>
+<path d="M96 132l34 18" stroke="var(--tb-brass)" stroke-width="3"/>
+<circle cx="112" cy="158" r="3" fill="var(--tb-brass)"/>
+<circle cx="112" cy="174" r="3" fill="var(--tb-brass)"/>
+<path d="M120 22c38 0 62 26 62 58s-26 54-62 54-62-22-62-54 24-58 62-58Z" fill="var(--tb-coral)"/>
+<path d="M150 46c18 6 28 22 28 38" stroke="var(--tb-coral2)" stroke-width="4" fill="none" stroke-linecap="round" opacity=".5"/>
+<path d="M76 34c2-14 20-24 44-24s42 10 44 24l-4 14H80Z" fill="var(--tb-enamel)"/>
+<path d="M78 46h84" stroke="var(--tb-brass)" stroke-width="6" stroke-linecap="round"/>
+<rect x="112" y="20" width="16" height="14" rx="3" fill="var(--tb-brass)"/>
+<path d="M115 27h10" stroke="var(--tb-brass-hi)" stroke-width="2"/>
+<path d="M162 44c14-2 26 2 32 10-10 4-22 4-32 0Z" fill="var(--tb-enamel2)"/>
+<circle cx="142" cy="78" r="9" fill="#1c2427"/>
+<circle cx="145" cy="75" r="3" fill="#fff"/>
+<path d="M130 64c6-4 14-4 20 0" stroke="#1c2427" stroke-width="3" stroke-linecap="round" fill="none"/>
+<path d="M166 84c14 0 26 6 30 14-8 6-20 8-30 6Z" fill="var(--tb-beak)"/>
+<path d="M166 94h26" stroke="var(--tb-brass2)" stroke-width="2"/>
+<circle cx="150" cy="100" r="7" fill="var(--tb-coral2)" opacity=".45"/>
+<path d="M70 150c10-24 34-34 56-28 18 6 26 24 20 40-14 12-40 12-60 4-12-4-18-8-16-16Z" fill="var(--tb-coral2)"/>
+<g transform="translate(150 150) rotate(-8)"><rect x="0" y="0" width="58" height="40" rx="3" fill="var(--tb-card)" stroke="var(--tb-ink2)" stroke-width="1.5"/><path d="M0 8h58" stroke="var(--tb-coral)" stroke-width="3"/><rect x="6" y="14" width="40" height="3" rx="1.5" fill="var(--tb-ink2)" opacity=".6"/><rect x="6" y="22" width="30" height="3" rx="1.5" fill="var(--tb-ink2)" opacity=".6"/><rect x="6" y="30" width="36" height="3" rx="1.5" fill="var(--tb-ink2)" opacity=".6"/><circle cx="6" cy="37" r="1.4" fill="var(--tb-ink2)"/><circle cx="15.2" cy="37" r="1.4" fill="var(--tb-ink2)"/><circle cx="24.4" cy="37" r="1.4" fill="var(--tb-ink2)"/><circle cx="33.599999999999994" cy="37" r="1.4" fill="var(--tb-ink2)"/><circle cx="42.8" cy="37" r="1.4" fill="var(--tb-ink2)"/><circle cx="52" cy="37" r="1.4" fill="var(--tb-ink2)"/></g>
+</g></svg><p class="tb-try-h">Pruébalo ahora</p><p>Abre filefinch en dos dispositivos, escanea el QR code o escribe las seis palabras, y los archivos pasan directo. Gratis, sin cuenta.</p><a class="tb-btn tb-btn-coral tb-btn-sm" href="../../../app/"><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-send"/></svg><span>Empezar a enviar</span></a><a class="tb-btn tb-btn-line tb-btn-sm" href="../../../es/#how"><span>Cómo funciona</span></a></div>
+  </aside>
+  <article class="prose tb-prose" id="article">
+<p>Sacar fotos, videos y documentos de un celular y pasarlos a una computadora solía significar buscar el cable correcto y luego esperar un controlador o un aviso para confiar en el dispositivo. Con filefinch te puedes saltar todo eso. Ábrelo en el navegador de los dos dispositivos, escanea un QR code con el celular y envía los archivos directo, sin instalar nada y sin crear una cuenta.</p>
+<p>Funciona entre cualquier pareja: Android a Windows, iPhone a Mac, iPhone a Windows, Android a Linux. El resto de esta guía explica la configuración, lo que pasa detrás de escena y las pocas cosas que pueden hacerte más lento.</p>
+<section id="que-necesitas" class="prose-sec"><h2>Qué necesitas</h2>
+<p>La lista es corta:</p>
+<ul><li>Un celular con un navegador moderno (Chrome, Firefox o Safari sirven)</li><li>Una computadora con un navegador moderno (Chrome, Edge, Firefox o Safari)</li><li>Conexión a una red en los dos, de preferencia el mismo Wi-Fi</li><li>Suficiente espacio libre en la computadora para lo que vas a enviar</li></ul>
+<p>Eso es todo. Sin cable, sin emparejar por Bluetooth, sin cuenta en la nube y sin registrarte.</p>
+</section>
+<section id="paso-a-paso-del-celular-a-la-pc-en-pocos-minutos" class="prose-sec"><h2>Paso a paso: del celular a la PC en pocos minutos</h2>
+<ol><li>En la computadora, abre <a href="../../../app/">filefinch</a> y toca Mostrar código de emparejamiento. La pantalla muestra lado a lado 6 palabras y un QR code.</li><li>En el celular, abre filefinch y escanea el QR code con la cámara, o escribe las 6 palabras en el cuadro &quot;¿Tienes un código de emparejamiento?&quot;. El QR code lleva las mismas palabras, así que sirve cualquiera de las dos rutas.</li><li>Espera un momento mientras los dos navegadores se encuentran y se conectan. El código funciona una sola vez y caduca a los 10 minutos.</li><li>El celular muestra 6 palabras nuevas de confirmación. Escríbelas en la computadora. Demuestran que el celular de verdad es tuyo, y no se mueve ningún archivo hasta que coincidan.</li><li>En el celular, elige las fotos, los videos o los archivos que quieres enviar. Aparecen en la computadora a medida que llegan.</li></ol>
+<p>Escribir en un teclado pequeño es más fácil de lo que parece. Las palabras salen de la lista BIP39 en inglés, así que bastan las primeras cuatro letras de cada una, el autocompletado sugiere el resto y un solo error de tecleo se corrige. También puedes pegar la frase completa en cualquier cuadro.</p>
+<h3 id="avanzado-conectar-sin-relays">Avanzado: conectar sin relays</h3>
+<p>Hay una alternativa que deja fuera a todos los relays de la configuración, útil cuando una red bloquea los relays públicos. En la computadora, abre Opciones y elige Conectar sin relays (avanzado):</p>
+<ol><li>La computadora muestra un QR code y un botón Copiar código. Escanea el QR code con filefinch en el celular, o pega el código allí.</li><li>Después el celular muestra su propio QR code y su código. Si la computadora tiene cámara web, acerca el celular y escanea. Si no, toca Copiar código en el celular, haz llegar el texto a la computadora como prefieras, por ejemplo con una nota para ti mismo, y pégalo.</li><li>Los dos dispositivos se conectan después de ese único intercambio. Compara la huella de conexión de 12 dígitos en las dos pantallas.</li></ol>
+<p>El escaneo con cámara en el navegador usa la API BarcodeDetector donde el navegador la admite. Cuando no está disponible, pegar el código siempre funciona, así que nunca te quedas atascado.</p>
+<aside class="tip"><p>Consejo: si pasas archivos del celular con frecuencia, instala filefinch en la computadora como app. Así abre como cualquier otro programa y funciona sin conexión una vez cargada.</p></aside>
+</section>
+<section id="por-que-funciona-sin-cable" class="prose-sec"><h2>Por qué funciona sin cable</h2>
+<p>Un cable le da a los dos dispositivos un camino privado y directo. filefinch construye un camino directo parecido por la red usando WebRTC, la tecnología del navegador detrás de las videollamadas.</p>
+<p>Antes de que exista ese camino, los dos navegadores necesitan una breve presentación. Con las 6 palabras, ambos dispositivos convierten la frase en un nombre de tema privado y una clave, y se encuentran en varios brokers MQTT públicos (servidores operados por terceros, no por filefinch) para intercambiar los datos de su conexión. El saludo inicial de las 6 palabras viaja cifrado por relays públicos que no pueden leerlo, y los dos dispositivos se van de los relays en cuanto se abre la conexión. Con Conectar sin relays (avanzado), en cambio, el propio QR code de la computadora lleva sus direcciones de red y los datos de la sesión, comprimidos, y el QR code del celular devuelve los datos del celular, así que ningún relay participa en la configuración.</p>
+<p>De cualquier modo, los dos navegadores abren después un canal de datos entre ellos. No hay ningún servidor nuestro en el medio, no se sube nada y tus archivos van de dispositivo a dispositivo.</p>
+<p>El canal de datos se cifra con DTLS, y las claves se crean dentro de los dos navegadores para esa única conexión. Las palabras de confirmación que coinciden, o en el modo sin relays una huella de 12 dígitos igual en las dos pantallas, confirman que nadie se coló en el medio mientras se presentaban los dispositivos. Para verlo con más detalle, consulta la guía de seguridad de filefinch.</p>
+</section>
+<section id="mismo-wi-fi-o-no" class="prose-sec"><h2>Mismo Wi-Fi o no</h2>
+<p>No tienes que estar en la misma red, pero hace una gran diferencia.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Situación</th><th scope="col">Qué esperar</th></tr></thead><tbody><tr><td>Celular y PC en el mismo Wi-Fi</td><td>El tráfico se queda dentro de la red de tu casa u oficina y suele ser mucho más rápido que subir a internet.</td></tr><tr><td>Misma red, sin internet</td><td>Funciona con Conectar sin relays (avanzado) una vez que filefinch se cargó, porque sus QR codes incluyen direcciones locales. Las 6 palabras necesitan internet.</td></tr><tr><td>Celular con datos móviles, PC en casa</td><td>Funciona en la mayoría de los casos, limitado por la velocidad de subida del celular.</td></tr><tr><td>Operador móvil estricto o firewall corporativo</td><td>Puede que un camino directo sea imposible. filefinch lo explica y te deja agregar un relay TURN en Ajustes.</td></tr></tbody></table></div>
+<p>Si estás sentado junto a tu computadora, conectarte primero al mismo Wi-Fi es la forma más fácil de ganar velocidad.</p>
+</section>
+<section id="las-fotos-y-los-videos-conservan-su-calidad-original" class="prose-sec"><h2>Las fotos y los videos conservan su calidad original</h2>
+<p>Muchos métodos inalámbricos reducen las fotos sin avisar o recodifican el video para ahorrar ancho de banda. filefinch no toca el contenido. Los archivos se envían byte por byte, así que la resolución, la tasa de cuadros y los metadatos (como la fecha y la ubicación, si tu cámara los guardó) llegan exactamente como salieron del celular.</p>
+<p>Al final, cada archivo se verifica con un hash SHA-256, así sabes que la copia en la computadora coincide con el original. Antes de guardar, puedes ver imágenes, videos, audio y texto directo en el navegador de la computadora, lo cual es útil para elegir las tomas que de verdad quieres.</p>
+</section>
+<section id="consejos-para-transferencias-largas-desde-un-celular" class="prose-sec"><h2>Consejos para transferencias largas desde un celular</h2>
+<p>Los celulares están hechos para ahorrar batería, y eso puede jugar en contra de una transferencia larga:</p>
+<ul><li><strong>Mantén la pantalla encendida.</strong> Los navegadores móviles pueden pausar las pestañas que están en segundo plano. Deja filefinch al frente hasta que termine.</li><li><strong>Conecta el celular a la corriente</strong> si vas a enviar un lote grande de videos.</li><li><strong>No bloquees el celular a mitad de la transferencia.</strong> Si pasa, reconecta y la transferencia continúa desde el último punto confirmado en vez de empezar de nuevo.</li><li><strong>Envía por tandas</strong> si tienes miles de fotos, para poder revisar cada grupo en la computadora.</li></ul>
+<p>También funciona al revés. Una vez conectados, cualquiera de los dos dispositivos puede enviar, así que puedes mandar un documento de la PC al celular por la misma conexión.</p>
+</section>
+<section id="donde-terminan-los-archivos-en-la-computadora" class="prose-sec"><h2>Dónde terminan los archivos en la computadora</h2>
+<p>En los navegadores Chromium de escritorio, como Chrome y Edge, puedes elegir una carpeta y filefinch escribe los archivos directo en ella. En otros navegadores los archivos se guardan mediante una descarga en flujo, así que caen en tu carpeta de descargas de siempre. Los archivos recibidos también se conservan en una biblioteca local dentro del navegador de esa computadora, para que puedas verlos, guardarlos o borrarlos después. No se guarda nada en línea.</p>
+</section>
+<section id="cuando-filefinch-no-es-la-herramienta-indicada" class="prose-sec"><h2>Cuándo filefinch no es la herramienta indicada</h2>
+<p>Una transferencia directa no siempre es lo más conveniente:</p>
+<ul><li><strong>Quieres un respaldo automático y continuo del carrete de tu cámara.</strong> filefinch mueve archivos cuando tú lo pides. Una app de respaldo dedicada es mejor para copias sin intervención.</li><li><strong>La computadora está apagada o lejos.</strong> Los dos dispositivos deben estar en línea con filefinch abierto al mismo tiempo.</li><li><strong>Solo tienes un archivo pequeñito.</strong> Si ya está en un chat contigo mismo, puede ser más rápido.</li><li><strong>Hay un cable USB a la mano y tu red es muy lenta.</strong> Un cable todavía puede ganar con una conexión débil.</li></ul>
+<p>Para todo lo demás, sobre todo video en calidad completa y lotes grandes de fotos, escanear un solo QR code y enviar directo suele ser la forma más sencilla. Abre <a href="../../../app/">filefinch</a> en tu computadora y pruébalo.</p>
+</section>
+    <section id="steps" class="prose-sec tb-steps-sec"><h2>Paso a paso</h2><ol class="tb-gsteps"><li id="step-1"><span class="tb-stop" aria-hidden="true">1</span><div><h3>Muestra el código de emparejamiento en la computadora</h3><p>Abre la app de filefinch en un navegador de tu PC o Mac y toca Mostrar código de emparejamiento. Aparecen lado a lado 6 palabras y un QR code.</p></div></li><li id="step-2"><span class="tb-stop" aria-hidden="true">2</span><div><h3>Escanea el QR code o escribe las 6 palabras en el celular</h3><p>Abre filefinch en el celular, luego escanea el QR code con la cámara o escribe las 6 palabras en el cuadro ¿Tienes un código de emparejamiento? El QR code lleva las mismas palabras.</p></div></li><li id="step-3"><span class="tb-stop" aria-hidden="true">3</span><div><h3>O conecta sin relays</h3><p>Si la red bloquea los relays públicos, abre Opciones y elige Conectar sin relays (avanzado). Cada dispositivo muestra un QR code y un botón Copiar código, así que escanea el QR code en cada sentido o copia y pega los códigos.</p></div></li><li id="step-4"><span class="tb-stop" aria-hidden="true">4</span><div><h3>Escribe las palabras de confirmación en la computadora</h3><p>El celular muestra 6 palabras nuevas de confirmación. Escríbelas en la computadora. Si coinciden, los dos dispositivos se están comunicando directamente. En el modo sin relays, compara en cambio la huella de 12 dígitos en las dos pantallas.</p></div></li><li id="step-5"><span class="tb-stop" aria-hidden="true">5</span><div><h3>Elige fotos, videos o archivos en el celular</h3><p>Escoge qué enviar. Los archivos pasan byte por byte y puedes verlos en la computadora antes de guardarlos.</p></div></li></ol></section>
+    <section id="faq" class="prose-sec"><h2>Lo que la gente pregunta</h2><div class="tb-drawers"><div class="tb-drawer" v-data="{ o: false }" :class="o ? 'is-open' : ''"><h3><button type="button" id="gq0" aria-controls="ga0" :aria-expanded="o ? 'true' : 'false'" aria-expanded="false" @click="o = !o"><span class="tb-drawer-cap" aria-hidden="true"></span><span class="tb-drawer-q">¿Puedo pasar archivos de un iPhone a una PC con Windows sin cable?</span><svg class="tb-ic tb-chev" aria-hidden="true" focusable="false"><use href="#g-chevron-down"/></svg></button></h3><div class="tb-drawer-body" id="ga0" role="region" aria-labelledby="gq0"><p>Sí. filefinch funciona en Safari en el iPhone y en Chrome, Edge o Firefox en Windows, así que cualquier pareja puede conectarse. Los dos dispositivos solo necesitan un navegador moderno y conexión a una red.</p></div></div><div class="tb-drawer" v-data="{ o: false }" :class="o ? 'is-open' : ''"><h3><button type="button" id="gq1" aria-controls="ga1" :aria-expanded="o ? 'true' : 'false'" aria-expanded="false" @click="o = !o"><span class="tb-drawer-cap" aria-hidden="true"></span><span class="tb-drawer-q">¿El celular y la PC tienen que estar en el mismo Wi-Fi?</span><svg class="tb-ic tb-chev" aria-hidden="true" focusable="false"><use href="#g-chevron-down"/></svg></button></h3><div class="tb-drawer-body" id="ga1" role="region" aria-labelledby="gq1"><p>No, pero ayuda. En el mismo Wi-Fi el tráfico se queda en la red local y suele ser mucho más rápido. Entre redes distintas también funciona, limitado por la conexión más lenta. El emparejamiento con 6 palabras necesita internet en los dos dispositivos, mientras que Conectar sin relays (avanzado) también funciona en una red local sin internet una vez que la app está cargada.</p></div></div><div class="tb-drawer" v-data="{ o: false }" :class="o ? 'is-open' : ''"><h3><button type="button" id="gq2" aria-controls="ga2" :aria-expanded="o ? 'true' : 'false'" aria-expanded="false" @click="o = !o"><span class="tb-drawer-cap" aria-hidden="true"></span><span class="tb-drawer-q">¿Tengo que escribir las 6 palabras en el celular?</span><svg class="tb-ic tb-chev" aria-hidden="true" focusable="false"><use href="#g-chevron-down"/></svg></button></h3><div class="tb-drawer-body" id="ga2" role="region" aria-labelledby="gq2"><p>No. Puedes escanear el QR code que aparece junto a las palabras, porque lleva las mismas 6 palabras. Si las escribes, bastan las primeras cuatro letras de cada una y un solo error de tecleo se corrige solo.</p></div></div><div class="tb-drawer" v-data="{ o: false }" :class="o ? 'is-open' : ''"><h3><button type="button" id="gq3" aria-controls="ga3" :aria-expanded="o ? 'true' : 'false'" aria-expanded="false" @click="o = !o"><span class="tb-drawer-cap" aria-hidden="true"></span><span class="tb-drawer-q">¿Mis fotos y videos pierden calidad?</span><svg class="tb-ic tb-chev" aria-hidden="true" focusable="false"><use href="#g-chevron-down"/></svg></button></h3><div class="tb-drawer-body" id="ga3" role="region" aria-labelledby="gq3"><p>No. filefinch envía los archivos byte por byte, sin recomprimir y con los metadatos tal cual. El archivo en la PC es idéntico al del celular.</p></div></div><div class="tb-drawer" v-data="{ o: false }" :class="o ? 'is-open' : ''"><h3><button type="button" id="gq4" aria-controls="ga4" :aria-expanded="o ? 'true' : 'false'" aria-expanded="false" @click="o = !o"><span class="tb-drawer-cap" aria-hidden="true"></span><span class="tb-drawer-q">¿Necesito instalar una app en el celular?</span><svg class="tb-ic tb-chev" aria-hidden="true" focusable="false"><use href="#g-chevron-down"/></svg></button></h3><div class="tb-drawer-body" id="ga4" role="region" aria-labelledby="gq4"><p>No. filefinch funciona en el navegador del celular. Si lo usas seguido, puedes agregarlo a la pantalla de inicio como app web instalable, pero es opcional.</p></div></div><div class="tb-drawer" v-data="{ o: false }" :class="o ? 'is-open' : ''"><h3><button type="button" id="gq5" aria-controls="ga5" :aria-expanded="o ? 'true' : 'false'" aria-expanded="false" @click="o = !o"><span class="tb-drawer-cap" aria-hidden="true"></span><span class="tb-drawer-q">¿Por qué se pausó mi transferencia al cambiar de app en el celular?</span><svg class="tb-ic tb-chev" aria-hidden="true" focusable="false"><use href="#g-chevron-down"/></svg></button></h3><div class="tb-drawer-body" id="ga5" role="region" aria-labelledby="gq5"><p>Los navegadores móviles pueden pausar las pestañas en segundo plano para ahorrar batería. Mantén filefinch al frente y la pantalla encendida durante transferencias largas, y reconecta para reanudar si se detiene.</p></div></div></div></section>
+  </article>
+</div>
+<section class="tb-related" aria-labelledby="related-h"><h2 id="related-h">Sigue leyendo</h2><div class="tb-dockets"><a class="tb-docket" href="../../../guides/send-a-whole-folder/" hreflang="en"><span class="tb-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" aria-hidden="true" class="tb-spot tb-spot-rack"><defs><pattern id="tbg-rack-u43" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".8" fill="var(--tb-grain)"/><circle cx="4.5" cy="4.5" r=".6" fill="var(--tb-grain)"/></pattern></defs><ellipse cx="320" cy="372" rx="290" ry="16" fill="var(--tb-shadow)"/><rect x="40" y="330" width="560" height="36" rx="8" fill="var(--tb-enamel2)"/><rect x="40" y="330" width="560" height="36" rx="8" fill="url(#tbg-rack-u43)"/><rect x="40" y="326" width="560" height="9" rx="4" fill="var(--tb-brass)"/>
+<rect x="60" y="60" width="520" height="250" rx="14" fill="var(--tb-enamel)"/>
+<rect x="60" y="60" width="520" height="18" rx="9" fill="var(--tb-brass)"/>
+<rect x="80" y="40" width="200" height="34" rx="6" fill="var(--tb-card)" stroke="var(--tb-brass)" stroke-width="3"/>
+<path d="M96 52h40l8 8h120" stroke="var(--tb-coral2)" stroke-width="4" fill="none" stroke-linecap="round"/>
+<g transform="translate(100 150)"><rect x="-30" y="-46" width="60" height="92" rx="8" fill="var(--tb-enamel2)"/><g transform="rotate(-90)"><g class="tb-capsule">
+<rect x="-35" y="-14" width="70" height="28" rx="14" fill="var(--tb-glass-soft)" stroke="var(--tb-glass)" stroke-width="2.4"/>
+<rect x="-22.4" y="-9" width="44.8" height="18" rx="3" fill="var(--tb-coral)" opacity=".9"/>
+<path d="M-18.4 -5h36.8" stroke="var(--tb-cream)" stroke-width="2" opacity=".6"/>
+<path d="M-35 0a14 14 0 0 1 14 -14h4v28h-4a14 14 0 0 1 -14 -14Z" fill="var(--tb-brass)"/>
+<path d="M35 0a14 14 0 0 0 -14 -14h-4v28h4a14 14 0 0 0 14 -14Z" fill="var(--tb-brass)"/>
+<path d="M-31 -6.3a9.799999999999999 9.799999999999999 0 0 1 8.4 -4.8999999999999995" stroke="var(--tb-brass-hi)" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+<path d="M-21 -11h42" stroke="var(--tb-glass-hi)" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+
+</g></g></g><g transform="translate(188 150)"><rect x="-30" y="-46" width="60" height="92" rx="8" fill="var(--tb-enamel2)"/><g transform="rotate(-90)"><g class="tb-capsule">
+<rect x="-35" y="-14" width="70" height="28" rx="14" fill="var(--tb-glass-soft)" stroke="var(--tb-glass)" stroke-width="2.4"/>
+<rect x="-22.4" y="-9" width="44.8" height="18" rx="3" fill="var(--tb-coral)" opacity=".9"/>
+<path d="M-18.4 -5h36.8" stroke="var(--tb-cream)" stroke-width="2" opacity=".6"/>
+<path d="M-35 0a14 14 0 0 1 14 -14h4v28h-4a14 14 0 0 1 -14 -14Z" fill="var(--tb-brass)"/>
+<path d="M35 0a14 14 0 0 0 -14 -14h-4v28h4a14 14 0 0 0 14 -14Z" fill="var(--tb-brass)"/>
+<path d="M-31 -6.3a9.799999999999999 9.799999999999999 0 0 1 8.4 -4.8999999999999995" stroke="var(--tb-brass-hi)" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+<path d="M-21 -11h42" stroke="var(--tb-glass-hi)" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+
+</g></g></g><g transform="translate(276 150)"><rect x="-30" y="-46" width="60" height="92" rx="8" fill="var(--tb-enamel2)"/><g transform="rotate(-90)"><g class="tb-capsule">
+<rect x="-35" y="-14" width="70" height="28" rx="14" fill="var(--tb-glass-soft)" stroke="var(--tb-glass)" stroke-width="2.4"/>
+<rect x="-22.4" y="-9" width="44.8" height="18" rx="3" fill="var(--tb-coral)" opacity=".9"/>
+<path d="M-18.4 -5h36.8" stroke="var(--tb-cream)" stroke-width="2" opacity=".6"/>
+<path d="M-35 0a14 14 0 0 1 14 -14h4v28h-4a14 14 0 0 1 -14 -14Z" fill="var(--tb-brass)"/>
+<path d="M35 0a14 14 0 0 0 -14 -14h-4v28h4a14 14 0 0 0 14 -14Z" fill="var(--tb-brass)"/>
+<path d="M-31 -6.3a9.799999999999999 9.799999999999999 0 0 1 8.4 -4.8999999999999995" stroke="var(--tb-brass-hi)" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+<path d="M-21 -11h42" stroke="var(--tb-glass-hi)" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+
+</g></g></g><g transform="translate(364 150)"><rect x="-30" y="-46" width="60" height="92" rx="8" fill="var(--tb-enamel2)"/><g transform="rotate(-90)"><g class="tb-capsule">
+<rect x="-35" y="-14" width="70" height="28" rx="14" fill="var(--tb-glass-soft)" stroke="var(--tb-glass)" stroke-width="2.4"/>
+<rect x="-22.4" y="-9" width="44.8" height="18" rx="3" fill="var(--tb-coral)" opacity=".9"/>
+<path d="M-18.4 -5h36.8" stroke="var(--tb-cream)" stroke-width="2" opacity=".6"/>
+<path d="M-35 0a14 14 0 0 1 14 -14h4v28h-4a14 14 0 0 1 -14 -14Z" fill="var(--tb-brass)"/>
+<path d="M35 0a14 14 0 0 0 -14 -14h-4v28h4a14 14 0 0 0 14 -14Z" fill="var(--tb-brass)"/>
+<path d="M-31 -6.3a9.799999999999999 9.799999999999999 0 0 1 8.4 -4.8999999999999995" stroke="var(--tb-brass-hi)" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+<path d="M-21 -11h42" stroke="var(--tb-glass-hi)" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+
+</g></g></g><g transform="translate(452 150)"><rect x="-30" y="-46" width="60" height="92" rx="8" fill="var(--tb-enamel2)"/><g transform="rotate(-90)"><g class="tb-capsule">
+<rect x="-35" y="-14" width="70" height="28" rx="14" fill="var(--tb-glass-soft)" stroke="var(--tb-glass)" stroke-width="2.4"/>
+<rect x="-22.4" y="-9" width="44.8" height="18" rx="3" fill="var(--tb-coral)" opacity=".9"/>
+<path d="M-18.4 -5h36.8" stroke="var(--tb-cream)" stroke-width="2" opacity=".6"/>
+<path d="M-35 0a14 14 0 0 1 14 -14h4v28h-4a14 14 0 0 1 -14 -14Z" fill="var(--tb-brass)"/>
+<path d="M35 0a14 14 0 0 0 -14 -14h-4v28h4a14 14 0 0 0 14 -14Z" fill="var(--tb-brass)"/>
+<path d="M-31 -6.3a9.799999999999999 9.799999999999999 0 0 1 8.4 -4.8999999999999995" stroke="var(--tb-brass-hi)" stroke-width="2" fill="none" stroke-linecap="round"/>
+<rect x="-5" y="-16" width="10" height="32" rx="2" fill="var(--tb-ink)"/><circle cx="0" cy="0" r="2.4" fill="var(--tb-lamp)"/>
+<path d="M-21 -11h42" stroke="var(--tb-glass-hi)" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+
+</g></g></g><g transform="translate(540 150)"><rect x="-30" y="-46" width="60" height="92" rx="8" fill="var(--tb-enamel2)"/><g transform="rotate(-90)"><g class="tb-capsule">
+<rect x="-35" y="-14" width="70" height="28" rx="14" fill="var(--tb-glass-soft)" stroke="var(--tb-glass)" stroke-width="2.4"/>
+<rect x="-22.4" y="-9" width="44.8" height="18" rx="3" fill="var(--tb-coral)" opacity=".9"/>
+<path d="M-18.4 -5h36.8" stroke="var(--tb-cream)" stroke-width="2" opacity=".6"/>
+<path d="M-35 0a14 14 0 0 1 14 -14h4v28h-4a14 14 0 0 1 -14 -14Z" fill="var(--tb-brass)"/>
+<path d="M35 0a14 14 0 0 0 -14 -14h-4v28h4a14 14 0 0 0 14 -14Z" fill="var(--tb-brass)"/>
+<path d="M-31 -6.3a9.799999999999999 9.799999999999999 0 0 1 8.4 -4.8999999999999995" stroke="var(--tb-brass-hi)" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+<path d="M-21 -11h42" stroke="var(--tb-glass-hi)" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+
+</g></g></g><g transform="translate(100 250)"><rect x="-30" y="-46" width="60" height="92" rx="8" fill="var(--tb-enamel2)"/><g transform="rotate(-90)"><g class="tb-capsule">
+<rect x="-35" y="-14" width="70" height="28" rx="14" fill="var(--tb-glass-soft)" stroke="var(--tb-glass)" stroke-width="2.4"/>
+<rect x="-22.4" y="-9" width="44.8" height="18" rx="3" fill="var(--tb-coral)" opacity=".9"/>
+<path d="M-18.4 -5h36.8" stroke="var(--tb-cream)" stroke-width="2" opacity=".6"/>
+<path d="M-35 0a14 14 0 0 1 14 -14h4v28h-4a14 14 0 0 1 -14 -14Z" fill="var(--tb-brass)"/>
+<path d="M35 0a14 14 0 0 0 -14 -14h-4v28h4a14 14 0 0 0 14 -14Z" fill="var(--tb-brass)"/>
+<path d="M-31 -6.3a9.799999999999999 9.799999999999999 0 0 1 8.4 -4.8999999999999995" stroke="var(--tb-brass-hi)" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+<path d="M-21 -11h42" stroke="var(--tb-glass-hi)" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+
+</g></g></g><g transform="translate(188 250)"><rect x="-30" y="-46" width="60" height="92" rx="8" fill="var(--tb-enamel2)"/><g transform="rotate(-90)"><g class="tb-capsule">
+<rect x="-35" y="-14" width="70" height="28" rx="14" fill="var(--tb-glass-soft)" stroke="var(--tb-glass)" stroke-width="2.4"/>
+<rect x="-22.4" y="-9" width="44.8" height="18" rx="3" fill="var(--tb-coral)" opacity=".9"/>
+<path d="M-18.4 -5h36.8" stroke="var(--tb-cream)" stroke-width="2" opacity=".6"/>
+<path d="M-35 0a14 14 0 0 1 14 -14h4v28h-4a14 14 0 0 1 -14 -14Z" fill="var(--tb-brass)"/>
+<path d="M35 0a14 14 0 0 0 -14 -14h-4v28h4a14 14 0 0 0 14 -14Z" fill="var(--tb-brass)"/>
+<path d="M-31 -6.3a9.799999999999999 9.799999999999999 0 0 1 8.4 -4.8999999999999995" stroke="var(--tb-brass-hi)" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+<path d="M-21 -11h42" stroke="var(--tb-glass-hi)" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+
+</g></g></g><g transform="translate(276 250)"><rect x="-30" y="-46" width="60" height="92" rx="8" fill="var(--tb-enamel2)"/><g transform="rotate(-90)"><g class="tb-capsule">
+<rect x="-35" y="-14" width="70" height="28" rx="14" fill="var(--tb-glass-soft)" stroke="var(--tb-glass)" stroke-width="2.4"/>
+<rect x="-22.4" y="-9" width="44.8" height="18" rx="3" fill="var(--tb-coral)" opacity=".9"/>
+<path d="M-18.4 -5h36.8" stroke="var(--tb-cream)" stroke-width="2" opacity=".6"/>
+<path d="M-35 0a14 14 0 0 1 14 -14h4v28h-4a14 14 0 0 1 -14 -14Z" fill="var(--tb-brass)"/>
+<path d="M35 0a14 14 0 0 0 -14 -14h-4v28h4a14 14 0 0 0 14 -14Z" fill="var(--tb-brass)"/>
+<path d="M-31 -6.3a9.799999999999999 9.799999999999999 0 0 1 8.4 -4.8999999999999995" stroke="var(--tb-brass-hi)" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+<path d="M-21 -11h42" stroke="var(--tb-glass-hi)" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+
+</g></g></g><g transform="translate(364 250)"><rect x="-30" y="-46" width="60" height="92" rx="8" fill="var(--tb-enamel2)"/><g transform="rotate(-90)"><g class="tb-capsule">
+<rect x="-35" y="-14" width="70" height="28" rx="14" fill="var(--tb-glass-soft)" stroke="var(--tb-glass)" stroke-width="2.4"/>
+<rect x="-22.4" y="-9" width="44.8" height="18" rx="3" fill="var(--tb-coral)" opacity=".9"/>
+<path d="M-18.4 -5h36.8" stroke="var(--tb-cream)" stroke-width="2" opacity=".6"/>
+<path d="M-35 0a14 14 0 0 1 14 -14h4v28h-4a14 14 0 0 1 -14 -14Z" fill="var(--tb-brass)"/>
+<path d="M35 0a14 14 0 0 0 -14 -14h-4v28h4a14 14 0 0 0 14 -14Z" fill="var(--tb-brass)"/>
+<path d="M-31 -6.3a9.799999999999999 9.799999999999999 0 0 1 8.4 -4.8999999999999995" stroke="var(--tb-brass-hi)" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+<path d="M-21 -11h42" stroke="var(--tb-glass-hi)" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+
+</g></g></g><g transform="translate(452 250)"><rect x="-30" y="-46" width="60" height="92" rx="8" fill="var(--tb-enamel2)"/><g transform="rotate(-90)"><g class="tb-capsule">
+<rect x="-35" y="-14" width="70" height="28" rx="14" fill="var(--tb-glass-soft)" stroke="var(--tb-glass)" stroke-width="2.4"/>
+<rect x="-22.4" y="-9" width="44.8" height="18" rx="3" fill="var(--tb-coral)" opacity=".9"/>
+<path d="M-18.4 -5h36.8" stroke="var(--tb-cream)" stroke-width="2" opacity=".6"/>
+<path d="M-35 0a14 14 0 0 1 14 -14h4v28h-4a14 14 0 0 1 -14 -14Z" fill="var(--tb-brass)"/>
+<path d="M35 0a14 14 0 0 0 -14 -14h-4v28h4a14 14 0 0 0 14 -14Z" fill="var(--tb-brass)"/>
+<path d="M-31 -6.3a9.799999999999999 9.799999999999999 0 0 1 8.4 -4.8999999999999995" stroke="var(--tb-brass-hi)" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+<path d="M-21 -11h42" stroke="var(--tb-glass-hi)" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+
+</g></g></g><g transform="translate(540 250)"><rect x="-30" y="-46" width="60" height="92" rx="8" fill="var(--tb-enamel2)"/><g transform="rotate(-90)"><g class="tb-capsule">
+<rect x="-35" y="-14" width="70" height="28" rx="14" fill="var(--tb-glass-soft)" stroke="var(--tb-glass)" stroke-width="2.4"/>
+<rect x="-22.4" y="-9" width="44.8" height="18" rx="3" fill="var(--tb-coral)" opacity=".9"/>
+<path d="M-18.4 -5h36.8" stroke="var(--tb-cream)" stroke-width="2" opacity=".6"/>
+<path d="M-35 0a14 14 0 0 1 14 -14h4v28h-4a14 14 0 0 1 -14 -14Z" fill="var(--tb-brass)"/>
+<path d="M35 0a14 14 0 0 0 -14 -14h-4v28h4a14 14 0 0 0 14 -14Z" fill="var(--tb-brass)"/>
+<path d="M-31 -6.3a9.799999999999999 9.799999999999999 0 0 1 8.4 -4.8999999999999995" stroke="var(--tb-brass-hi)" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+<path d="M-21 -11h42" stroke="var(--tb-glass-hi)" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+
+</g></g></g>
+<circle cx="80" cy="290" r="4" fill="var(--tb-brass)"/><circle cx="78.8" cy="288.8" r="1.6" fill="var(--tb-brass-hi)"/><circle cx="560" cy="290" r="4" fill="var(--tb-brass)"/><circle cx="558.8" cy="288.8" r="1.6" fill="var(--tb-brass-hi)"/></svg></span><span class="tb-docket-k">Folders <span class="tb-docket-lang">EN</span></span><span class="tb-docket-t" lang="en">Send a whole folder, subfolders and all</span><span class="tb-docket-more">Leer la guía <svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-arrow-right"/></svg></span></a><a class="tb-docket" href="../../../guides/sync-folders-between-computers-without-cloud/" hreflang="en"><span class="tb-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" aria-hidden="true" class="tb-spot tb-spot-stations"><defs><pattern id="tbg-pc-u44" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".8" fill="var(--tb-grain)"/><circle cx="4.5" cy="4.5" r=".6" fill="var(--tb-grain)"/></pattern></defs><ellipse cx="320" cy="372" rx="290" ry="16" fill="var(--tb-shadow)"/><rect x="40" y="330" width="560" height="36" rx="8" fill="var(--tb-enamel2)"/><rect x="40" y="330" width="560" height="36" rx="8" fill="url(#tbg-pc-u44)"/><rect x="40" y="326" width="560" height="9" rx="4" fill="var(--tb-brass)"/><defs><path id="tbp-pc-u44" d="M150 200 C150 70 230 50 320 50 C410 50 490 70 490 200"/></defs>
+<path d="M150 200 C150 70 230 50 320 50 C410 50 490 70 490 200" fill="none" stroke="var(--tb-glass)" stroke-width="30" stroke-linecap="round" opacity=".55"/>
+<path d="M150 200 C150 70 230 50 320 50 C410 50 490 70 490 200" fill="none" stroke="var(--tb-glass-soft)" stroke-width="26" stroke-linecap="round"/>
+<path d="M150 200 C150 70 230 50 320 50 C410 50 490 70 490 200" fill="none" stroke="var(--tb-glass-hi)" stroke-width="3" stroke-linecap="round" opacity=".75" transform="translate(0 -7.280000000000001)"/>
+<g transform="translate(320 50)"><g class="tb-capsule">
+<rect x="-26" y="-11" width="52" height="22" rx="11" fill="var(--tb-glass-soft)" stroke="var(--tb-glass)" stroke-width="2.4"/>
+<rect x="-16.1" y="-6" width="32.2" height="12" rx="3" fill="var(--tb-coral)" opacity=".9"/>
+<path d="M-12.100000000000001 -2h24.200000000000003" stroke="var(--tb-cream)" stroke-width="2" opacity=".6"/>
+<path d="M-26 0a11 11 0 0 1 11 -11h4v22h-4a11 11 0 0 1 -11 -11Z" fill="var(--tb-brass)"/>
+<path d="M26 0a11 11 0 0 0 -11 -11h-4v22h4a11 11 0 0 0 11 -11Z" fill="var(--tb-brass)"/>
+<path d="M-22 -4.95a7.699999999999999 7.699999999999999 0 0 1 6.6 -3.8499999999999996" stroke="var(--tb-brass-hi)" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+<path d="M-15 -8h30" stroke="var(--tb-glass-hi)" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+
+</g></g>
+<g transform="translate(206 84) rotate(-38)"><g class="tb-capsule">
+<rect x="-20" y="-9" width="40" height="18" rx="9" fill="var(--tb-glass-soft)" stroke="var(--tb-glass)" stroke-width="2.4"/>
+<rect x="-11.9" y="-4" width="23.8" height="8" rx="3" fill="var(--tb-coral)" opacity=".9"/>
+<path d="M-7.9 0h15.8" stroke="var(--tb-cream)" stroke-width="2" opacity=".6"/>
+<path d="M-20 0a9 9 0 0 1 9 -9h4v18h-4a9 9 0 0 1 -9 -9Z" fill="var(--tb-brass)"/>
+<path d="M20 0a9 9 0 0 0 -9 -9h-4v18h4a9 9 0 0 0 9 -9Z" fill="var(--tb-brass)"/>
+<path d="M-16 -4.05a6.3 6.3 0 0 1 5.3999999999999995 -3.15" stroke="var(--tb-brass-hi)" stroke-width="2" fill="none" stroke-linecap="round"/>
+<rect x="-5" y="-11" width="10" height="22" rx="2" fill="var(--tb-ink)"/><circle cx="0" cy="0" r="2.4" fill="var(--tb-lamp)"/>
+<path d="M-11 -6h22" stroke="var(--tb-glass-hi)" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+
+</g></g>
+<g transform="translate(150 330) scale(0.72)">
+<path d="M-120 0h240l-14 -18h-212Z" fill="var(--tb-enamel2)"/>
+<rect x="-112" y="-158" width="224" height="140" rx="10" fill="var(--tb-enamel)"/>
+<rect x="-102" y="-148" width="204" height="120" rx="5" fill="var(--tb-screen)"/>
+<rect x="-94" y="-140" width="96" height="10" rx="3" fill="var(--tb-screen-hi)"/>
+<rect x="-94" y="-122" width="188" height="26" rx="5" fill="var(--tb-screen-hi)"/>
+<rect x="-86" y="-114" width="28" height="10" rx="3" fill="var(--tb-coral)"/>
+<rect x="-52" y="-114" width="86" height="4" rx="2" fill="var(--tb-glass)" opacity=".9"/>
+<rect x="-52" y="-106" width="56" height="4" rx="2" fill="var(--tb-ink2)" opacity=".6"/>
+<rect x="-94" y="-88" width="188" height="8" rx="4" fill="var(--tb-screen-hi)"/>
+<rect x="-94" y="-88" width="124" height="8" rx="4" fill="var(--tb-glass)"/>
+<rect x="-94" y="-72" width="60" height="22" rx="4" fill="var(--tb-screen-hi)"/>
+<rect x="-28" y="-72" width="60" height="22" rx="4" fill="var(--tb-screen-hi)"/>
+<rect x="38" y="-72" width="56" height="22" rx="4" fill="var(--tb-screen-hi)"/>
+<path d="M-112 -18h224" stroke="var(--tb-brass)" stroke-width="3"/>
+<path d="M-20 -6h40" stroke="var(--tb-ink2)" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+</g><g transform="translate(490 330) scale(0.78)">
+<path d="M-70 0h140l-10 -14h-120Z" fill="var(--tb-enamel2)"/>
+<path d="M-14 -14h28l-6 -30h-16Z" fill="var(--tb-brass)"/>
+<rect x="-110" y="-176" width="220" height="134" rx="10" fill="var(--tb-enamel)"/>
+<rect x="-100" y="-166" width="200" height="114" rx="5" fill="var(--tb-screen)"/>
+<rect x="-92" y="-158" width="56" height="98" rx="4" fill="var(--tb-screen-hi)"/>
+<rect x="-28" y="-158" width="120" height="44" rx="4" fill="var(--tb-screen-hi)"/>
+<path d="M-20 -122l14 -18 10 12 8 -8 16 14Z" fill="var(--tb-glass)" opacity=".8"/>
+<rect x="-28" y="-106" width="120" height="6" rx="3" fill="var(--tb-glass)"/>
+<rect x="-28" y="-94" width="80" height="6" rx="3" fill="var(--tb-ink2)" opacity=".5"/>
+<rect x="-28" y="-80" width="44" height="16" rx="4" fill="var(--tb-coral)"/>
+</g></svg></span><span class="tb-docket-k">Sync <span class="tb-docket-lang">EN</span></span><span class="tb-docket-t" lang="en">Keep a folder in sync between two computers</span><span class="tb-docket-more">Leer la guía <svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-arrow-right"/></svg></span></a><a class="tb-docket" href="../../../guides/is-webrtc-file-sharing-safe/" hreflang="en"><span class="tb-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" aria-hidden="true" class="tb-spot tb-spot-sealed"><defs><pattern id="tbg-sealed-u45" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".8" fill="var(--tb-grain)"/><circle cx="4.5" cy="4.5" r=".6" fill="var(--tb-grain)"/></pattern></defs><ellipse cx="320" cy="372" rx="290" ry="16" fill="var(--tb-shadow)"/><rect x="40" y="330" width="560" height="36" rx="8" fill="var(--tb-enamel2)"/><rect x="40" y="330" width="560" height="36" rx="8" fill="url(#tbg-sealed-u45)"/><rect x="40" y="326" width="560" height="9" rx="4" fill="var(--tb-brass)"/>
+<g transform="translate(320 200) rotate(-6)">
+<rect x="-210" y="-70" width="420" height="140" rx="70" fill="var(--tb-glass-soft)" stroke="var(--tb-glass)" stroke-width="5"/>
+<rect x="-150" y="-46" width="300" height="92" rx="10" fill="var(--tb-coral)"/>
+<rect x="-136" y="-34" width="120" height="68" rx="6" fill="var(--tb-cream)"/>
+<path d="M-124 -16h96M-124 0h80M-124 16h88" stroke="var(--tb-ink2)" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+<rect x="0" y="-34" width="56" height="68" rx="6" fill="var(--tb-cream)" opacity=".9"/><path d="M8 20l14 -22 10 14 6 -8 12 16Z" fill="var(--tb-glass)"/>
+<rect x="70" y="-34" width="66" height="68" rx="6" fill="var(--tb-cream)" opacity=".9"/><path d="M84 -20h38M84 -6h30" stroke="var(--tb-coral2)" stroke-width="5" stroke-linecap="round"/>
+<path d="M-210 0a70 70 0 0 1 70 -70h14v140h-14a70 70 0 0 1 -70 -70Z" fill="var(--tb-brass)"/>
+<path d="M210 0a70 70 0 0 0 -70 -70h-14v140h14a70 70 0 0 0 70 -70Z" fill="var(--tb-brass)"/>
+<path d="M-190 -30a50 50 0 0 1 30 -26" stroke="var(--tb-brass-hi)" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M-140 -62h280" stroke="var(--tb-glass-hi)" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+<rect x="-24" y="-82" width="48" height="164" rx="8" fill="var(--tb-ink)"/>
+<path d="M-24 -50h48M-24 50h48" stroke="var(--tb-brass)" stroke-width="3"/>
+<g transform="translate(0 0)"><rect x="-15" y="-10" width="30" height="24" rx="4" fill="var(--tb-lamp)"/><path d="M-9 -10v-8a9 9 0 0 1 18 0v8" stroke="var(--tb-lamp)" stroke-width="5" fill="none"/><circle cx="0" cy="2" r="3.5" fill="var(--tb-ink)"/></g>
+</g>
+<g transform="translate(110 96)"><circle r="34" fill="var(--tb-card)" stroke="var(--tb-brass)" stroke-width="4"/><rect x="-13" y="-6" width="26" height="22" rx="4" fill="var(--tb-glass)"/><path d="M-8 -6v-6a8 8 0 0 1 16 0v6" stroke="var(--tb-glass)" stroke-width="4.5" fill="none"/><text y="30" dy="22" text-anchor="middle" font-family="'Michroma', sans-serif" font-size="11" fill="var(--tb-ink2)">DTLS</text></g>
+<g transform="translate(540 300)"><circle r="30" fill="var(--tb-card)" stroke="var(--tb-brass)" stroke-width="4"/><path d="M-12 4a12 12 0 1 1 10 -12l14 0 0 8-4 0 0 6-6 0 0 -6" fill="none" stroke="var(--tb-coral2)" stroke-width="4" stroke-linejoin="round"/></g></svg></span><span class="tb-docket-k">Security <span class="tb-docket-lang">EN</span></span><span class="tb-docket-t" lang="en">What a filefinch transfer protects, and what it does not</span><span class="tb-docket-more">Leer la guía <svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-arrow-right"/></svg></span></a></div></section>
+</div>
+</main>
+<footer class="tb-foot">
+  <div class="tb-foot-in">
+    <div class="tb-foot-brand">
+      <a class="tb-brand" href="../../../es/"><img src="../../../favicon.svg" width="34" height="34" alt=""><span>filefinch</span></a>
+      <p>Envía archivos y carpetas completas directo entre tus propios dispositivos. De igual a igual en el navegador: ningún servidor nuestro, ninguna cuenta, nada guardado en línea.</p>
+      <p class="tb-foot-made">Hecho por <strong>Alexandre Kohler</strong> (<a href="https://github.com/kwy404" rel="me noopener">GitHub</a> y <a href="https://www.linkedin.com/in/alexandre-silva-173687256/" rel="me noopener">LinkedIn</a>).</p>
+      <p class="tb-foot-built">Hecho con <a href="https://github.com/kwy404/monsoon" rel="noopener">Monsoon</a>, <a href="https://github.com/kwy404/Voodoo.js" rel="noopener">Voodoo.js</a> y <a href="https://github.com/kwy404/glyphfox" rel="noopener">glyphfox</a>.</p>
+    </div>
+    <div>
+      <h2 class="tb-foot-h">filefinch</h2>
+      <ul class="tb-foot-list"><li><a href="../../../app/">Abrir la app</a></li><li><a href="../../../es/#how">Cómo funciona</a></li><li><a href="../../../es/guias/">Todas las guías</a></li><li><a href="https://github.com/kwy404/filefinch" rel="noopener">Código en GitHub</a></li><li><a href="https://github.com/kwy404/filefinch/blob/main/SECURITY.md" rel="noopener">Política de seguridad</a></li><li><a href="https://github.com/kwy404/filefinch/blob/main/CHANGELOG.md" rel="noopener">Registro de cambios</a></li></ul>
+    </div>
+    <div>
+      <h2 class="tb-foot-h">Guías</h2>
+      <ul class="tb-foot-list"><li><a href="../../../es/guias/transferir-archivos-del-celular-a-la-pc-sin-cable/">Celular a computadora</a></li></ul>
+    </div>
+    <div>
+      <h2 class="tb-foot-h">Más de kwy404</h2>
+      <ul class="tb-foot-list tb-foot-more"><li><a href="https://kwy404.github.io/monsoon/" rel="noopener">Monsoon</a><small>framework de CSS sin paso de compilación</small></li><li><a href="https://kwy404.github.io/Voodoo.js/" rel="noopener">Voodoo.js</a><small>atributos HTML reactivos</small></li><li><a href="https://kwy404.github.io/glyphfox/" rel="noopener">glyphfox</a><small>íconos que se mueven, se transforman y se fusionan</small></li><li><a href="https://kwy404.github.io/howlden/" rel="noopener">howlden</a><small>salas de voz y chat de igual a igual, sin servidor</small></li><li><a href="https://kwy404.github.io/installkite/" rel="noopener">installkite</a><small>convierte cualquier sitio en una PWA instalable</small></li><li><a href="https://kwy404.github.io/kastor/" rel="noopener">kastor</a><small>ORM de TypeScript para casi cualquier base de datos</small></li></ul>
+    </div>
+  </div>
+  <p class="tb-foot-legal"><span>Licencia MIT. Gratis y de código abierto, sin rastreo.</span> <span>filefinch 0.4.0</span></p>
+</footer>
+</body>
+</html>

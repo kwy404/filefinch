@@ -65,13 +65,15 @@
   var NAMES = {
     en: { newyear: 'New Year', carnival: 'Carnival', easter: 'Easter', valentine: "Valentine's Day", junina: 'Midsummer', halloween: 'Halloween', christmas: 'Christmas' },
     pt: { newyear: 'Ano Novo', carnival: 'Carnaval', easter: 'Páscoa', valentine: 'Namorados', junina: 'Festa Junina', halloween: 'Halloween', christmas: 'Natal' },
+    es: { newyear: 'Año Nuevo', carnival: 'Carnaval', easter: 'Pascua', valentine: 'San Valentín', junina: 'Fiesta de San Juan', halloween: 'Halloween', christmas: 'Navidad' },
+    ja: { newyear: 'お正月', carnival: 'カーニバル', easter: 'イースター', valentine: 'バレンタイン', junina: '夏至祭', halloween: 'ハロウィン', christmas: 'クリスマス' },
   };
 
   // Display name. The June theme is Festa Junina for pt-BR visitors.
   function label(id, uiLang, visitorLang) {
-    var pt = /^pt/i.test(uiLang || '');
+    var l = String(uiLang || '').slice(0, 2).toLowerCase();
     if (id === 'junina' && isBR(visitorLang == null ? g.navigator && g.navigator.language : visitorLang)) return 'Festa Junina';
-    return (pt ? NAMES.pt : NAMES.en)[id] || id;
+    return (NAMES[l] || NAMES.en)[id] || id;
   }
 
   function apply(doc) {

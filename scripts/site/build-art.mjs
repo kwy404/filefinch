@@ -90,6 +90,8 @@ function findBrowser() {
 }
 
 /** Renders SVG strings to PNG files with one headless browser through playwright-core. */
+const OG_FONTS = 'https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600&family=BIZ+UDPGothic:wght@700&family=Michroma&family=Young+Serif&display=block';
+
 async function renderWithPlaywright(browserPath, jobs) {
   let chromium;
   try {
@@ -102,7 +104,9 @@ async function renderWithPlaywright(browserPath, jobs) {
     const page = await browser.newPage();
     for (const job of jobs) {
       await page.setViewportSize({ width: job.width, height: job.height });
-      await page.setContent(`<!doctype html><html><body style="margin:0;overflow:hidden">${job.svg}</body></html>`);
+      // The site fonts come from Google Fonts. Offline, the fallbacks in the SVG are used.
+      await page.setContent(`<!doctype html><html><head><link rel="stylesheet" href="${OG_FONTS}"></head><body style="margin:0;overflow:hidden">${job.svg}</body></html>`, { waitUntil: 'networkidle', timeout: 20000 }).catch(() => {});
+      await page.evaluate(() => document.fonts.ready);
       const out = join(root, job.out);
       mkdirSync(dirname(out), { recursive: true });
       await page.screenshot({ path: out, clip: { x: 0, y: 0, width: job.width, height: job.height }, omitBackground: true });

@@ -1,309 +1,338 @@
-// The filefinch landing page: a confident centered hero over a real product
-// shot of the app (taken by shots.mjs), the platforms it runs on, five steps,
-// a bento of features with more product shots, privacy and the honest part,
-// device scenarios, a comparison, honest limits, the FAQ, guides and a
-// closing call to action with Finn. The site is dark only.
+// The filefinch landing page, in four languages: the dispatch office. A hero
+// with two stations joined by one glass tube, the dispatch counter demo, the
+// six word slip, the route of five stations, the features with real product
+// shots, privacy with gauges, device scenarios, mail room or private tube,
+// the rules of the tube, capsule drawer FAQ, guides and the closing band.
 // Every claim here must match the app in docs/app/.
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { SITE, REPO, AUTHOR, UPDATED, VERSION, esc } from './layout.mjs';
-import { art, card } from './guides.mjs';
+import { AUTHOR, REPO, SITE, UPDATED, VERSION, esc } from './layout.mjs';
+import { BASE, GUIDE_BASE, LANGS, STR } from './i18n.mjs';
+import { g } from './glyphs.mjs';
 import { PLATFORMS, platformMark } from './art/platforms.mjs';
+import { capsule, finnSVG, gauge, heroSVG, sealedSVG, stationsSVG } from './art/tube.mjs';
+import { card } from './guides.mjs';
 
-export const HOME = {
-  title: 'filefinch: send files and folders straight between your devices, free and private',
-  description: 'Send files and folders straight from one of your devices to another in the browser. Pair with six words or a QR code. No account and no upload.',
-};
-
-/** Icon pair that follows the page theme. */
-export const icon = (R, name, size = 40) => `<span class="fi" aria-hidden="true"><img src="${R}assets/icons/dark/${name}.svg" width="${size}" height="${size}" alt=""></span>`;
-
-/** Lit illustration (the dark version: the site is dark). */
-const lit = (R, name, alt, cls = '') => `<span class="art lit ${cls}"><img class="art-l" src="${R}assets/lit/${name}-light.svg" width="640" height="400" alt="${esc(alt)}" loading="lazy" decoding="async"><img class="art-d" src="${R}assets/lit/${name}.svg" width="640" height="400" alt="${esc(alt)}" loading="lazy" decoding="async"></span>`;
-
-export const WORDS = ['maple', 'harbor', 'orbit', 'canyon', 'river', 'meadow'];
-
-const PROMISES = [
-  ['no-cloud', 'No server of ours', 'Nothing of ours stores, sees or relays your files.'],
-  ['no-account', 'No account', 'Nothing to sign up for, nothing to log in to.'],
-  ['direct', 'No upload', 'Files go device to device, never to a storage service.'],
-  ['lock', 'End to end encrypted', 'Every connection is encrypted with DTLS by the browser.'],
-  ['infinity', 'No size limit', 'filefinch sets no cap. Your disk is the only limit.'],
-];
-
-const FEATURES = [
-  ['key', 'blue', 'Six words to connect', 'Type six simple words on the other device. The handshake travels encrypted through public relays that cannot read it.'],
-  ['clipboard', 'sun', 'Text and links', 'Send a note or a link to your other device, like a shared clipboard. Texts typed while offline go out on the next connection.'],
-  ['desktop', 'coral', 'Known devices', 'Paired once? Next time pick the device and type only the confirmation words. Forget it whenever you like.'],
-  ['qr', 'mint', 'No relay option', 'For networks that block the relays, an advanced option connects by scanning a QR code each way, or by pasting the codes.'],
-  ['folder-flock', 'sun', 'Whole folders', 'The tree arrives intact. Incoming paths are sanitized, so nothing lands outside the folder you pick.'],
-  ['resume', 'coral', 'Resume after a drop', 'Reconnect and the transfer continues from the last confirmed chunk instead of starting over.'],
-  ['sync', 'blue', 'Two way sync', 'Two way, push or pull. You review the plan of changes before anything is written.'],
-  ['shield', 'mint', 'SHA-256 checked', 'Every file is hashed while it streams and verified by the receiver before it is marked done.'],
-  ['fingerprint', 'coral', 'Confirm with six words', 'After pairing, type the six words shown on the other screen. A device that only saw your code gets different ones.'],
-  ['lock', 'sun', 'Optional passphrase', 'PBKDF2 with 600,000 rounds to an AES-GCM key on each device. Every chunk is sealed again.'],
-  ['preview', 'blue', 'Safe previews', 'Photos, video, audio, PDF and text, drawn so a received page or script never runs.'],
-  ['library', 'mint', 'Local library', 'Keep received files in this browser on your own device, to save or send again later.'],
-  ['install', 'sun', 'Installable, offline', 'Install it as an app. Once loaded, it opens without internet.'],
-  ['relay', 'coral', 'Help on strict networks', 'When a direct route is blocked, filefinch explains why and lets you add your own TURN relay.'],
-];
-
-const FAQ = [
-  ['Is filefinch really free?', 'Yes. It is free and open source under the MIT license. There are no plans, no ads, no account and no tracking. Since there is no server of ours carrying your files, there is nothing to pay for.'],
-  ['How do the 6 words work?', 'The first device shows six words from a list of 2048 simple English words, plus a QR code that holds the same words. Type them on the other device: the first four letters of each word are enough. The short handshake the two browsers need to find each other travels encrypted through public relays that cannot read it. The code works once and expires in 10 minutes. Once the devices meet, one shows six new confirmation words to type on the other, so a device that only saw your code cannot join. Your files then go straight from device to device.'],
-  ['Do my files go through a server?', 'No. Files travel over a direct WebRTC connection between your two browsers. The 6 word handshake passes through public relays as ciphertext, and when both networks block direct routes a TURN relay can forward the encrypted traffic. No server of ours is ever involved.'],
-  ['What if a network blocks the relays?', 'Open Options and choose Connect with no relays (advanced). Each device shows a QR code: scan one each way, or copy and paste the codes. Nothing passes through a relay. Like every mode, the browsers still ask a public STUN server for their public address.'],
-  ['Is there a file size limit?', 'filefinch sets none. Files are read and sent in 64 KiB chunks and written to disk as they arrive, so a 50 GB video works like a photo. The real limits are free space on the receiving device and both devices staying connected.'],
-  ['Do both devices need to be online at the same time?', 'Yes. There is no storage in the middle, so the sender and the receiver must both have filefinch open while the files fly. If one closes the tab, the transfer can resume when you reconnect.'],
-  ['Can I send a whole folder?', 'Yes. Pick or drop a folder and filefinch sends every file with its relative path. In browsers with folder access the tree is written straight into a folder you pick; elsewhere the folder arrives as one streamed .zip download.'],
-  ['Does it work between Android and iPhone, or Windows and Mac?', 'Yes. filefinch runs in the browser, so any pair of modern browsers can connect: Android to iPhone, Windows to Mac, phone to PC or laptop to laptop.'],
-  ['What happens if the connection fails?', 'Usually one network is very strict (symmetric NAT or a corporate firewall). filefinch detects the failed connection, explains it in plain words and offers the TURN setting. Trying another network, like a phone hotspot, often works too.'],
-  ['Does filefinch work without internet?', 'Once loaded or installed, the app opens offline, and the advanced no relay option can connect two devices on the same local network. Pairing with 6 words needs internet to reach the public relays.'],
-];
-
-const COMPARE = [
-  ['Where your files go', 'Uploaded to a storage service, then downloaded', 'Straight from one device to the other'],
-  ['Waiting time', 'Upload first, then the download can start', 'The receiver gets data as soon as it is sent'],
-  ['Account', 'Usually needed, at least for large files', 'None'],
-  ['Size limits', 'Set by the plan you are on', 'None set by filefinch'],
-  ['Copies left online', 'Until you delete them or they expire', 'None, nothing is stored online'],
-  ['Who can read the files', 'The service can, unless it offers client side encryption', 'Only the two devices (DTLS, plus an optional passphrase)'],
-  ['Both devices online', 'Not needed, the receiver can download later', 'Needed while the files fly'],
-  ['Works without internet', 'No', 'Yes, with the no relay option on the same local network'],
-];
-
-const LIMITS = [
-  ['Both devices must be online', 'There is no mailbox in the middle. Keep filefinch open on both devices until the transfer finishes. If one side drops, resume picks it up later.'],
-  ['Strict networks can block a direct route', 'When both devices sit behind strict NAT (common on some mobile carriers and office networks), a direct connection may be impossible. filefinch says so and offers a TURN relay setting. A relay forwards only encrypted packets.'],
-  ['The 6 words need a public relay to answer', 'The word handshake travels through public MQTT relays. If none answers, the advanced no relay option still works.'],
-  ['Speed follows the slower side', 'A direct connection is as fast as the slower of the two links. On the same Wi-Fi that is usually far faster than any upload; across the internet it depends on the upload speed of the sender.'],
-  ['Phones sleep', 'Mobile browsers may pause a tab in the background. Keep the screen on for long transfers, or let resume continue when you come back.'],
-];
-
-const SCENES = [
-  { id: 'phone-pc', tab: 'Phone to PC', art: 'phone-to-pc', alt: 'Photos and videos flying from a phone straight to a desktop computer', title: 'Photos from your phone to your PC, no cable', steps: ['Open filefinch on the PC. Six words and a QR code appear side by side.', 'Type the six words on the phone, or scan the QR code with its camera.', 'Type the confirmation words, then pick the photos and videos.'], note: 'Videos arrive in their original quality and size. Nothing is recompressed.' },
-  { id: 'pc-pc', tab: 'PC to PC', art: 'sync-twins', alt: 'Two computers keeping one folder in step', title: 'A whole project from one computer to another', steps: ['Open filefinch on both computers and type the six words on one of them.', 'Drop a folder, or choose Sync to keep a folder in step.', 'Review the plan of changes and let the files fly. Next time only what changed is sent.'], note: 'On the same Wi-Fi or cable network the files stay inside your home or office.' },
-  { id: 'android-iphone', tab: 'Android to iPhone', art: 'android-iphone', alt: 'Two different phones trading parcels through the browser', title: 'Android to iPhone, and back', steps: ['Open filefinch in the browser on both phones. No app store needed.', 'Type the six words, or scan the QR code with the other phone.', 'Pick files on either side. Both phones can send and receive over one connection.'], note: 'Keep the screen on while big files fly, since phones may pause background tabs.' },
-];
-
-const HOW = [
-  ['Open filefinch on both devices', 'Any modern browser on a phone, tablet or computer. Nothing to install, no account.'],
-  ['Show the pairing code', 'On one device, press Show pairing code, or just drop your files. Six simple words and a QR code appear.'],
-  ['Type the words on the other', 'Or scan the QR code with your phone. The first 4 letters of each word are enough.'],
-  ['Confirm it is your device', 'One screen shows six new words to type on the other. A device that only saw your code cannot match them.'],
-  ['Drop files, they fly direct', 'Pick files or a whole folder. They go straight to the other device, encrypted and checked.'],
-];
-
-const check = '<svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>';
-const arrow = '<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg>';
-
-/** A product screenshot from the real app (docs/assets/shots/, taken by shots.mjs). */
-function shot(R, shots, name, alt, { eager = false } = {}) {
-  if (!shots.has(name)) return '';
-  const [w, h] = SHOT_SIZE[name] ?? [2200, 1400];
-  const load = eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"';
-  return `<img src="${R}assets/shots/${name}.png" width="${w}" height="${h}" alt="${esc(alt)}" ${load}>`;
-}
-
-/** The app in a browser window, with an optional phone in front of it. */
-function windowFrame(R, shots, name, alt, opts = {}) {
-  const img = shot(R, shots, name, alt, opts);
-  if (!img) return '';
-  return `<figure class="win"><div class="win-bar" aria-hidden="true"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-url"><svg class="ic"><use href="#i-lock"/></svg>kwy404.github.io/filefinch/app/</span></div><div class="win-body">${img}</div></figure>`;
-}
-
-function phoneFrame(R, shots, name, alt, opts = {}) {
-  const img = shot(R, shots, name, alt, opts);
-  return img ? `<figure class="phone"><div class="phone-body">${img}</div></figure>` : '';
-}
-
-function hero(R, shots) {
-  const main = shots.has('connect') ? ['connect', 'The filefinch app showing a QR code and six pairing words, waiting for the other device'] : ['transfer', 'The filefinch app receiving a large file, with progress, speed and the hash check'];
-  return `<section class="hero" aria-labelledby="hero-h" data-hero>
-  <div class="hero-bg" aria-hidden="true" data-season-fx data-season-slot="accent"><span class="hero-grid"></span><span class="hero-glow"></span><span class="hero-spot"></span></div>
-  <div class="hero-in">
-    <a class="pill" href="#features"><span class="pill-new">New</span>Send text and links too${arrow}</a>
-    <h1 id="hero-h">Send files straight to <span class="nowrap">your own devices.</span></h1>
-    <p class="lede">Open filefinch on two devices, type six words, then drop your files. They fly from one device to the other, any size, end to end encrypted. No account, no upload.</p>
-    <div class="hero-cta">
-      <a class="btn btn-lg btn-primary" href="${R}app/"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Start sending</a>
-      <a class="btn btn-lg btn-outline" href="#how">See how it works</a>
-    </div>
-    <ul class="promise">${PROMISES.filter(([k]) => k !== 'no-cloud').map(([, t]) => `<li>${check}<span>${t}</span></li>`).join('')}</ul>
-  </div>
-  <div class="hero-shot">
-    <div class="hero-stage">
-      ${windowFrame(R, shots, main[0], main[1], { eager: true })}
-      ${phoneFrame(R, shots, 'confirm', 'A phone showing the six confirmation words to type on the other device')}
-      <span class="perch" data-season-slot="finn"><img class="perch-finn" src="${R}assets/art/finn-dark.svg" width="360" height="360" alt="Finn, the filefinch mascot, perched on the app window"></span>
-    </div>
-  </div>
-</section>`;
-}
-
-function how() {
-  return `<section id="how" class="sec" aria-labelledby="how-h">
-  <header class="sec-head"><p class="kicker">How it works</p><h2 id="how-h">Five steps. About a minute.</h2><p class="lede">No account, no upload. Two browsers find each other, check that they are yours, and talk directly.</p></header>
-  <ol class="steps-row">${HOW.map(([t, d], i) => `<li><span class="hstep-n">${String(i + 1).padStart(2, '0')}</span><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol>
-  <p class="note"><span class="dot"></span>Network blocks the relays? Under Options, Connect with no relays (advanced) scans a QR code each way instead.</p>
-</section>`;
-}
-
-function features(R, shots) {
-  const tile = (cls, kicker, h, p, visual) => `<article class="tile ${cls}" data-reveal><div class="tile-copy"><p class="kicker">${kicker}</p><h3>${h}</h3><p>${p}</p></div><div class="tile-vis">${visual}</div></article>`;
-  const fallback = (name, alt) => lit(R, name, alt);
-  return `<section id="features" class="sec" aria-labelledby="features-h">
-  <header class="sec-head"><p class="kicker">Features</p><h2 id="features-h">Everything a parcel needs on the way</h2><p class="lede">Built for real files: big videos, deep folders, flaky Wi-Fi and phones that fall asleep.</p></header>
-  <div class="bento">
-    ${tile('tile-wide', 'Any size', 'Any size. Never held in memory.', 'Files are read in small chunks and written to disk as they arrive, so a 50 GB video flies the same way as a photo. Every file is checked with SHA-256 before it is marked done.', shot(R, shots, 'transfer', 'A large transfer in progress with speed, time left and the hash check') || fallback('any-size', 'A large file streaming in small pieces'))}
-    ${tile('tile-phone', 'Resilient', 'Pause, resume, survive a drop.', 'Wi-Fi blinks, a phone sleeps, a laptop lid closes. Reconnect and the transfer continues from the last confirmed chunk.', phoneFrame(R, shots, 'resume', 'A transfer in the app with pause and resume controls') || fallback('lit-parcel', 'A parcel of light'))}
-    ${tile('tile-half', 'Folders', 'Whole folders. Two way sync.', 'Drop a folder and its tree arrives intact. Or keep a folder in step between two computers: review the plan of changes before anything is written.', shot(R, shots, 'sync', 'The sync plan listing the files that will be copied, updated or kept') || fallback('folder-tree', 'A folder tree'))}
-    ${tile('tile-half', 'Library and previews', 'See it before you keep it.', 'Preview photos, video, audio, PDF and text right in the browser, and keep what you want in a local library on your own device.', shot(R, shots, 'library', 'The local library with received photos, a video and documents') || fallback('preview-lit', 'Previews of a photo, a video and audio before saving'))}
-  </div>
-  <ul class="feat-list">${FEATURES.map(([ic, , t, d]) => `<li><img src="${R}assets/icons/dark/${ic}.svg" width="28" height="28" alt="" loading="lazy"><div><h3>${t}</h3><p>${d}</p></div></li>`).join('')}</ul>
-</section>`;
-}
-
-function privacy(R) {
-  const items = [
-    ['No server of ours', 'ever sees your files or messages.'],
-    ['DTLS on every connection,', 'with keys created inside the two browsers.'],
-    ['Confirm with six words.', 'No file moves until the words typed on one screen match the other.'],
-    ['Add a passphrase', 'for a second AES-GCM layer. It never travels.'],
-  ];
-  return `<section id="privacy" class="sec" aria-labelledby="privacy-h">
-  <div class="privacy">
-    <div class="privacy-copy">
-      <p class="kicker">Private by design</p>
-      <h2 id="privacy-h">Your files take the direct line.</h2>
-      <p class="lede">filefinch is a web page that connects two browsers to each other. After that, it steps out of the way.</p>
-      <ul class="ticks">${items.map(([b, t]) => `<li>${check}<span><strong>${b}</strong> ${t}</span></li>`).join('')}</ul>
-    </div>
-    <figure class="privacy-art">${lit(R, 'fingerprint-lit', 'A fingerprint of light and a short matching code')}</figure>
-  </div>
-  <div class="honest"><p><strong>The honest part.</strong> The 6 word handshake travels through public MQTT relays, which see that two devices exchange a few small encrypted messages, never what they say. Your files never touch them. When both networks block every direct route, a TURN relay you configure can forward the encrypted traffic. To find a route, each browser asks a public STUN server for its public address, which sees your IP address like any website. With the advanced no relay option, nothing relays the handshake at all.</p></div>
-  <dl class="numbers">
-    <div><dt>servers of ours</dt><dd data-count="0">0</dd></div>
-    <div><dt>accounts to create</dt><dd data-count="0">0</dd></div>
-    <div><dt>PBKDF2 rounds for a passphrase</dt><dd data-count="600000">600,000</dd></div>
-    <div><dt>words in the handshake list</dt><dd data-count="2048">2,048</dd></div>
-  </dl>
-</section>`;
-}
-
-function devices(R) {
-  return `<section id="devices" class="sec" aria-labelledby="devices-h" v-data="{ tab: 'phone-pc' }">
-  <header class="sec-head"><p class="kicker">Device scenarios</p><h2 id="devices-h">Any device to any device</h2><p class="lede">filefinch runs in the browser, so the pair can be anything with a modern browser.</p></header>
-  <div class="tabs" role="tablist" aria-label="Device scenarios">${SCENES.map((s, i) => `<button type="button" role="tab" id="tab-${s.id}" aria-controls="panel-${s.id}" :aria-selected="tab === '${s.id}' ? 'true' : 'false'" aria-selected="${i === 0}" :tabindex="tab === '${s.id}' ? '0' : '-1'" tabindex="${i === 0 ? 0 : -1}" @click="tab = '${s.id}'" @keydown.right="tab = '${SCENES[(i + 1) % 3].id}'; $el.nextElementSibling && $el.nextElementSibling.focus()" @keydown.left="tab = '${SCENES[(i + 2) % 3].id}'; $el.previousElementSibling && $el.previousElementSibling.focus()">${s.tab}</button>`).join('')}</div>
-  ${SCENES.map((s, i) => `<div class="scene" role="tabpanel" id="panel-${s.id}" aria-labelledby="tab-${s.id}" v-show="tab === '${s.id}'"${i ? ' style="display:none"' : ''}>
-    <figure>${art(R, s.art, s.alt)}</figure>
-    <div class="scene-copy"><h3>${s.title}</h3><ol class="scene-steps">${s.steps.map((t) => `<li>${t}</li>`).join('')}</ol><p class="scene-note">${s.note}</p><a class="btn btn-primary" href="${R}app/">Start sending</a></div>
-  </div>`).join('\n  ')}
-</section>`;
-}
-
-function compare() {
-  return `<section id="compare" class="sec" aria-labelledby="compare-h">
-  <header class="sec-head"><p class="kicker">Two approaches</p><h2 id="compare-h">Cloud upload or direct flight?</h2><p class="lede">Both are useful. Uploading to storage is great when the receiver is offline. A direct transfer is better when you want the file on your other device now, privately and without limits.</p></header>
-  <div class="table-wrap"><table class="vs-table"><caption class="sr-only">Cloud upload compared with a direct transfer</caption><thead><tr><th scope="col"></th><th scope="col">Upload to cloud storage</th><th scope="col">Direct with filefinch</th></tr></thead><tbody>${COMPARE.map(([a, b, c]) => `<tr><th scope="row">${a}</th><td>${b}</td><td>${c}</td></tr>`).join('')}</tbody></table></div>
-</section>`;
-}
-
-function limits() {
-  return `<section id="limits" class="sec" aria-labelledby="limits-h">
-  <header class="sec-head"><p class="kicker">Limits, honestly</p><h2 id="limits-h">What a direct flight needs</h2><p class="lede">No middle storage means a few rules of the air. Here they are, before you find out the hard way.</p></header>
-  <dl class="limits">${LIMITS.map(([t, d], i) => `<div><span class="limit-n">${String(i + 1).padStart(2, '0')}</span><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>
-</section>`;
-}
-
-export function homeBody(R, { guides, shots = new Set() }) {
-  const en = guides.filter((g) => g.meta.lang === 'en');
-  const pick = ['transfer-files-from-phone-to-pc-without-cable', 'send-a-whole-folder', 'sync-folders-between-computers-without-cloud', 'is-webrtc-file-sharing-safe'];
-  const featured = pick.map((s) => en.find((g) => g.meta.slug === s)).filter(Boolean);
-  return `${hero(R, shots)}
-
-<section class="strip" aria-label="Runs on every platform">
-  <p class="strip-k">Runs in the browser on</p>
-  <ul class="plats">${PLATFORMS.map(platformMark).join('')}</ul>
-  <p class="browsers">Chrome <span>/</span> Edge <span>/</span> Firefox <span>/</span> Safari <span>/</span> Brave <span>/</span> Opera</p>
-</section>
-
-${how()}
-
-${features(R, shots)}
-
-${privacy(R)}
-
-${devices(R)}
-
-${compare()}
-
-${limits()}
-
-<section id="faq" class="sec" aria-labelledby="faq-h">
-  <header class="sec-head"><p class="kicker">FAQ</p><h2 id="faq-h">Questions people ask</h2></header>
-  <div class="faq faq-home">${FAQ.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
-</section>
-
-<section class="sec" aria-labelledby="guides-h">
-  <header class="sec-head sec-head-row"><div><p class="kicker">Guides</p><h2 id="guides-h">Guides</h2><p class="lede">Short guides to the main things filefinch does.</p></div><a class="btn btn-outline" href="${R}guides/">All guides${arrow}</a></header>
-  <div class="cards">${featured.map((g) => card(R, g)).join('')}</div>
-</section>
-
-<section class="close" aria-labelledby="final-h">
-  <div class="close-bg" aria-hidden="true"><span class="hero-grid"></span><span class="hero-glow"></span></div>
-  <div class="close-in">
-    <span class="art close-finn"><img src="${R}assets/art/finn-dark.svg" width="360" height="360" alt="Finn the finch courier" loading="lazy" data-season-finn></span>
-    <h2 id="final-h">Your files, on a direct flight.</h2>
-    <p>Open filefinch on two devices and send your first file in under a minute. Free, open source, no account.</p>
-    <p class="hero-cta"><a class="btn btn-lg btn-primary" href="${R}app/"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Start sending</a><a class="btn btn-lg btn-outline" href="${REPO}" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>Source on GitHub</a></p>
-  </div>
-</section>`;
-}
-
+const FEATURE_ICONS = ['key', 'clipboard', 'monitor', 'qr-code', 'folder', 'rotate-ccw', 'refresh', 'shield', 'fingerprint', 'lock', 'eye', 'library', 'download', 'route'];
+const SHOW = [['transfer', 'gauge'], ['resume', 'rotate-ccw'], ['sync', 'folder'], ['library', 'eye']];
 const SHOT_SIZE = { connect: [2200, 1400], transfer: [2200, 1400], sync: [2200, 1400], library: [2200, 1400], resume: [780, 1688], confirm: [780, 1688] };
+const SCENE_ART = [['phone', 'desktop'], ['laptop', 'desktop'], ['phone', 'phone']];
+const SCENE_IDS = ['phone-pc', 'pc-pc', 'android-iphone'];
+const GAUGE_VALUES = [0, 0, 600000, 2048];
+const NUM = { en: 'en-US', pt: 'pt-BR', es: 'es-ES', ja: 'ja-JP' };
 
-/** Which product screenshots exist on disk (dark only: the site is dark). */
+/** Which product screenshots exist on disk. */
 export function availableShots(docs) {
   const out = new Set();
   for (const n of Object.keys(SHOT_SIZE)) if (existsSync(join(docs, 'assets', 'shots', `${n}.png`))) out.add(n);
   return out;
 }
 
-export function homeJsonLd() {
+function shot(R, shots, name, alt) {
+  if (!shots.has(name)) return '';
+  const [w, h] = SHOT_SIZE[name];
+  return `<img src="${R}assets/shots/${name}.png" width="${w}" height="${h}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
+}
+
+const plate = (t) => `<p class="tb-plate"><span>${t}</span></p>`;
+const head = (id, s, extra = '') => `<header class="tb-head${extra}">${plate(s.eyebrow)}<h2 id="${id}">${s.title}</h2>${s.lede ? `<p class="tb-lede">${s.lede}</p>` : ''}</header>`;
+
+function hero(R, s) {
+  const h = s.hero;
+  return `<section class="tb-hero" aria-labelledby="hero-h" data-hero>
+  <div class="tb-hero-bg" aria-hidden="true" data-season-slot="accent" data-season-fx></div>
+  <div class="tb-wrap tb-hero-grid">
+    <div class="tb-hero-copy">
+      ${plate(h.eyebrow)}
+      <h1 id="hero-h">${h.h1a} <span class="tb-hl">${h.h1b}</span></h1>
+      <p class="tb-lede">${h.lede}</p>
+      <div class="tb-cta-row">
+        <a class="tb-btn tb-btn-coral tb-btn-lg" href="${R}app/">${g('send')}<span>${h.cta}</span></a>
+        <a class="tb-btn tb-btn-line tb-btn-lg" href="#how"><span>${h.how}</span>${g('arrow-right')}</a>
+      </div>
+      <ul class="tb-tags">${h.tags.map((t) => `<li>${g('check')}<span>${t}</span></li>`).join('')}</ul>
+    </div>
+    <figure class="tb-hero-art">
+      ${heroSVG(esc(h.sceneAlt))}
+      <span class="tb-hero-finn" data-season-slot="finn"></span>
+      <figcaption class="tb-slip tb-hero-slip"><span class="tb-slip-k">${h.slip}</span><span class="tb-slip-words">${s.words.list.map((w) => `<b>${w}</b>`).join(' ')}</span></figcaption>
+    </figure>
+  </div>
+  <div class="tb-wrap tb-strip" aria-label="${esc(s.platforms.aria)}" role="group">
+    <p class="tb-strip-k">${s.platforms.label}</p>
+    <ul class="tb-plats">${PLATFORMS.map(platformMark).join('')}</ul>
+  </div>
+</section>`;
+}
+
+function demo(s) {
+  const d = s.demo;
+  const S = { items: d.items.map((i) => i.name), idle: d.idle, flying: d.flying, done: d.done };
+  const opt = (it, i) => `<li role="option" id="dm-opt-${i}" :aria-selected="item === ${i} ? 'true' : 'false'" aria-selected="${i === 0}" :class="active === ${i} ? 'is-active' : ''" @click="pick(${i})" @mousemove="active = ${i}"><span class="tb-opt-name">${it.name}</span><span class="tb-opt-size">${it.size}</span>${g('check', 'tb-opt-check')}</li>`;
+  const sizes = d.items.map((it, i) => `<span v-show="item === ${i}"${i ? ' style="display:none"' : ''}>${it.size}, ${it.detail}</span>`).join('');
+  const dirs = d.dirs.map((t, i) => `<button type="button" role="radio" :aria-checked="dir === ${i} ? 'true' : 'false'" aria-checked="${i === 0}" :tabindex="dir === ${i} ? '0' : '-1'" tabindex="${i ? -1 : 0}" @click="setDir(${i})" @keydown="dirKey($event)">${g(i ? 'smartphone' : 'laptop')}<span>${t}</span></button>`).join('');
+  return `<section id="counter" class="tb-sec tb-console" aria-labelledby="counter-h">
+  <div class="tb-wrap">
+    ${head('counter-h', d)}
+    <div class="tb-counter" v-data="ffDemo(${esc(JSON.stringify(S))})" :class="'is-' + phase + (sealed ? ' is-sealed' : '') + (dir ? ' is-back' : '')">
+      <div class="tb-counter-controls">
+        <div class="tb-field">
+          <span class="tb-label" id="dm-what-l">${d.what}</span>
+          <div class="tb-select" @keydown.escape.stop="close(true)" @click.outside="close(false)">
+            <button type="button" id="dm-what" class="tb-select-btn" aria-haspopup="listbox" aria-controls="dm-list" aria-labelledby="dm-what-l dm-what" :aria-expanded="open ? 'true' : 'false'" aria-expanded="false" @click="toggle()" @keydown="btnKey($event)" :disabled="phase === 'flying'"><span class="tb-select-val" v-text="S.items[item]">${d.items[0].name}</span>${g('chevron-down', 'tb-chev')}</button>
+            <ul id="dm-list" role="listbox" tabindex="-1" aria-labelledby="dm-what-l" :aria-activedescendant="'dm-opt-' + active" v-show="open" style="display:none" @keydown="listKey($event)">${d.items.map(opt).join('')}</ul>
+          </div>
+          <p class="tb-hint">${sizes}</p>
+        </div>
+        <div class="tb-field">
+          <span class="tb-label" id="dm-dir-l">${d.dir}</span>
+          <div class="tb-seg" role="radiogroup" aria-labelledby="dm-dir-l">${dirs}</div>
+        </div>
+        <div class="tb-field tb-field-row">
+          <button type="button" class="tb-switch" role="switch" id="dm-seal" :aria-checked="sealed ? 'true' : 'false'" aria-checked="false" aria-describedby="dm-seal-h" @click="sealed = !sealed" :disabled="phase === 'flying'"><span class="tb-switch-track" aria-hidden="true"><span class="tb-switch-knob"></span></span><span>${d.seal}</span></button>
+          <p class="tb-hint" id="dm-seal-h">${d.sealHint}</p>
+        </div>
+        <button type="button" class="tb-btn tb-btn-coral tb-btn-lg tb-dispatch" @click="phase === 'done' ? reset() : send()" :disabled="phase === 'flying'">${g('send')}<span v-show="phase !== 'done'">${d.send}</span><span v-show="phase === 'done'" style="display:none">${d.again}</span></button>
+      </div>
+      <div class="tb-counter-stage">
+        <div class="tb-mini" aria-hidden="true">
+          <span class="tb-mini-st tb-mini-a">${g('laptop')}<small>${d.laptop}</small></span>
+          <span class="tb-mini-tube"><span class="tb-mini-cap">${`<svg viewBox="-34 -16 68 32" width="68" height="32">${capsule(64, 13, { band: false })}<g class="tb-mini-band"><rect x="-5" y="-15" width="10" height="30" rx="2" fill="var(--tb-ink)"/><circle r="2.4" fill="var(--tb-lamp)"/></g></svg>`}</span></span>
+          <span class="tb-mini-st tb-mini-b">${g('smartphone')}<small>${d.phone}</small></span>
+        </div>
+        <div class="tb-counter-gauge" aria-hidden="true"><svg viewBox="0 0 120 120" width="120" height="120">${gauge(60, 60, 46, { id: 'demo', angle: -120 }).replace('style="transform-origin:60px 60px;transform:rotate(-120deg)"', ':style="\'transform-origin:60px 60px;transform:rotate(\' + needle + \'deg)\'" style="transform-origin:60px 60px;transform:rotate(-120deg)"')}</svg><span class="tb-gauge-k">${d.gauge}</span><span class="tb-gauge-v"><span v-text="pct">0</span>%</span></div>
+        <p class="tb-status" role="status" v-text="S[phase]">${d.idle}</p>
+        <div class="tb-receipt" v-show="phase === 'done'" style="display:none">
+          <p class="tb-receipt-h">${d.slipTitle}</p>
+          <dl>
+            <div><dt>${d.slipFrom}</dt><dd><span v-show="!dir">${d.laptop}</span><span v-show="dir" style="display:none">${d.phone}</span></dd></div>
+            <div><dt>${d.slipTo}</dt><dd><span v-show="!dir">${d.phone}</span><span v-show="dir" style="display:none">${d.laptop}</span></dd></div>
+            <div><dt>${d.slipContents}</dt><dd>${d.items.map((it, i) => `<span v-show="item === ${i}"${i ? ' style="display:none"' : ''}>${it.name}, ${it.size}</span>`).join('')}</dd></div>
+          </dl>
+          <ul>
+            <li>${g('check')}<span>${d.slipCheck}</span></li>
+            <li>${g('lock')}<span v-show="sealed">${d.slipSealed}</span><span v-show="!sealed">${d.slipPlain}</span></li>
+            <li>${g('cloud')}<span>${d.slipStored}</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>`;
+}
+
+function words(s) {
+  const w = s.words;
+  return `<section id="words" class="tb-sec" aria-labelledby="words-h">
+  <div class="tb-wrap tb-words-grid" v-data="ffPunch(${esc(JSON.stringify(w.list))})">
+    ${head('words-h', w)}
+    <div class="tb-tape">
+      <ol class="tb-tape-words" aria-hidden="true">${w.list.map((word, i) => `<li :class="state(${i})"><span class="tb-tape-n">${i + 1}</span><span class="tb-tape-holes">${[...word].map((ch, k) => `<span :class="hit(${i}, ${k}) ? 'is-punched' : ''">${ch}</span>`).join('')}</span></li>`).join('')}</ol>
+      <label class="tb-label" for="tb-punch">${w.label}</label>
+      <input id="tb-punch" class="tb-input" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="${esc(w.placeholder)}" aria-describedby="tb-punch-h tb-punch-s" @input="typed = $event.target.value">
+      <p class="tb-hint" id="tb-punch-h">${w.hint}</p>
+      <p class="tb-punch-status" id="tb-punch-s" aria-live="polite"><span><b v-text="count()">0</b>/6 ${w.progress}</span> <span class="tb-punch-done" v-show="count() === 6" style="display:none">${g('check')}${w.done}</span></p>
+    </div>
+  </div>
+</section>`;
+}
+
+function how(s) {
+  const h = s.how;
+  return `<section id="how" class="tb-sec tb-console" aria-labelledby="how-h">
+  <div class="tb-wrap">
+    ${head('how-h', h)}
+    <ol class="tb-route">${h.steps.map(([t, d], i) => `<li><span class="tb-stop" aria-hidden="true">${i + 1}</span><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol>
+    <p class="tb-note">${g('route')}<span>${h.note}</span></p>
+  </div>
+</section>`;
+}
+
+function features(R, s, shots) {
+  const f = s.features;
+  return `<section id="features" class="tb-sec" aria-labelledby="features-h">
+  <div class="tb-wrap">
+    ${head('features-h', f)}
+    <div class="tb-shows">${f.show.map((x, i) => {
+    const [name, icon] = SHOW[i];
+    const img = shot(R, shots, name, x.alt);
+    return `<article class="tb-show${i % 2 ? ' tb-show-flip' : ''}${name === 'resume' ? ' tb-show-phone' : ''}" data-reveal>
+        <div class="tb-show-copy"><p class="tb-show-k"><span class="tb-port">${g(icon)}</span>${x.kicker}</p><h3>${x.h}</h3><p>${x.p}</p></div>
+        <figure class="tb-window">${img}<span class="tb-rivets" aria-hidden="true"><i></i><i></i><i></i><i></i></span></figure>
+      </article>`;
+  }).join('\n      ')}</div>
+    <h3 class="tb-sub">${f.listTitle}</h3>
+    <ul class="tb-capsules">${f.list.map(([t, d], i) => `<li><span class="tb-port">${g(FEATURE_ICONS[i])}</span><div><h4>${t}</h4><p>${d}</p></div></li>`).join('')}</ul>
+  </div>
+</section>`;
+}
+
+function privacy(s, lang) {
+  const p = s.privacy;
+  const fmt = (n) => n.toLocaleString(NUM[lang]);
+  return `<section id="privacy" class="tb-sec tb-console" aria-labelledby="privacy-h">
+  <div class="tb-wrap">
+    <div class="tb-privacy">
+      <div>
+        ${plate(p.eyebrow)}
+        <h2 id="privacy-h">${p.title}</h2>
+        <p class="tb-lede">${p.lede}</p>
+        <ul class="tb-ticks">${p.items.map(([b, t]) => `<li>${g('check')}<span><strong>${b}</strong> ${t}</span></li>`).join('')}</ul>
+      </div>
+      <figure class="tb-art">${sealedSVG(esc(p.artAlt))}</figure>
+    </div>
+    <aside class="tb-memo" aria-label="${esc(p.memo)}"><p class="tb-memo-k">${p.memo}</p><p><strong>${p.honestTitle}</strong> ${p.honest}</p></aside>
+    <dl class="tb-gauges">${p.gauges.map((label, i) => {
+    const val = GAUGE_VALUES[i];
+    const angle = val === 0 ? -120 : i === 2 ? 96 : 58;
+    return `<div data-reveal><dt>${label}</dt><dd><svg viewBox="0 0 100 100" width="100" height="100" aria-hidden="true">${gauge(50, 52, 38, { id: `p${i}`, angle: -120 }).replace('class="tb-needle"', `class="tb-needle" data-angle="${angle}"`)}</svg><span class="tb-gauge-num" data-count="${val}" data-locale="${NUM[lang]}">${fmt(val)}</span></dd></div>`;
+  }).join('')}</dl>
+  </div>
+</section>`;
+}
+
+function scenes(R, s) {
+  const c = s.scenes;
+  return `<section id="devices" class="tb-sec" aria-labelledby="devices-h" v-data="{ tab: 0 }">
+  <div class="tb-wrap">
+    ${head('devices-h', c)}
+    <div class="tb-keys" role="tablist" aria-label="${esc(c.tablist)}">${c.items.map((x, i) => `<button type="button" role="tab" id="tab-${SCENE_IDS[i]}" aria-controls="panel-${SCENE_IDS[i]}" :aria-selected="tab === ${i} ? 'true' : 'false'" aria-selected="${i === 0}" :tabindex="tab === ${i} ? '0' : '-1'" tabindex="${i ? -1 : 0}" @click="tab = ${i}"><span class="tb-key-n">${i + 1}</span>${x.tab}</button>`).join('')}</div>
+    ${c.items.map((x, i) => `<div class="tb-scene" role="tabpanel" id="panel-${SCENE_IDS[i]}" aria-labelledby="tab-${SCENE_IDS[i]}" tabindex="0" v-show="tab === ${i}"${i ? ' style="display:none"' : ''}>
+      <figure class="tb-art">${stationsSVG(esc(x.alt), SCENE_ART[i][0], SCENE_ART[i][1], `sc${i}`)}</figure>
+      <div class="tb-scene-copy"><h3>${x.title}</h3><ol class="tb-scene-steps">${x.steps.map((t) => `<li>${t}</li>`).join('')}</ol><p class="tb-scene-note">${x.note}</p><a class="tb-btn tb-btn-coral" href="${R}app/">${g('send')}<span>${c.cta}</span></a></div>
+    </div>`).join('\n    ')}
+  </div>
+</section>`;
+}
+
+function compare(s) {
+  const c = s.compare;
+  return `<section id="compare" class="tb-sec tb-console" aria-labelledby="compare-h">
+  <div class="tb-wrap">
+    ${head('compare-h', c)}
+    <div class="tb-table-wrap" tabindex="0" role="region" aria-labelledby="compare-h"><table class="tb-vs"><caption class="sr-only">${c.caption}</caption><thead><tr><td></td><th scope="col">${g('cloud')}<span>${c.colCloud}</span></th><th scope="col" class="tb-vs-us">${g('route')}<span>${c.colDirect}</span></th></tr></thead><tbody>${c.rows.map(([a, b, d]) => `<tr><th scope="row">${a}</th><td data-h="${esc(c.colCloud)}">${b}</td><td class="tb-vs-us" data-h="${esc(c.colDirect)}">${d}</td></tr>`).join('')}</tbody></table></div>
+  </div>
+</section>`;
+}
+
+function limits(s) {
+  const l = s.limits;
+  return `<section id="limits" class="tb-sec" aria-labelledby="limits-h">
+  <div class="tb-wrap">
+    ${head('limits-h', l)}
+    <ol class="tb-signs">${l.items.map(([t, d], i) => `<li><span class="tb-sign-n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join('')}</ol>
+  </div>
+</section>`;
+}
+
+function faq(s) {
+  const f = s.faq;
+  return `<section id="faq" class="tb-sec tb-console" aria-labelledby="faq-h">
+  <div class="tb-wrap tb-faq-grid">
+    ${head('faq-h', f)}
+    <div class="tb-drawers">${f.items.map(([q, a], i) => `<div class="tb-drawer" v-data="{ o: false }" :class="o ? 'is-open' : ''"><h3><button type="button" id="faq-q${i}" aria-controls="faq-a${i}" :aria-expanded="o ? 'true' : 'false'" aria-expanded="false" @click="o = !o"><span class="tb-drawer-cap" aria-hidden="true"></span><span class="tb-drawer-q">${q}</span>${g('chevron-down', 'tb-chev')}</button></h3><div class="tb-drawer-body" id="faq-a${i}" role="region" aria-labelledby="faq-q${i}"><p>${a}</p></div></div>`).join('')}</div>
+  </div>
+</section>`;
+}
+
+function dial(s) {
+  const items = [['how', s.ui.nav.how], ['features', s.ui.nav.features], ['privacy', s.ui.nav.privacy], ['devices', s.scenes.eyebrow], ['compare', s.compare.eyebrow], ['faq', s.ui.nav.faq]];
+  return `<nav class="tb-dial" aria-label="${esc(s.ui.dial)}"><span class="tb-dial-face" aria-hidden="true"><span class="tb-dial-needle"></span></span><ol>${items.map(([id, t], i) => `<li style="--k:${i}"><a href="#${id}" data-dial="${i}"><span class="tb-dial-n">${i + 1}</span><span class="tb-dial-t">${t}</span></a></li>`).join('')}</ol></nav>`;
+}
+
+export function homeBody(lang, { guides, shots }) {
+  const s = STR[lang];
+  const R = '../'.repeat(BASE[lang] ? 1 : 0);
+  const mine = guides.filter((x) => x.meta.lang === lang);
+  const featured = (mine.length ? mine : guides.filter((x) => x.meta.lang === 'en')).slice(0, 4);
+  return `${hero(R, s)}
+
+${demo(s)}
+
+${words(s)}
+
+${how(s)}
+
+${features(R, s, shots)}
+
+${privacy(s, lang)}
+
+${scenes(R, s)}
+
+${compare(s)}
+
+${limits(s)}
+
+${faq(s)}
+
+<section id="guides" class="tb-sec" aria-labelledby="guides-h">
+  <div class="tb-wrap">
+    <header class="tb-head tb-head-row"><div>${plate(s.guidesSec.eyebrow)}<h2 id="guides-h">${s.guidesSec.title}</h2><p class="tb-lede">${s.guidesSec.lede}</p></div><a class="tb-btn tb-btn-line" href="${R}${GUIDE_BASE[lang]}"><span>${s.guidesSec.all}</span>${g('arrow-right')}</a></header>
+    <div class="tb-dockets">${featured.map((x) => card(R, x, s)).join('')}</div>
+  </div>
+</section>
+
+<section class="tb-close" aria-labelledby="close-h">
+  <div class="tb-wrap tb-close-in">
+    <span class="tb-close-finn">${finnSVG({ wave: true, alt: esc(s.close.finnAlt) })}</span>
+    <div>
+      <h2 id="close-h">${s.close.title}</h2>
+      <p>${s.close.text}</p>
+      <p class="tb-cta-row"><a class="tb-btn tb-btn-coral tb-btn-lg" href="${R}app/">${g('send')}<span>${s.close.cta}</span></a><a class="tb-btn tb-btn-line tb-btn-lg" href="${REPO}" rel="noopener">${g('brand-github')}<span>${s.close.source}</span></a></p>
+    </div>
+  </div>
+</section>
+${dial(s)}`;
+}
+
+export function homeJsonLd(lang) {
+  const s = STR[lang];
+  const url = SITE + BASE[lang];
   return [
     {
       '@type': 'WebApplication',
-      '@id': `${SITE}#app`,
+      '@id': `${url}#app`,
       name: 'filefinch',
-      url: SITE,
+      url: `${SITE}app/`,
+      inLanguage: s.meta.htmlLang,
       applicationCategory: 'UtilitiesApplication',
       applicationSubCategory: 'Peer to peer file transfer',
       operatingSystem: 'Any device with a modern web browser',
       browserRequirements: 'Requires WebRTC and JavaScript',
       softwareVersion: VERSION,
       dateModified: UPDATED,
-      description: HOME.description,
-      image: `${SITE}og.png`,
-      screenshot: `${SITE}og.png`,
+      description: s.meta.description,
+      image: `${SITE}assets/og/home-${lang}.png`,
+      screenshot: `${SITE}assets/shots/connect.png`,
       isAccessibleForFree: true,
       license: 'https://opensource.org/licenses/MIT',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      featureList: FEATURES.map(([, , t]) => t).concat(PROMISES.map(([, t]) => t)),
+      featureList: s.features.list.map(([t]) => t),
       author: { '@type': 'Person', name: AUTHOR.name, url: AUTHOR.github, sameAs: [AUTHOR.github, AUTHOR.linkedin] },
+    },
+    {
+      '@type': 'SoftwareSourceCode',
+      '@id': `${SITE}#code`,
+      name: 'filefinch',
       codeRepository: REPO,
+      programmingLanguage: 'JavaScript',
+      runtimePlatform: 'Web browser',
+      license: 'https://opensource.org/licenses/MIT',
+      version: VERSION,
+      author: { '@type': 'Person', name: AUTHOR.name, url: AUTHOR.github },
     },
     {
       '@type': 'FAQPage',
-      '@id': `${SITE}#faq`,
-      mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+      '@id': `${url}#faq`,
+      inLanguage: s.meta.htmlLang,
+      mainEntity: s.faq.items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
     },
     {
       '@type': 'WebSite',
       '@id': `${SITE}#site`,
       name: 'filefinch',
       url: SITE,
-      inLanguage: ['en', 'pt-BR'],
+      inLanguage: LANGS.map((l) => STR[l].meta.htmlLang),
     },
   ];
 }

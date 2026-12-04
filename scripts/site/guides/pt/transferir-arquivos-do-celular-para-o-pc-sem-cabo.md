@@ -1,7 +1,7 @@
 ---
 slug: transferir-arquivos-do-celular-para-o-pc-sem-cabo
 lang: pt
-pair: transfer-files-from-phone-to-pc-without-cable
+group: phone-to-pc
 title: Enviar arquivos do celular para o computador | filefinch
 description: Como passar fotos, vídeos e outros arquivos de um celular Android ou iPhone para um computador com o filefinch, por uma conexão direta.
 h1: Enviar arquivos do celular para o computador

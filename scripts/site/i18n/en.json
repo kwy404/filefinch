@@ -1,0 +1,276 @@
+{
+  "meta": {
+    "name": "English",
+    "short": "EN",
+    "htmlLang": "en",
+    "ogLocale": "en_US",
+    "title": "Send files between devices, free and private | filefinch",
+    "description": "Send files and folders straight from one of your devices to another in the browser. Pair with six words or a QR code. No account, no upload.",
+    "ogAlt": "filefinch: a sealed capsule of files flying through a private glass tube from a laptop to a phone"
+  },
+  "ui": {
+    "skip": "Skip to content",
+    "home": "filefinch home",
+    "nav": {
+      "how": "How it works",
+      "privacy": "Privacy",
+      "features": "Features",
+      "faq": "FAQ",
+      "guides": "Guides"
+    },
+    "navLabel": "Main",
+    "cta": "Start sending",
+    "theme": "Dark theme",
+    "menu": "Menu",
+    "lang": "Language",
+    "github": "filefinch on GitHub",
+    "copy": "Copy",
+    "copied": "Copied",
+    "dial": "Sections of this page",
+    "dialNow": "Now showing"
+  },
+  "foot": {
+    "blurb": "Send files and whole folders straight between your own devices. Peer to peer in the browser: no server of ours, no account, nothing stored online.",
+    "product": "filefinch",
+    "guides": "Guides",
+    "more": "More from kwy404",
+    "made": "Made by",
+    "and": "and",
+    "built": "Built with",
+    "license": "MIT License. Free and open source, no tracking.",
+    "links": ["Open the app", "How it works", "All guides", "Source on GitHub", "Security policy", "Changelog"],
+    "moreDesc": {
+      "monsoon": "CSS framework with no build step",
+      "voodoo": "reactive HTML attributes",
+      "glyphfox": "icons that move, morph and fuse",
+      "howlden": "serverless peer to peer voice and chat rooms",
+      "installkite": "make any site an installable PWA",
+      "kastor": "TypeScript ORM for almost every database"
+    }
+  },
+  "hero": {
+    "eyebrow": "Private line, no mail room",
+    "h1a": "Send files straight to",
+    "h1b": "your own devices.",
+    "lede": "Open filefinch on two devices, type six words, then drop your files. They go from one device to the other, any size, end to end encrypted. No account, no upload.",
+    "cta": "Start sending",
+    "how": "See how it works",
+    "tags": ["No account", "No upload", "No size limit", "Open source"],
+    "sceneAlt": "A laptop and a phone on two dispatch stations, joined by one glass tube. A sealed capsule of files travels inside it while Finn the finch watches from the tube clamp.",
+    "slip": "Pairing words"
+  },
+  "demo": {
+    "eyebrow": "Dispatch counter",
+    "title": "Send a capsule and watch it fly",
+    "lede": "Pick what goes in, choose a direction and seal it. This counter is a simulation of what the app does with a real file.",
+    "what": "What goes in the capsule",
+    "items": [
+      { "name": "Holiday video", "size": "4.2 GB", "detail": "one file, sent in 64 KiB chunks" },
+      { "name": "Project folder", "size": "1,284 files", "detail": "the whole tree, paths kept" },
+      { "name": "Photos from the phone", "size": "86 photos", "detail": "original quality, nothing recompressed" },
+      { "name": "A link to open later", "size": "1 text", "detail": "like a shared clipboard" }
+    ],
+    "dir": "Direction",
+    "dirs": ["Laptop to phone", "Phone to laptop"],
+    "seal": "Seal with a passphrase",
+    "sealHint": "A second AES-GCM layer on top of the browser encryption.",
+    "send": "Dispatch",
+    "again": "Send another",
+    "gauge": "Pressure",
+    "idle": "Ready at the counter.",
+    "flying": "In the tube, straight to the other device.",
+    "done": "Delivered.",
+    "slipTitle": "Delivery slip",
+    "slipFrom": "From",
+    "slipTo": "To",
+    "slipContents": "Contents",
+    "slipCheck": "Every file checked with SHA-256",
+    "slipSealed": "Sealed with your passphrase",
+    "slipPlain": "Encrypted with DTLS by the browser",
+    "slipStored": "Copies stored online: none",
+    "laptop": "Laptop",
+    "phone": "Phone"
+  },
+  "words": {
+    "eyebrow": "Dispatch slip",
+    "title": "Six words open the line",
+    "lede": "One device shows six simple words and a QR code. Type them on the other device and the two find each other. Four letters of each word are enough. Try it on the slip.",
+    "label": "Type the words on the slip",
+    "placeholder": "maple harbor orbit",
+    "hint": "Separate words with spaces. Four letters lock a word in.",
+    "progress": "words locked",
+    "done": "All six locked. That is all it takes to pair.",
+    "list": ["maple", "harbor", "orbit", "canyon", "river", "meadow"]
+  },
+  "how": {
+    "eyebrow": "How it works",
+    "title": "Five steps. About a minute.",
+    "lede": "No account, no upload. Two browsers find each other, check that they are yours, and talk directly.",
+    "steps": [
+      ["Open filefinch on both devices", "Any modern browser on a phone, tablet or computer. Nothing to install, no account."],
+      ["Show the pairing code", "On one device, press Show pairing code, or just drop your files. Six simple words and a QR code appear."],
+      ["Type the words on the other", "Or scan the QR code with your phone. The first four letters of each word are enough."],
+      ["Confirm it is your device", "One screen shows six new words to type on the other. A device that only saw your code cannot match them."],
+      ["Drop files, they go direct", "Pick files or a whole folder. They go straight to the other device, encrypted and checked."]
+    ],
+    "note": "Network blocks the relays? Under Options, Connect with no relays (advanced) scans a QR code each way instead."
+  },
+  "features": {
+    "eyebrow": "Features",
+    "title": "Everything a capsule needs on the way",
+    "lede": "Built for real files: big videos, deep folders, flaky Wi-Fi and phones that fall asleep.",
+    "show": [
+      { "kicker": "Any size", "h": "Any size. Never held in memory.", "p": "Files are read in small chunks and written to disk as they arrive, so a 50 GB video travels the same way as a photo. Every file is checked with SHA-256 before it is marked done.", "alt": "A large transfer in the app, with speed, time left and the hash check" },
+      { "kicker": "Resilient", "h": "Pause, resume, survive a drop.", "p": "Wi-Fi blinks, a phone sleeps, a laptop lid closes. Reconnect and the transfer continues from the last confirmed chunk.", "alt": "A transfer in the app with pause and resume controls" },
+      { "kicker": "Folders", "h": "Whole folders. Two way sync.", "p": "Drop a folder and its tree arrives intact. Or keep a folder in step between two computers and review the plan of changes before anything is written.", "alt": "The sync plan listing the files that will be copied, updated or kept" },
+      { "kicker": "Library and previews", "h": "See it before you keep it.", "p": "Preview photos, video, audio, PDF and text right in the browser, and keep what you want in a local library on your own device.", "alt": "The local library with received photos, a video and documents" }
+    ],
+    "listTitle": "And in every capsule",
+    "list": [
+      ["Six words to connect", "Type six simple words on the other device. The handshake travels encrypted through public relays that cannot read it."],
+      ["Text and links", "Send a note or a link to your other device, like a shared clipboard. Texts typed while offline go out on the next connection."],
+      ["Known devices", "Paired once? Next time pick the device and type only the confirmation words. Forget it whenever you like."],
+      ["No relay option", "For networks that block the relays, an advanced option connects by scanning a QR code each way, or by pasting the codes."],
+      ["Whole folders", "The tree arrives intact. Incoming paths are cleaned, so nothing lands outside the folder you pick."],
+      ["Resume after a drop", "Reconnect and the transfer continues from the last confirmed chunk instead of starting over."],
+      ["Two way sync", "Two way, push or pull. You review the plan of changes before anything is written."],
+      ["SHA-256 checked", "Every file is hashed while it streams and verified by the receiver before it is marked done."],
+      ["Confirm with six words", "After pairing, type the six words shown on the other screen. A device that only saw your code gets different ones."],
+      ["Optional passphrase", "PBKDF2 with 600,000 rounds to an AES-GCM key on each device. Every chunk is sealed again."],
+      ["Safe previews", "Photos, video, audio, PDF and text, drawn so a received page or script never runs."],
+      ["Local library", "Keep received files in this browser on your own device, to save or send again later."],
+      ["Installable, offline", "Install it as an app. Once loaded, it opens without internet."],
+      ["Help on strict networks", "When a direct route is blocked, filefinch explains why and lets you add your own TURN relay."]
+    ]
+  },
+  "privacy": {
+    "eyebrow": "Private by design",
+    "title": "Your files take the direct line.",
+    "lede": "filefinch is a web page that connects two browsers to each other. After that, it steps out of the way.",
+    "items": [
+      ["No server of ours", "ever sees your files or messages."],
+      ["DTLS on every connection,", "with keys created inside the two browsers."],
+      ["Confirm with six words.", "No file moves until the words typed on one screen match the other."],
+      ["Add a passphrase", "for a second AES-GCM layer. It never travels."]
+    ],
+    "artAlt": "A sealed glass capsule with two locks: the browser encryption and an optional passphrase band",
+    "honestTitle": "The honest part.",
+    "honest": "The six word handshake travels through public MQTT relays, which see that two devices exchange a few small encrypted messages, never what they say. Your files never touch them. When both networks block every direct route, a TURN relay you configure can forward the encrypted traffic. To find a route, each browser asks a public STUN server for its public address, which sees your IP address like any website. With the advanced no relay option, nothing relays the handshake at all.",
+    "memo": "Office memo",
+    "gauges": ["servers of ours", "accounts to create", "PBKDF2 rounds for a passphrase", "words in the pairing list"]
+  },
+  "scenes": {
+    "eyebrow": "Device scenarios",
+    "title": "Any device to any device",
+    "lede": "filefinch runs in the browser, so the pair can be anything with a modern browser.",
+    "tablist": "Device scenarios",
+    "cta": "Start sending",
+    "items": [
+      { "tab": "Phone to PC", "title": "Photos from your phone to your PC, no cable", "alt": "A phone sending a capsule of photos up a tube to a desktop computer", "steps": ["Open filefinch on the PC. Six words and a QR code appear side by side.", "Type the six words on the phone, or scan the QR code with its camera.", "Type the confirmation words, then pick the photos and videos."], "note": "Videos arrive in their original quality and size. Nothing is recompressed." },
+      { "tab": "PC to PC", "title": "A whole project from one computer to another", "alt": "Two computers joined by a tube, keeping one folder in step", "steps": ["Open filefinch on both computers and type the six words on one of them.", "Drop a folder, or choose Sync to keep a folder in step.", "Review the plan of changes and send. Next time only what changed is sent."], "note": "On the same Wi-Fi or cable network the files stay inside your home or office." },
+      { "tab": "Android to iPhone", "title": "Android to iPhone, and back", "alt": "Two different phones trading capsules through one tube", "steps": ["Open filefinch in the browser on both phones. No app store needed.", "Type the six words, or scan the QR code with the other phone.", "Pick files on either side. Both phones can send and receive over one connection."], "note": "Keep the screen on while big files travel, since phones may pause background tabs." }
+    ]
+  },
+  "compare": {
+    "eyebrow": "Two routes",
+    "title": "Mail room or private tube?",
+    "lede": "Both are useful. Uploading to storage is great when the receiver is offline. A direct transfer is better when you want the file on your other device now, privately and without limits.",
+    "caption": "Cloud upload compared with a direct transfer",
+    "colCloud": "Upload to cloud storage",
+    "colDirect": "Direct with filefinch",
+    "rows": [
+      ["Where your files go", "Uploaded to a storage service, then downloaded", "Straight from one device to the other"],
+      ["Waiting time", "Upload first, then the download can start", "The receiver gets data as soon as it is sent"],
+      ["Account", "Usually needed, at least for large files", "None"],
+      ["Size limits", "Set by the plan you are on", "None set by filefinch"],
+      ["Copies left online", "Until you delete them or they expire", "None, nothing is stored online"],
+      ["Who can read the files", "The service can, unless it offers client side encryption", "Only the two devices (DTLS, plus an optional passphrase)"],
+      ["Both devices online", "Not needed, the receiver can download later", "Needed while the files travel"],
+      ["Works without internet", "No", "Yes, with the no relay option on the same local network"]
+    ]
+  },
+  "limits": {
+    "eyebrow": "Rules of the tube",
+    "title": "What a direct line needs",
+    "lede": "No storage in the middle means a few house rules. Here they are, before you find out the hard way.",
+    "items": [
+      ["Both devices must be online", "There is no mailbox in the middle. Keep filefinch open on both devices until the transfer finishes. If one side drops, resume picks it up later."],
+      ["Strict networks can block a direct route", "When both devices sit behind strict NAT (common on some mobile carriers and office networks), a direct connection may be impossible. filefinch says so and offers a TURN relay setting. A relay forwards only encrypted packets."],
+      ["The six words need a public relay to answer", "The word handshake travels through public MQTT relays. If none answers, the advanced no relay option still works."],
+      ["Speed follows the slower side", "A direct connection is as fast as the slower of the two links. On the same Wi-Fi that is usually far faster than any upload; across the internet it depends on the upload speed of the sender."],
+      ["Phones sleep", "Mobile browsers may pause a tab in the background. Keep the screen on for long transfers, or let resume continue when you come back."]
+    ]
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Questions people ask",
+    "items": [
+      ["Is filefinch really free?", "Yes. It is free and open source under the MIT license. There are no plans, no ads, no account and no tracking. Since there is no server of ours carrying your files, there is nothing to pay for."],
+      ["How do the six words work?", "The first device shows six words from a list of 2048 simple English words, plus a QR code that holds the same words. Type them on the other device: the first four letters of each word are enough. The short handshake the two browsers need to find each other travels encrypted through public relays that cannot read it. The code works once and expires in 10 minutes. Once the devices meet, one shows six new confirmation words to type on the other, so a device that only saw your code cannot join. Your files then go straight from device to device."],
+      ["Do my files go through a server?", "No. Files travel over a direct WebRTC connection between your two browsers. The six word handshake passes through public relays as ciphertext, and when both networks block direct routes a TURN relay can forward the encrypted traffic. No server of ours is ever involved."],
+      ["What if a network blocks the relays?", "Open Options and choose Connect with no relays (advanced). Each device shows a QR code: scan one each way, or copy and paste the codes. Nothing passes through a relay. Like every mode, the browsers still ask a public STUN server for their public address."],
+      ["Is there a file size limit?", "filefinch sets none. Files are read and sent in 64 KiB chunks and written to disk as they arrive, so a 50 GB video works like a photo. The real limits are free space on the receiving device and both devices staying connected."],
+      ["Do both devices need to be online at the same time?", "Yes. There is no storage in the middle, so the sender and the receiver must both have filefinch open while the files travel. If one closes the tab, the transfer can resume when you reconnect."],
+      ["Can I send a whole folder?", "Yes. Pick or drop a folder and filefinch sends every file with its relative path. In browsers with folder access the tree is written straight into a folder you pick; elsewhere the folder arrives as one streamed .zip download."],
+      ["Does it work between Android and iPhone, or Windows and Mac?", "Yes. filefinch runs in the browser, so any pair of modern browsers can connect: Android to iPhone, Windows to Mac, phone to PC or laptop to laptop."],
+      ["What happens if the connection fails?", "Usually one network is very strict (symmetric NAT or a corporate firewall). filefinch detects the failed connection, explains it in plain words and offers the TURN setting. Trying another network, like a phone hotspot, often works too."],
+      ["Does filefinch work without internet?", "Once loaded or installed, the app opens offline, and the advanced no relay option can connect two devices on the same local network. Pairing with six words needs internet to reach the public relays."]
+    ]
+  },
+  "guidesSec": {
+    "eyebrow": "Guides",
+    "title": "Guides",
+    "lede": "Short guides to the main things filefinch does.",
+    "all": "All guides"
+  },
+  "close": {
+    "title": "Your files, on a private line.",
+    "text": "Open filefinch on two devices and send your first file in under a minute. Free, open source, no account.",
+    "cta": "Start sending",
+    "source": "Source on GitHub",
+    "finnAlt": "Finn the finch, the dispatch clerk, waving from the station"
+  },
+  "platforms": {
+    "label": "Runs in the browser on",
+    "aria": "Platforms filefinch runs on"
+  },
+  "notfound": {
+    "title": "Page not found | filefinch",
+    "description": "This page went down the wrong tube. Head back to filefinch to send files straight between your own devices.",
+    "kicker": "404",
+    "h1": "This capsule took the wrong tube",
+    "lede": "The page you asked for is not here. The link may be old, or the address has a typo.",
+    "home": "Back to the home page",
+    "guides": "Browse the guides",
+    "app": "Open the app",
+    "alt": "Finn the finch looking into an empty tube for a lost capsule"
+  },
+  "guide": {
+    "home": "Home",
+    "guides": "Guides",
+    "guide": "Guide",
+    "min": "min read",
+    "updated": "Updated",
+    "steps": "Step by step",
+    "faq": "Questions people ask",
+    "related": "Keep reading",
+    "toc": "On this page",
+    "tryTitle": "Try it now",
+    "tryText": "Open filefinch on two devices, scan the QR code or type the six words, and the files go straight across. Free, no account.",
+    "tryBtn": "Start sending",
+    "howBtn": "How it works",
+    "indexTitle": "Guides",
+    "indexTag": "Guides to sending files between your devices | filefinch",
+    "indexKicker": "Documentation",
+    "indexLede": "Short guides to the main things filefinch does: sending from a phone to a computer, sending a whole folder, keeping a folder in sync, and how a transfer is protected.",
+    "indexDesc": "Guides to filefinch: sending from a phone to a computer, sending a whole folder, keeping a folder in sync, and how a transfer is protected.",
+    "read": "Read the guide",
+    "otherLang": "Guides in other languages",
+    "breadcrumb": "Breadcrumb"
+  },
+  "season": {
+    "mode": "%s mode",
+    "off": "Turn off",
+    "offLabel": "Turn off %s mode"
+  }
+}

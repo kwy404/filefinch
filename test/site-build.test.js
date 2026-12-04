@@ -27,17 +27,14 @@ function resolveLink(fromPage, href) {
 }
 
 describe('site build', () => {
-  it('lists the home page, the app, both guide indexes and a few focused guides', () => {
-    expect(urls).toContain(SITE);
-    expect(urls).toContain(`${SITE}app/`);
-    expect(urls).toContain(`${SITE}guides/`);
-    expect(urls).toContain(`${SITE}pt/guias/`);
-    const en = urls.filter((u) => /\/guides\/[^/]+\/$/.test(u));
-    const pt = urls.filter((u) => /\/guias\/[^/]+\/$/.test(u));
-    expect(en.length).toBeGreaterThanOrEqual(1);
-    expect(en.length).toBeLessThanOrEqual(4);
-    expect(pt.length).toBeGreaterThanOrEqual(1);
-    expect(pt.length).toBeLessThanOrEqual(2);
+  it('lists the four language homes, the app, every guide index and a few focused guides', () => {
+    for (const p of ['', 'pt/', 'es/', 'ja/', 'app/', 'guides/', 'pt/guias/', 'es/guias/', 'ja/guides/']) expect(urls).toContain(SITE + p);
+    const count = (re) => urls.filter((u) => re.test(u)).length;
+    expect(count(/filefinch\/guides\/[^/]+\/$/)).toBeGreaterThanOrEqual(1);
+    expect(count(/filefinch\/guides\/[^/]+\/$/)).toBeLessThanOrEqual(4);
+    expect(count(/\/pt\/guias\/[^/]+\/$/)).toBeLessThanOrEqual(2);
+    expect(count(/\/es\/guias\/[^/]+\/$/)).toBeLessThanOrEqual(2);
+    expect(count(/\/ja\/guides\/[^/]+\/$/)).toBeLessThanOrEqual(2);
   });
 
   it('has no keyword fields or keyword meta tags', () => {
@@ -69,6 +66,8 @@ describe('site build', () => {
       expect(h).toContain('rel="me noopener"');
       expect(h).toContain('kwy404.github.io/monsoon/');
       expect(h).toContain('kwy404.github.io/Voodoo.js/');
+      expect(h).toContain('github.com/kwy404/glyphfox');
+      expect((h.match(/<h1[\s>]/g) || []).length).toBe(1);
       expect(new RegExp(`[${String.fromCharCode(0x2013, 0x2014)}]`).test(h)).toBe(false);
     });
   }
@@ -80,18 +79,21 @@ describe('site build', () => {
     expect(graph.some((n) => n['@type'] === 'FAQPage' && n.mainEntity.length >= 5)).toBe(true);
   });
 
-  it('links translated guides through hreflang, both ways', () => {
-    const pt = sitePages.filter((p) => p.startsWith('pt/guias/') && p !== 'pt/guias/');
+  it('links every translated page through hreflang, both ways, with x-default', () => {
     let paired = 0;
-    for (const p of pt) {
-      const m = /<link rel="alternate" hreflang="en" href="([^"]+)">/.exec(html(p));
-      if (!m) continue;
-      paired++;
-      const en = m[1];
-      const back = /<link rel="alternate" hreflang="pt-BR" href="([^"]+)">/.exec(html(en.slice(SITE.length)))[1];
-      expect(back).toBe(SITE + p);
+    for (const p of sitePages) {
+      const h = html(p);
+      const alts = [...h.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)];
+      if (!alts.length) continue;
+      expect(alts.some(([, l]) => l === 'x-default'), p).toBe(true);
+      for (const [, lang, href] of alts) {
+        if (lang === 'x-default' || href === SITE + p) continue;
+        paired++;
+        const back = [...html(href.slice(SITE.length)).matchAll(/<link rel="alternate" hreflang="[^"]+" href="([^"]+)">/g)].map((m) => m[1]);
+        expect(back, `${href} links back to ${p}`).toContain(SITE + p);
+      }
     }
-    expect(paired).toBeGreaterThanOrEqual(1);
+    expect(paired).toBeGreaterThanOrEqual(12);
   });
 
   it('has no broken internal links or images', () => {
@@ -111,17 +113,19 @@ describe('site build', () => {
     expect(broken).toEqual([]);
   });
 
-  it('ships guides of at least 800 words in English and 700 in Portuguese', () => {
-    for (const lang of ['en', 'pt']) {
+  it('ships guides of at least 800 words in English and 700 in the other languages', () => {
+    for (const lang of ['en', 'pt', 'es', 'ja']) {
       const dir = join(root, 'scripts', 'site', 'guides', lang);
       for (const f of readdirSync(dir)) {
         const body = readFileSync(join(dir, f), 'utf8').split(/\n---\n/).slice(1).join('\n');
-        const words = body.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+        // Japanese has no spaces: two characters count as about one word, as in the build.
+        const cjk = (body.match(/[\u3040-\u30ff\u3400-\u9fff]/g) || []).length;
+        const words = cjk ? Math.round(cjk / 2) : body.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
         expect(words, `${lang}/${f}`).toBeGreaterThanOrEqual(lang === 'en' ? 800 : 700);
       }
     }
     expect(readdirSync(join(root, 'scripts', 'site', 'guides', 'en')).length).toBeLessThanOrEqual(4);
-    expect(readdirSync(join(root, 'scripts', 'site', 'guides', 'pt')).length).toBeLessThanOrEqual(2);
+    for (const lang of ['pt', 'es', 'ja']) expect(readdirSync(join(root, 'scripts', 'site', 'guides', lang)).length).toBeLessThanOrEqual(2);
   });
 
   it('ships the mascot, favicon, banners and paired light and dark icons', () => {

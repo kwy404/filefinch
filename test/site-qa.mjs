@@ -38,7 +38,7 @@ const server = createServer((req, res) => {
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const origin = `http://127.0.0.1:${server.address().port}`;
 
-const exe = [process.env.FILEFINCH_BROWSER, 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe', '/usr/bin/google-chrome', '/usr/bin/chromium'].filter(Boolean).find((c) => existsSync(c));
+const exe = [process.env.FILEFINCH_BROWSER, 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe', '/usr/bin/google-chrome', '/usr/bin/chromium'].filter(Boolean).find((c) => existsSync(c));
 const browser = await chromium.launch({ executablePath: exe, headless: true });
 
 const sitemap = readFileSync(join(docs, 'sitemap.xml'), 'utf8');
@@ -56,7 +56,8 @@ async function checkUrl(url, from) {
   if (!ok) problems.push(`broken link ${path} on ${from}`);
 }
 
-const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+// An English browser, so the first visit to the root page is not sent to a translation.
+const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: 'en-US' });
 for (const p of queue) {
   const page = await context.newPage();
   const errors = [];
@@ -84,10 +85,10 @@ if (shots) {
   const out = join(root, 'tmp', 'qa');
   mkdirSync(out, { recursive: true });
   const sizes = [[320, 720], [375, 812], [768, 1024], [1440, 900], [1860, 930], [2560, 1300]];
-  const targets = only ? [only] : ['', 'guides/', 'guides/send-a-whole-folder/', 'pt/guias/', '404.html'];
+  const targets = only ? [only] : ['', 'pt/', 'es/', 'ja/', 'guides/', 'guides/send-a-whole-folder/', 'pt/guias/', 'ja/guides/smartphone-to-pc-without-cable/', '404.html'];
   for (const scheme of ['light', 'dark']) {
     for (const [w, h] of sizes) {
-      const ctx = await browser.newContext({ viewport: { width: w, height: h }, colorScheme: scheme, deviceScaleFactor: 1 });
+      const ctx = await browser.newContext({ viewport: { width: w, height: h }, colorScheme: scheme, deviceScaleFactor: 1, locale: 'en-US' });
       for (const t of targets) {
         const page = await ctx.newPage();
         await page.goto(`${origin}${BASE}${t}`, { waitUntil: 'networkidle' });
@@ -109,7 +110,7 @@ if (process.argv.includes('--seasons')) {
   mkdirSync(out, { recursive: true });
   for (const scheme of ['light', 'dark']) {
     for (const [w, h] of [[1440, 900], [375, 812]]) {
-      const ctx = await browser.newContext({ viewport: { width: w, height: h }, colorScheme: scheme, deviceScaleFactor: 1 });
+      const ctx = await browser.newContext({ viewport: { width: w, height: h }, colorScheme: scheme, deviceScaleFactor: 1, locale: 'en-US' });
       for (const id of ['newyear', 'carnival', 'easter', 'valentine', 'junina', 'halloween', 'christmas']) {
         const page = await ctx.newPage();
         const errors = [];

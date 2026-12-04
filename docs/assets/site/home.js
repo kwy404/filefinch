@@ -1,53 +1,86 @@
-// Motion for the filefinch home page, in small vanilla JavaScript: a faint
-// light that follows the pointer over the hero, the product shots rising in
-// as they scroll into view, and the numbers counting up. Under
-// prefers-reduced-motion nothing moves and everything shows its final state.
+// Motion of the filefinch home page, in small vanilla JavaScript: sections
+// rise in as they scroll into view, the privacy gauges swing to their value
+// while the numbers count up, and the station dial follows the section in
+// view. Under prefers-reduced-motion everything shows its final state and
+// the capsules in the hero tube stand still.
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const finePointer = window.matchMedia('(pointer: fine)').matches;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-
-function hero() {
-  const hx = document.querySelector('[data-hero]');
-  if (!hx || reduced || !finePointer) return;
-  hx.addEventListener('pointermove', (e) => {
-    const r = hx.getBoundingClientRect();
-    hx.style.setProperty('--mx', `${e.clientX - r.left}px`);
-    hx.style.setProperty('--my', `${e.clientY - r.top}px`);
-    hx.classList.add('is-pointer');
-  }, { passive: true });
-  hx.addEventListener('pointerleave', () => hx.classList.remove('is-pointer'));
-}
 
 function countUp(el) {
   const end = Number(el.dataset.count);
-  const fmt = (n) => Math.round(n).toLocaleString('en-US');
+  const fmt = (n) => Math.round(n).toLocaleString(el.dataset.locale || 'en-US');
   if (reduced || !end) {
     el.textContent = fmt(end);
     return;
   }
   const t0 = performance.now();
-  const dur = 1400;
   const frame = (now) => {
-    const t = clamp((now - t0) / dur);
+    const t = clamp((now - t0) / 1400);
     el.textContent = fmt(end * (1 - Math.pow(1 - t, 3)));
     if (t < 1) requestAnimationFrame(frame);
   };
-  el.textContent = '0';
+  el.textContent = fmt(0);
   requestAnimationFrame(frame);
 }
 
 function reveals() {
+  const show = (el) => {
+    el.classList.add('is-in');
+    const needle = el.querySelector('.tb-needle[data-angle]');
+    if (needle) needle.style.transform = `rotate(${needle.dataset.angle}deg)`;
+    const num = el.querySelector('[data-count]');
+    if (num) countUp(num);
+  };
+  const items = document.querySelectorAll('[data-reveal]');
+  if (!('IntersectionObserver' in window)) return items.forEach(show);
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) {
       if (!e.isIntersecting) continue;
       io.unobserve(e.target);
-      e.target.classList.add('is-in');
-      if (e.target.matches('[data-count]')) countUp(e.target);
+      show(e.target);
     }
-  }, { threshold: 0.2, rootMargin: '0px 0px -6% 0px' });
-  document.querySelectorAll('[data-reveal], [data-count]').forEach((el) => io.observe(el));
+  }, { threshold: 0.15, rootMargin: '0px 0px -5% 0px' });
+  items.forEach((el) => io.observe(el));
 }
 
-hero();
+function dial() {
+  const nav = document.querySelector('.tb-dial');
+  if (!nav || !('IntersectionObserver' in window)) return;
+  const links = [...nav.querySelectorAll('a[data-dial]')];
+  const sections = links.map((a) => document.querySelector(a.getAttribute('href')));
+  const seen = new Map();
+  const update = () => {
+    let best = -1;
+    let top = Infinity;
+    sections.forEach((s, i) => {
+      const r = seen.get(s);
+      if (r && r.top < top) {
+        top = r.top;
+        best = i;
+      }
+    });
+    links.forEach((a, i) => (i === best ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    nav.style.setProperty('--dial', String(Math.max(0, best)));
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (e.isIntersecting) seen.set(e.target, e.boundingClientRect);
+      else seen.delete(e.target);
+    }
+    update();
+  }, { rootMargin: '-35% 0px -55% 0px' });
+  sections.forEach((s) => s && io.observe(s));
+}
+
+function stillHero() {
+  if (!reduced) return;
+  for (const svg of document.querySelectorAll('.tb-hero-svg')) {
+    svg.pauseAnimations?.();
+    svg.setCurrentTime?.(1.2);
+  }
+}
+
 reveals();
+dial();
+stillHero();

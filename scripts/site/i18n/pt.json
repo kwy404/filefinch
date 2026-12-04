@@ -1,0 +1,276 @@
+{
+  "meta": {
+    "name": "Português (Brasil)",
+    "short": "PT",
+    "htmlLang": "pt-BR",
+    "ogLocale": "pt_BR",
+    "title": "Enviar arquivos entre aparelhos, grátis | filefinch",
+    "description": "Envie arquivos e pastas direto de um aparelho seu para outro, no navegador. Pareie com seis palavras ou um QR code. Sem conta, sem upload.",
+    "ogAlt": "filefinch: uma cápsula lacrada de arquivos voando por um tubo de vidro privado, de um notebook para um celular"
+  },
+  "ui": {
+    "skip": "Ir para o conteúdo",
+    "home": "Página inicial do filefinch",
+    "nav": {
+      "how": "Como funciona",
+      "privacy": "Privacidade",
+      "features": "Recursos",
+      "faq": "Perguntas",
+      "guides": "Guias"
+    },
+    "navLabel": "Principal",
+    "cta": "Começar a enviar",
+    "theme": "Tema escuro",
+    "menu": "Menu",
+    "lang": "Idioma",
+    "github": "filefinch no GitHub",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "dial": "Seções desta página",
+    "dialNow": "Mostrando agora"
+  },
+  "foot": {
+    "blurb": "Envie arquivos e pastas inteiras direto entre os seus aparelhos. Ponto a ponto no navegador: nenhum servidor nosso, nenhuma conta, nada guardado online.",
+    "product": "filefinch",
+    "guides": "Guias",
+    "more": "Mais do kwy404",
+    "made": "Feito por",
+    "and": "e",
+    "built": "Construído com",
+    "license": "Licença MIT. Gratuito e de código aberto, sem rastreamento.",
+    "links": ["Abrir o app", "Como funciona", "Todos os guias", "Código no GitHub", "Política de segurança", "Histórico de mudanças"],
+    "moreDesc": {
+      "monsoon": "framework CSS sem etapa de build",
+      "voodoo": "atributos HTML reativos",
+      "glyphfox": "ícones que se movem, se transformam e se fundem",
+      "howlden": "salas de voz e chat ponto a ponto, sem servidor",
+      "installkite": "transforme qualquer site em um PWA instalável",
+      "kastor": "ORM de TypeScript para quase todos os bancos de dados"
+    }
+  },
+  "hero": {
+    "eyebrow": "Linha privada, sem central de correio",
+    "h1a": "Envie arquivos direto para",
+    "h1b": "os seus próprios aparelhos.",
+    "lede": "Abra o filefinch em dois aparelhos, digite seis palavras e solte os arquivos. Eles vão de um aparelho para o outro, de qualquer tamanho, com criptografia de ponta a ponta. Sem conta, sem upload.",
+    "cta": "Começar a enviar",
+    "how": "Veja como funciona",
+    "tags": ["Sem conta", "Sem upload", "Sem limite de tamanho", "Código aberto"],
+    "sceneAlt": "Um notebook e um celular em duas estações de despacho, ligados por um único tubo de vidro. Uma cápsula lacrada de arquivos viaja lá dentro enquanto o Finn, o tentilhão, observa da braçadeira do tubo.",
+    "slip": "Palavras de pareamento"
+  },
+  "demo": {
+    "eyebrow": "Balcão de despacho",
+    "title": "Envie uma cápsula e veja ela voar",
+    "lede": "Escolha o que vai dentro, defina o sentido e lacre. Este balcão simula o que o app faz com um arquivo de verdade.",
+    "what": "O que vai na cápsula",
+    "items": [
+      { "name": "Vídeo das férias", "size": "4,2 GB", "detail": "um arquivo, enviado em blocos de 64 KiB" },
+      { "name": "Pasta do projeto", "size": "1.284 arquivos", "detail": "a árvore inteira, com os caminhos preservados" },
+      { "name": "Fotos do celular", "size": "86 fotos", "detail": "qualidade original, nada recomprimido" },
+      { "name": "Um link para abrir depois", "size": "1 texto", "detail": "como uma área de transferência compartilhada" }
+    ],
+    "dir": "Sentido",
+    "dirs": ["Notebook para celular", "Celular para notebook"],
+    "seal": "Lacrar com uma senha",
+    "sealHint": "Uma segunda camada AES-GCM por cima da criptografia do navegador.",
+    "send": "Despachar",
+    "again": "Enviar outra",
+    "gauge": "Pressão",
+    "idle": "Pronto no balcão.",
+    "flying": "No tubo, direto para o outro aparelho.",
+    "done": "Entregue.",
+    "slipTitle": "Comprovante de entrega",
+    "slipFrom": "De",
+    "slipTo": "Para",
+    "slipContents": "Conteúdo",
+    "slipCheck": "Cada arquivo conferido com SHA-256",
+    "slipSealed": "Lacrado com a sua senha",
+    "slipPlain": "Criptografado com DTLS pelo navegador",
+    "slipStored": "Cópias guardadas online: nenhuma",
+    "laptop": "Notebook",
+    "phone": "Celular"
+  },
+  "words": {
+    "eyebrow": "Papeleta de despacho",
+    "title": "Seis palavras abrem a linha",
+    "lede": "Um aparelho mostra seis palavras simples e um QR code. Digite as palavras no outro e os dois se encontram. Quatro letras de cada palavra bastam. Experimente na papeleta.",
+    "label": "Digite as palavras na papeleta",
+    "placeholder": "maple harbor orbit",
+    "hint": "Separe as palavras com espaços. Quatro letras travam uma palavra.",
+    "progress": "palavras travadas",
+    "done": "As seis travadas. É só isso para parear.",
+    "list": ["maple", "harbor", "orbit", "canyon", "river", "meadow"]
+  },
+  "how": {
+    "eyebrow": "Como funciona",
+    "title": "Cinco passos. Cerca de um minuto.",
+    "lede": "Sem conta, sem upload. Dois navegadores se encontram, confirmam que são seus e conversam direto.",
+    "steps": [
+      ["Abra o filefinch nos dois aparelhos", "Qualquer navegador moderno, no celular, tablet ou computador. Nada para instalar, nenhuma conta."],
+      ["Mostre o código de pareamento", "Em um aparelho, toque em Mostrar código de pareamento, ou simplesmente solte os arquivos. Aparecem seis palavras simples e um QR code."],
+      ["Digite as palavras no outro", "Ou escaneie o QR code com o celular. As quatro primeiras letras de cada palavra bastam."],
+      ["Confirme que o aparelho é seu", "Uma tela mostra seis palavras novas para digitar no outro. Um aparelho que só viu o seu código não consegue acertar."],
+      ["Solte os arquivos, eles vão direto", "Escolha arquivos ou uma pasta inteira. Eles seguem direto para o outro aparelho, criptografados e conferidos."]
+    ],
+    "note": "A rede bloqueia os relays? Em Opções, Conectar sem relays (avançado) troca isso por escanear um QR code em cada sentido."
+  },
+  "features": {
+    "eyebrow": "Recursos",
+    "title": "Tudo que uma cápsula precisa na viagem",
+    "lede": "Feito para arquivos de verdade: vídeos enormes, pastas profundas, Wi-Fi instável e celulares que dormem.",
+    "show": [
+      { "kicker": "Qualquer tamanho", "h": "Qualquer tamanho. Nunca na memória.", "p": "Os arquivos são lidos em blocos pequenos e gravados no disco conforme chegam, então um vídeo de 50 GB viaja do mesmo jeito que uma foto. Cada arquivo é conferido com SHA-256 antes de ser marcado como concluído.", "alt": "Uma transferência grande no app, com velocidade, tempo restante e a verificação do hash" },
+      { "kicker": "Resistente", "h": "Pausa, retoma e sobrevive a quedas.", "p": "O Wi-Fi pisca, o celular dorme, a tampa do notebook fecha. Reconecte e a transferência continua do último bloco confirmado.", "alt": "Uma transferência no app com os controles de pausar e retomar" },
+      { "kicker": "Pastas", "h": "Pastas inteiras. Sincronização nos dois sentidos.", "p": "Solte uma pasta e a árvore chega intacta. Ou mantenha uma pasta em dia entre dois computadores e revise o plano de mudanças antes de qualquer gravação.", "alt": "O plano de sincronização listando os arquivos que serão copiados, atualizados ou mantidos" },
+      { "kicker": "Biblioteca e prévias", "h": "Veja antes de guardar.", "p": "Veja prévias de fotos, vídeo, áudio, PDF e texto direto no navegador e guarde o que quiser em uma biblioteca local no seu próprio aparelho.", "alt": "A biblioteca local com fotos recebidas, um vídeo e documentos" }
+    ],
+    "listTitle": "E em toda cápsula",
+    "list": [
+      ["Seis palavras para conectar", "Digite seis palavras simples no outro aparelho. O aperto de mão viaja criptografado por relays públicos que não conseguem lê-lo."],
+      ["Textos e links", "Mande uma nota ou um link para o seu outro aparelho, como uma área de transferência compartilhada. Textos digitados offline saem na próxima conexão."],
+      ["Aparelhos conhecidos", "Já pareou uma vez? Da próxima, escolha o aparelho e digite só as palavras de confirmação. Esqueça o aparelho quando quiser."],
+      ["Opção sem relays", "Para redes que bloqueiam os relays, uma opção avançada conecta escaneando um QR code em cada sentido, ou colando os códigos."],
+      ["Pastas inteiras", "A árvore chega intacta. Os caminhos recebidos são limpos, então nada cai fora da pasta que você escolheu."],
+      ["Retoma após uma queda", "Reconecte e a transferência continua do último bloco confirmado, em vez de recomeçar do zero."],
+      ["Sincronização nos dois sentidos", "Nos dois sentidos, enviando ou puxando. Você revisa o plano de mudanças antes de qualquer gravação."],
+      ["Conferido com SHA-256", "Cada arquivo recebe um hash durante o envio e é verificado por quem recebe antes de ser marcado como concluído."],
+      ["Confirme com seis palavras", "Depois de parear, digite as seis palavras mostradas na outra tela. Um aparelho que só viu o seu código recebe palavras diferentes."],
+      ["Senha opcional", "PBKDF2 com 600.000 rodadas gera uma chave AES-GCM em cada aparelho. Cada bloco é lacrado de novo."],
+      ["Prévias seguras", "Fotos, vídeo, áudio, PDF e texto, desenhados de forma que uma página ou script recebido nunca é executado."],
+      ["Biblioteca local", "Guarde os arquivos recebidos neste navegador, no seu aparelho, para salvar ou enviar de novo depois."],
+      ["Instalável, funciona offline", "Instale como um app. Depois de carregado, abre sem internet."],
+      ["Ajuda em redes restritas", "Quando um caminho direto está bloqueado, o filefinch explica o motivo e deixa você adicionar o seu próprio relay TURN."]
+    ]
+  },
+  "privacy": {
+    "eyebrow": "Privado por princípio",
+    "title": "Seus arquivos seguem pela linha direta.",
+    "lede": "O filefinch é uma página web que conecta dois navegadores um ao outro. Depois disso, ele sai de cena.",
+    "items": [
+      ["Nenhum servidor nosso", "vê seus arquivos ou mensagens."],
+      ["DTLS em toda conexão,", "com chaves criadas dentro dos dois navegadores."],
+      ["Confirme com seis palavras.", "Nenhum arquivo se move até as palavras digitadas em uma tela conferirem com a outra."],
+      ["Adicione uma senha", "para uma segunda camada AES-GCM. Ela nunca viaja."]
+    ],
+    "artAlt": "Uma cápsula de vidro lacrada com duas travas: a criptografia do navegador e uma faixa opcional de senha",
+    "honestTitle": "A parte sincera.",
+    "honest": "O aperto de mão de seis palavras viaja por relays MQTT públicos, que veem que dois aparelhos trocam algumas mensagens pequenas e criptografadas, nunca o que elas dizem. Seus arquivos nunca passam por eles. Quando as duas redes bloqueiam todo caminho direto, um relay TURN configurado por você pode encaminhar o tráfego criptografado. Para achar um caminho, cada navegador pergunta a um servidor STUN público qual é o seu endereço público, e esse servidor vê o seu IP como qualquer site vê. Com a opção avançada sem relays, nada intermedeia o aperto de mão.",
+    "memo": "Memorando interno",
+    "gauges": ["servidores nossos", "contas para criar", "rodadas de PBKDF2 para uma senha", "palavras na lista de pareamento"]
+  },
+  "scenes": {
+    "eyebrow": "Cenários de uso",
+    "title": "De qualquer aparelho para qualquer aparelho",
+    "lede": "O filefinch roda no navegador, então a dupla pode ser qualquer coisa com um navegador moderno.",
+    "tablist": "Cenários de uso",
+    "cta": "Começar a enviar",
+    "items": [
+      { "tab": "Celular para PC", "title": "Fotos do celular para o PC, sem cabo", "alt": "Um celular mandando uma cápsula de fotos por um tubo até um computador de mesa", "steps": ["Abra o filefinch no PC. Seis palavras e um QR code aparecem lado a lado.", "Digite as seis palavras no celular, ou escaneie o QR code com a câmera.", "Digite as palavras de confirmação e escolha as fotos e os vídeos."], "note": "Os vídeos chegam na qualidade e no tamanho originais. Nada é recomprimido." },
+      { "tab": "PC para PC", "title": "Um projeto inteiro de um computador para outro", "alt": "Dois computadores ligados por um tubo, mantendo uma pasta em dia", "steps": ["Abra o filefinch nos dois computadores e digite as seis palavras em um deles.", "Solte uma pasta, ou escolha Sincronizar para manter uma pasta em dia.", "Revise o plano de mudanças e envie. Da próxima vez, só o que mudou é enviado."], "note": "No mesmo Wi-Fi ou rede cabeada, os arquivos ficam dentro da sua casa ou do seu escritório." },
+      { "tab": "Android para iPhone", "title": "Do Android para o iPhone, e de volta", "alt": "Dois celulares diferentes trocando cápsulas por um mesmo tubo", "steps": ["Abra o filefinch no navegador dos dois celulares. Sem loja de apps.", "Digite as seis palavras, ou escaneie o QR code com o outro celular.", "Escolha arquivos dos dois lados. Os dois celulares enviam e recebem na mesma conexão."], "note": "Deixe a tela ligada enquanto arquivos grandes viajam, pois os celulares podem pausar abas em segundo plano." }
+    ]
+  },
+  "compare": {
+    "eyebrow": "Duas rotas",
+    "title": "Central de correio ou tubo privado?",
+    "lede": "Os dois servem. Subir para um armazenamento é ótimo quando quem recebe está offline. A transferência direta é melhor quando você quer o arquivo no seu outro aparelho agora, em privado e sem limites.",
+    "caption": "Upload na nuvem comparado com transferência direta",
+    "colCloud": "Upload para armazenamento na nuvem",
+    "colDirect": "Direto com o filefinch",
+    "rows": [
+      ["Para onde vão seus arquivos", "Sobem para um serviço de armazenamento e depois são baixados", "Direto de um aparelho para o outro"],
+      ["Tempo de espera", "Primeiro o upload, só depois o download pode começar", "Quem recebe pega os dados assim que são enviados"],
+      ["Conta", "Em geral necessária, pelo menos para arquivos grandes", "Nenhuma"],
+      ["Limites de tamanho", "Definidos pelo plano que você usa", "Nenhum definido pelo filefinch"],
+      ["Cópias deixadas online", "Até você apagar ou elas expirarem", "Nenhuma, nada fica guardado online"],
+      ["Quem pode ler os arquivos", "O serviço pode, a menos que ofereça criptografia no cliente", "Só os dois aparelhos (DTLS, mais uma senha opcional)"],
+      ["Os dois aparelhos online", "Não precisa, quem recebe pode baixar depois", "Necessário enquanto os arquivos viajam"],
+      ["Funciona sem internet", "Não", "Sim, com a opção sem relays na mesma rede local"]
+    ]
+  },
+  "limits": {
+    "eyebrow": "Regras do tubo",
+    "title": "O que uma linha direta exige",
+    "lede": "Sem armazenamento no meio, valem algumas regras da casa. Aqui estão, antes que você descubra do jeito difícil.",
+    "items": [
+      ["Os dois aparelhos precisam estar online", "Não existe caixa postal no meio. Deixe o filefinch aberto nos dois aparelhos até a transferência terminar. Se um lado cair, a retomada continua depois."],
+      ["Redes restritas podem bloquear o caminho direto", "Quando os dois aparelhos estão atrás de um NAT restrito (comum em algumas operadoras móveis e redes de escritório), uma conexão direta pode ser impossível. O filefinch avisa e oferece a configuração de um relay TURN. Um relay encaminha só pacotes criptografados."],
+      ["As seis palavras precisam de um relay público que responda", "O aperto de mão das palavras viaja por relays MQTT públicos. Se nenhum responder, a opção avançada sem relays continua funcionando."],
+      ["A velocidade segue o lado mais lento", "Uma conexão direta é tão rápida quanto o mais lento dos dois links. No mesmo Wi-Fi isso costuma ser bem mais rápido que qualquer upload; pela internet, depende da velocidade de envio de quem manda."],
+      ["Celulares dormem", "Navegadores de celular podem pausar uma aba em segundo plano. Deixe a tela ligada em transferências longas, ou deixe a retomada continuar quando você voltar."]
+    ]
+  },
+  "faq": {
+    "eyebrow": "Perguntas",
+    "title": "O que as pessoas perguntam",
+    "items": [
+      ["O filefinch é grátis mesmo?", "Sim. É gratuito e de código aberto, sob a licença MIT. Não há planos, anúncios, conta nem rastreamento. Como nenhum servidor nosso carrega os seus arquivos, não há nada para pagar."],
+      ["Como funcionam as seis palavras?", "O primeiro aparelho mostra seis palavras de uma lista de 2048 palavras simples em inglês, mais um QR code que guarda as mesmas palavras. Digite no outro aparelho: as quatro primeiras letras de cada palavra bastam. O aperto de mão curto de que os dois navegadores precisam para se achar viaja criptografado por relays públicos que não conseguem lê-lo. O código funciona uma vez e expira em 10 minutos. Quando os aparelhos se encontram, um mostra seis palavras novas de confirmação para digitar no outro, então um aparelho que só viu o seu código não consegue entrar. Depois os arquivos vão direto de aparelho para aparelho."],
+      ["Meus arquivos passam por algum servidor?", "Não. Os arquivos viajam por uma conexão WebRTC direta entre os seus dois navegadores. O aperto de mão de seis palavras passa por relays públicos como texto cifrado, e quando as duas redes bloqueiam os caminhos diretos, um relay TURN pode encaminhar o tráfego criptografado. Nenhum servidor nosso entra nisso."],
+      ["E se uma rede bloquear os relays?", "Abra Opções e escolha Conectar sem relays (avançado). Cada aparelho mostra um QR code: escaneie um em cada sentido, ou copie e cole os códigos. Nada passa por um relay. Como em todo modo, os navegadores ainda perguntam a um servidor STUN público qual é o seu endereço público."],
+      ["Existe limite de tamanho de arquivo?", "O filefinch não define nenhum. Os arquivos são lidos e enviados em blocos de 64 KiB e gravados no disco conforme chegam, então um vídeo de 50 GB funciona como uma foto. Os limites reais são o espaço livre no aparelho que recebe e os dois aparelhos continuarem conectados."],
+      ["Os dois aparelhos precisam estar online ao mesmo tempo?", "Sim. Não há armazenamento no meio, então quem envia e quem recebe precisam estar com o filefinch aberto enquanto os arquivos viajam. Se um fechar a aba, a transferência pode ser retomada quando vocês reconectarem."],
+      ["Posso enviar uma pasta inteira?", "Pode. Escolha ou solte uma pasta e o filefinch envia cada arquivo com o seu caminho relativo. Em navegadores com acesso a pastas, a árvore é gravada direto em uma pasta que você escolhe; nos outros, a pasta chega como um único download .zip em fluxo."],
+      ["Funciona entre Android e iPhone, ou entre Windows e Mac?", "Funciona. O filefinch roda no navegador, então qualquer par de navegadores modernos se conecta: Android com iPhone, Windows com Mac, celular com PC ou notebook com notebook."],
+      ["O que acontece se a conexão falhar?", "Em geral uma das redes é muito restrita (NAT simétrico ou um firewall corporativo). O filefinch detecta a conexão que falhou, explica em palavras simples e oferece a configuração TURN. Tentar outra rede, como o hotspot do celular, muitas vezes também resolve."],
+      ["O filefinch funciona sem internet?", "Depois de carregado ou instalado, o app abre offline, e a opção avançada sem relays pode conectar dois aparelhos na mesma rede local. O pareamento com seis palavras precisa de internet para alcançar os relays públicos."]
+    ]
+  },
+  "guidesSec": {
+    "eyebrow": "Guias",
+    "title": "Guias",
+    "lede": "Guias curtos sobre as principais coisas que o filefinch faz.",
+    "all": "Todos os guias"
+  },
+  "close": {
+    "title": "Seus arquivos, numa linha privada.",
+    "text": "Abra o filefinch em dois aparelhos e envie o seu primeiro arquivo em menos de um minuto. Grátis, código aberto, sem conta.",
+    "cta": "Começar a enviar",
+    "source": "Código no GitHub",
+    "finnAlt": "Finn, o tentilhão atendente do despacho, acenando da estação"
+  },
+  "platforms": {
+    "label": "Roda no navegador em",
+    "aria": "Plataformas em que o filefinch roda"
+  },
+  "notfound": {
+    "title": "Página não encontrada | filefinch",
+    "description": "Esta página foi parar no tubo errado. Volte ao filefinch para enviar arquivos direto entre os seus próprios aparelhos.",
+    "kicker": "404",
+    "h1": "Esta cápsula pegou o tubo errado",
+    "lede": "A página que você procurou não está aqui. O link pode ser antigo, ou o endereço tem um erro de digitação.",
+    "home": "Voltar para a página inicial",
+    "guides": "Ver os guias",
+    "app": "Abrir o app",
+    "alt": "Finn, o tentilhão, olhando dentro de um tubo vazio atrás de uma cápsula perdida"
+  },
+  "guide": {
+    "home": "Início",
+    "guides": "Guias",
+    "guide": "Guia",
+    "min": "min de leitura",
+    "updated": "Atualizado",
+    "steps": "Passo a passo",
+    "faq": "O que as pessoas perguntam",
+    "related": "Continue lendo",
+    "toc": "Nesta página",
+    "tryTitle": "Experimente agora",
+    "tryText": "Abra o filefinch em dois aparelhos, escaneie o QR code ou digite as seis palavras, e os arquivos vão direto. Grátis, sem conta.",
+    "tryBtn": "Começar a enviar",
+    "howBtn": "Como funciona",
+    "indexTitle": "Guias",
+    "indexTag": "Guias para enviar arquivos entre aparelhos | filefinch",
+    "indexKicker": "Documentação",
+    "indexLede": "Guias curtos sobre as principais coisas que o filefinch faz: enviar do celular para o computador, enviar uma pasta inteira, manter uma pasta sincronizada e como uma transferência é protegida.",
+    "indexDesc": "Guias do filefinch: enviar do celular para o computador, enviar uma pasta inteira, manter uma pasta sincronizada e como uma transferência é protegida.",
+    "read": "Ler o guia",
+    "otherLang": "Guias em outros idiomas",
+    "breadcrumb": "Trilha de navegação"
+  },
+  "season": {
+    "mode": "Modo %s",
+    "off": "Desativar",
+    "offLabel": "Desativar o modo %s"
+  }
+}

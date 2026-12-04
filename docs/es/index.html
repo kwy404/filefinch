@@ -1,0 +1,874 @@
+<!doctype html>
+<html lang="es">
+<head><script>/*cs-force*/(function(){var r=document.documentElement,q=matchMedia('(prefers-color-scheme: light)');function t(){var a=r.getAttribute('data-theme');if(a==='light'||a==='dark')return a;return q.matches?'light':'dark'}function p(){var c='only '+t(),m=document.querySelectorAll('meta[name=color-scheme]'),i;if(r.style.colorScheme!==c)r.style.colorScheme=c;if(!m.length&&document.head){var n=document.createElement('meta');n.name='color-scheme';document.head.appendChild(n);m=[n]}for(i=0;i<m.length;i++)if(m[i].content!==c)m[i].content=c}var z=document.createElement('style');z.textContent=':root[data-theme=light],:root.light{color-scheme:only light!important}:root[data-theme=dark],:root.dark{color-scheme:only dark!important}';(document.head||r).appendChild(z);p();new MutationObserver(p).observe(r,{attributes:true,attributeFilter:['data-theme','style']});if(q.addEventListener)q.addEventListener('change',p);document.addEventListener('DOMContentLoaded',p)})();</script>
+<script>document.documentElement.classList.add('tb-js')</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem("voodoo:theme");if(t&&t.charAt(0)==='"')t=JSON.parse(t);if(t==="light"||t==="dark"){var r=document.documentElement;r.setAttribute("data-theme",t);r.style.colorScheme="only "+t}}catch(e){}})();</script>
+<script src="../assets/site/seasons.js"></script>
+<title>Enviar archivos entre dispositivos, gratis | filefinch</title>
+<meta name="description" content="Envía archivos y carpetas directo de un dispositivo tuyo a otro, desde el navegador. Empareja con seis palabras o un QR code. Sin cuenta ni subidas.">
+<link rel="canonical" href="https://kwy404.github.io/filefinch/es/">
+<link rel="alternate" hreflang="en" href="https://kwy404.github.io/filefinch/">
+<link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/filefinch/pt/">
+<link rel="alternate" hreflang="es" href="https://kwy404.github.io/filefinch/es/">
+<link rel="alternate" hreflang="ja" href="https://kwy404.github.io/filefinch/ja/">
+<link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/filefinch/">
+<meta name="author" content="Alexandre Kohler">
+<meta name="theme-color" content="#e9efe4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1613" media="(prefers-color-scheme: dark)">
+<script>(function(){var r=document.documentElement,m=document.querySelectorAll('meta[name="theme-color"]'),c=[],d,l,i;for(i=0;i<m.length;i++){c.push(m[i].content);var q=m[i].media||"";if(/dark/.test(q))d=m[i].content;else if(/light/.test(q))l=m[i].content}function s(){var t=r.getAttribute("data-theme");for(var j=0;j<m.length;j++)m[j].content=t==="dark"&&d?d:t==="light"&&l?l:c[j]}s();new MutationObserver(s).observe(r,{attributes:true,attributeFilter:["data-theme"]})})();</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="filefinch">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:title" content="Enviar archivos entre dispositivos, gratis | filefinch">
+<meta property="og:description" content="Envía archivos y carpetas directo de un dispositivo tuyo a otro, desde el navegador. Empareja con seis palabras o un QR code. Sin cuenta ni subidas.">
+<meta property="og:url" content="https://kwy404.github.io/filefinch/es/">
+<meta property="og:image" content="https://kwy404.github.io/filefinch/assets/og/home-es.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="filefinch: una cápsula sellada de archivos volando por un tubo de vidrio privado, de una laptop a un celular">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Enviar archivos entre dispositivos, gratis | filefinch">
+<meta name="twitter:description" content="Envía archivos y carpetas directo de un dispositivo tuyo a otro, desde el navegador. Empareja con seis palabras o un QR code. Sin cuenta ni subidas.">
+<meta name="twitter:image" content="https://kwy404.github.io/filefinch/assets/og/home-es.png">
+<meta name="twitter:image:alt" content="filefinch: una cápsula sellada de archivos volando por un tubo de vidrio privado, de una laptop a un celular">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Michroma&family=Reddit+Mono:wght@400;600&family=Young+Serif&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@0.2.1/dist/monsoon.min.css">
+<style>:root{--tb-paper:#e9efe4;--tb-paper2:#dde6d6;--tb-card:#f7f9f3;--tb-ink:#1c2427;--tb-ink2:#45524f;--tb-line:#c3cfc0;--tb-brass:#b07d2b;--tb-brass2:#7d5714;--tb-brass-hi:#ecd08e;--tb-glass:#2f9fb0;--tb-glass-soft:#cfecee;--tb-glass-hi:#ffffff;--tb-coral:#e85f3f;--tb-coral2:#c2452a;--tb-cream:#fbf3e3;--tb-beak:#f2a33a;--tb-enamel:#8fb8a3;--tb-enamel2:#6c9a85;--tb-enamel3:#b9d4c6;--tb-screen:#1f2b2c;--tb-screen-hi:#2c3d3e;--tb-lamp:#f2b850;--tb-lamp-off:#d9d2bd;--tb-shadow:rgba(28,36,39,.16);--tb-grain:rgba(28,36,39,.22)}:root[data-theme=dark]{--tb-paper:#0c1613;--tb-paper2:#12201c;--tb-card:#15241f;--tb-ink:#e8efe6;--tb-ink2:#a9bab2;--tb-line:#24352f;--tb-brass:#d6a64e;--tb-brass2:#9c7429;--tb-brass-hi:#f6d58c;--tb-glass:#72e3ec;--tb-glass-soft:#16353a;--tb-glass-hi:#d9fbff;--tb-coral:#ff7a59;--tb-coral2:#e05e3e;--tb-cream:#f6ead2;--tb-beak:#f6ae49;--tb-enamel:#2c4a3f;--tb-enamel2:#223a32;--tb-enamel3:#3b6153;--tb-screen:#08100e;--tb-screen-hi:#163029;--tb-lamp:#f2b850;--tb-lamp-off:#3a4a40;--tb-shadow:rgba(0,0,0,.5);--tb-grain:rgba(0,0,0,.35)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--tb-paper:#0c1613;--tb-paper2:#12201c;--tb-card:#15241f;--tb-ink:#e8efe6;--tb-ink2:#a9bab2;--tb-line:#24352f;--tb-brass:#d6a64e;--tb-brass2:#9c7429;--tb-brass-hi:#f6d58c;--tb-glass:#72e3ec;--tb-glass-soft:#16353a;--tb-glass-hi:#d9fbff;--tb-coral:#ff7a59;--tb-coral2:#e05e3e;--tb-cream:#f6ead2;--tb-beak:#f6ae49;--tb-enamel:#2c4a3f;--tb-enamel2:#223a32;--tb-enamel3:#3b6153;--tb-screen:#08100e;--tb-screen-hi:#163029;--tb-lamp:#f2b850;--tb-lamp-off:#3a4a40;--tb-shadow:rgba(0,0,0,.5);--tb-grain:rgba(0,0,0,.35)}}</style>
+<link rel="stylesheet" href="../assets/site/site.css">
+<script src="https://cdn.jsdelivr.net/npm/voodoojs@1.1.1/dist/voodoo.full.min.js" data-manual defer></script>
+<script type="module" src="../assets/site/site.js"></script>
+<script type="module" src="../assets/site/season-fx.js"></script>
+<script type="module" src="../assets/site/home.js"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "@id": "https://kwy404.github.io/filefinch/es/#app",
+   "name": "filefinch",
+   "url": "https://kwy404.github.io/filefinch/app/",
+   "inLanguage": "es",
+   "applicationCategory": "UtilitiesApplication",
+   "applicationSubCategory": "Peer to peer file transfer",
+   "operatingSystem": "Any device with a modern web browser",
+   "browserRequirements": "Requires WebRTC and JavaScript",
+   "softwareVersion": "0.4.0",
+   "dateModified": "2026-12-04",
+   "description": "Envía archivos y carpetas directo de un dispositivo tuyo a otro, desde el navegador. Empareja con seis palabras o un QR code. Sin cuenta ni subidas.",
+   "image": "https://kwy404.github.io/filefinch/assets/og/home-es.png",
+   "screenshot": "https://kwy404.github.io/filefinch/assets/shots/connect.png",
+   "isAccessibleForFree": true,
+   "license": "https://opensource.org/licenses/MIT",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "featureList": [
+    "Seis palabras para conectar",
+    "Texto y enlaces",
+    "Dispositivos conocidos",
+    "Opción sin relays",
+    "Carpetas completas",
+    "Reanuda tras un corte",
+    "Sincronización en ambos sentidos",
+    "Verificado con SHA-256",
+    "Confirma con seis palabras",
+    "Contraseña opcional",
+    "Vistas previas seguras",
+    "Biblioteca local",
+    "Instalable, funciona sin conexión",
+    "Ayuda en redes estrictas"
+   ],
+   "author": {
+    "@type": "Person",
+    "name": "Alexandre Kohler",
+    "url": "https://github.com/kwy404",
+    "sameAs": [
+     "https://github.com/kwy404",
+     "https://www.linkedin.com/in/alexandre-silva-173687256/"
+    ]
+   }
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "https://kwy404.github.io/filefinch/#code",
+   "name": "filefinch",
+   "codeRepository": "https://github.com/kwy404/filefinch",
+   "programmingLanguage": "JavaScript",
+   "runtimePlatform": "Web browser",
+   "license": "https://opensource.org/licenses/MIT",
+   "version": "0.4.0",
+   "author": {
+    "@type": "Person",
+    "name": "Alexandre Kohler",
+    "url": "https://github.com/kwy404"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://kwy404.github.io/filefinch/es/#faq",
+   "inLanguage": "es",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "¿filefinch es de verdad gratis?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sí. Es gratis y de código abierto bajo la licencia MIT. No hay planes, ni anuncios, ni cuenta, ni rastreo. Como ningún servidor nuestro transporta tus archivos, no hay nada que pagar."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Cómo funcionan las seis palabras?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "El primer dispositivo muestra seis palabras de una lista de 2048 palabras sencillas en inglés, más un QR code que lleva las mismas palabras. Escríbelas en el otro dispositivo: bastan las primeras cuatro letras de cada una. El saludo corto que necesitan los dos navegadores para encontrarse viaja cifrado por relays públicos que no pueden leerlo. El código funciona una sola vez y caduca en 10 minutos. Cuando los dispositivos se encuentran, uno muestra seis palabras nuevas de confirmación para escribir en el otro, así que un dispositivo que solo vio tu código no puede entrar. Luego tus archivos van directo de dispositivo a dispositivo."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Mis archivos pasan por algún servidor?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Los archivos viajan por una conexión WebRTC directa entre tus dos navegadores. El saludo de seis palabras pasa por relays públicos como texto cifrado, y cuando ambas redes bloquean las rutas directas, un relay TURN puede reenviar el tráfico cifrado. Ningún servidor nuestro interviene."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Y si una red bloquea los relays?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Abre Opciones y elige Conectar sin relays (avanzado). Cada dispositivo muestra un QR code: escanea uno en cada sentido, o copia y pega los códigos. Nada pasa por un relay. Como en todos los modos, los navegadores aún le preguntan a un servidor STUN público cuál es su dirección pública."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Hay un límite de tamaño de archivo?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "filefinch no fija ninguno. Los archivos se leen y se envían en bloques de 64 KiB y se escriben en el disco a medida que llegan, así que un video de 50 GB funciona como una foto. Los límites reales son el espacio libre en el dispositivo que recibe y que ambos sigan conectados."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Los dos dispositivos deben estar en línea al mismo tiempo?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sí. No hay almacenamiento en el medio, así que quien envía y quien recibe deben tener filefinch abierto mientras viajan los archivos. Si uno cierra la pestaña, la transferencia puede reanudarse cuando se reconecten."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Puedo enviar una carpeta completa?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sí. Elige o suelta una carpeta y filefinch envía cada archivo con su ruta relativa. En navegadores con acceso a carpetas, el árbol se escribe directo en una carpeta que elijas; en los demás, la carpeta llega como una sola descarga .zip en flujo."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Funciona entre Android y iPhone, o entre Windows y Mac?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sí. filefinch funciona en el navegador, así que cualquier par de navegadores modernos puede conectarse: Android con iPhone, Windows con Mac, celular con PC o laptop con laptop."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Qué pasa si la conexión falla?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Por lo general una de las redes es muy estricta (NAT simétrico o un firewall corporativo). filefinch detecta la conexión fallida, la explica con palabras sencillas y ofrece la opción TURN. Probar otra red, como el punto de acceso del celular, muchas veces también funciona."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿filefinch funciona sin internet?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Una vez cargada o instalada, la app abre sin conexión, y la opción avanzada sin relays puede conectar dos dispositivos en la misma red local. El emparejamiento con seis palabras necesita internet para llegar a los relays públicos."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://kwy404.github.io/filefinch/#site",
+   "name": "filefinch",
+   "url": "https://kwy404.github.io/filefinch/",
+   "inLanguage": [
+    "en",
+    "pt-BR",
+    "es",
+    "ja"
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="tb-body tb-home" data-copied="Copiado" data-season-mode="Modo %s" data-season-off="Desactivar" data-season-off-label="Desactivar el modo %s">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="g-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L3 10l7 3 2.34 7.22Z"/><path d="M10 13L21 3"/><path d="M2.5 19.5l3-3"/><path d="M5.5 21.5l2-2"/></symbol><symbol id="g-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><path d="M11 15.5a1 1 0 1 0 2 0a1 1 0 1 0-2 0Zm1 0h.01"/><path d="M12 15.5v2"/></symbol><symbol id="g-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></symbol><symbol id="g-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 4.5L12 2"/><path d="M19.5 12L22 12"/><path d="M12 19.5L12 22"/><path d="M4.5 12L2 12"/><path d="M17.66 6.34L18.72 5.28"/><path d="M17.66 17.66L18.72 18.72"/><path d="M6.34 17.66L5.28 18.72"/><path d="M6.34 6.34L5.28 5.28"/></symbol><symbol id="g-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.44 3.5A9 9 0 1 0 20.46 13.34A7 7 0 0 1 11.44 3.5Z"/><path d="M17 4.5Q17.3 6.7 19.5 7Q17.3 7.3 17 9.5Q16.7 7.3 14.5 7Q16.7 6.7 17 4.5Z"/></symbol><symbol id="g-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol><symbol id="g-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol><symbol id="g-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></symbol><symbol id="g-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/><path d="M14 6l6 6-6 6"/></symbol><symbol id="g-brand-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 21.5v-3c0-1.2 .3-2 .9-2.6A6.3 6.3 0 0 1 5 10a5.9 5.9 0 0 1 1.3-3.6V2.6l3.2 1.9a10.5 10.5 0 0 1 5 0l3.2-1.9v3.8A5.9 5.9 0 0 1 19 10a6.3 6.3 0 0 1-5.4 5.9c.6 .6 .9 1.4 .9 2.6v3"/><path d="M9.5 19.4c-2.7 .7-4.2-.3-5.2-1.6-.6-.8-1.2-1.2-2-1.3"/></symbol><symbol id="g-brand-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 7h.01M7 10.5V17"/><path d="M11.5 10.5V17m0-3.75a2.75 2.75 0 0 1 5.5 0V17"/></symbol><symbol id="g-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></symbol><symbol id="g-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.4 10.23L4.58 13.06A4.5 4.5 0 0 0 10.94 19.42L13.77 16.6"/><path d="M10.23 7.4L13.06 4.58A4.5 4.5 0 0 1 19.42 10.94L16.6 13.77"/><path d="M9.17 14.83L14.83 9.17"/></symbol><symbol id="g-external-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/><path d="M11 13l9-9"/><path d="M14 4h6v6"/></symbol><symbol id="g-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"/><path d="M2 11h20"/></symbol><symbol id="g-laptop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="11" rx="2"/><path d="M2.5 19.5L4 15h16l1.5 4.5a1 1 0 0 1-.95 1.5H3.45a1 1 0 0 1-.95-1.5Z"/></symbol><symbol id="g-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="16.5" r="4.5"/><path d="M10.68 13.32L20 4"/><path d="M18 6l2.5 2.5"/><path d="M15 9l2 2"/></symbol><symbol id="g-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6.5c0 4.8-3.3 8.6-8 10.5-4.7-1.9-8-5.7-8-10.5V5Z"/></symbol><symbol id="g-fingerprint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17V11a8 8 0 0 1 16 0v3"/><path d="M8 19.5V11a4 4 0 0 1 8 0v6.5"/><path d="M12 11v10"/></symbol><symbol id="g-qr-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M15 15h.01"/><path d="M19 15h.01"/><path d="M15 19h.01"/><path d="M19 19h.01"/></symbol><symbol id="g-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.79 9.8A8.5 8.5 0 0 1 19.99 9.09"/><path d="M20.68 5.15L19.99 9.09L16.05 8.4"/><path d="M20.21 14.2A8.5 8.5 0 0 1 4.01 14.91"/><path d="M3.32 18.85L4.01 14.91L7.95 15.6"/></symbol><symbol id="g-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol><symbol id="g-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.25 19.5H6.25A4 4 0 0 1 5.35 11.6A6 6 0 1 1 17.25 10.5A4.5 4.5 0 0 1 17.25 19.5Z"/><path d="M8.79 10.07A2.5 2.5 0 0 1 11.25 8"/></symbol><symbol id="g-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12C4.5 7.33 8 5 12 5s7.5 2.33 10 7c-2.5 4.67-6 7-10 7s-7.5-2.33-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="g-library" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="4" height="15" rx="1"/><rect x="9" y="6" width="4" height="13" rx="1"/><path d="M14.5 19l3.38-.91 3.37-12.56-3.38 .91Z"/><path d="M2 21h20"/><path d="M3 7.5h4M9 9.5h4"/></symbol><symbol id="g-clipboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2"/><rect x="8" y="2" width="8" height="4" rx="1"/></symbol><symbol id="g-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4"/><path d="M8 21h8"/></symbol><symbol id="g-smartphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></symbol><symbol id="g-rotate-ccw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.54 5.49A8.5 8.5 0 1 0 14.91 4.01"/><path d="M19.34 3.23L14.91 4.01L15.69 8.44"/></symbol><symbol id="g-route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></symbol><symbol id="g-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></symbol><symbol id="g-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.21 18.5A9 9 0 1 1 19.79 18.5"/><path d="M12 14l4-4"/><path d="M11 14a1 1 0 1 0 2 0a1 1 0 1 0-2 0Zm1 0h.01"/></symbol><symbol id="g-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 6 0 0 1 16 0Z"/><path d="M10 15.2l2 2.3 2-2.3"/></symbol><symbol id="g-package" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7Z"/><path d="M3 7l9 5 9-5"/><path d="M12 12v10"/><path d="M7.5 4.5l9 5"/></symbol><symbol id="g-bird" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 8.5l-3-.7A3.5 3.5 0 0 0 12 8v1.5c0 2-3.5 3.5-8 3.5H2.5c1 3.5 4.5 5.5 8.5 5.5 4.5 0 8-3.5 8-8V10Z"/><path d="M15.5 8h.01"/><path d="M10 18.5V21"/><path d="M13.5 18V21"/></symbol><symbol id="g-infinity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 1 0 0-8c-2 0-4 1.33-6 4Z"/></symbol><symbol id="g-wifi-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.82 15.32A4.5 4.5 0 0 1 9.27 14.93"/><path d="M5.99 12.49A8.5 8.5 0 0 1 6.43 12.08"/><path d="M3.16 9.66A12.5 12.5 0 0 1 3.59 9.25"/><path d="M11.66 6A12.5 12.5 0 0 1 20.84 9.66"/><path d="M12 18.5h.01"/><path d="M3 3l18 18"/></symbol><symbol id="g-book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-2-2-5-3-9-3v14c4 0 7 1 9 3 2-2 5-3 9-3V4c-4 0-7 1-9 3Z"/><path d="M12 7v14"/><path d="M6.25 9.5c.9 0 1.7 .1 2.5 .4"/><path d="M17.75 9.5c-.9 0-1.7 .1-2.5 .4"/><path d="M6.25 13.5c.9 0 1.7 .1 2.5 .4"/><path d="M17.75 13.5c-.9 0-1.7 .1-2.5 .4"/></symbol></svg>
+<a class="tb-skip" href="#main">Saltar al contenido</a>
+<header class="tb-top" v-data="{ open: false }" @keydown.escape="open = false">
+  <div class="tb-top-in">
+    <a class="tb-brand" href="../es/" aria-label="Inicio de filefinch"><img src="../favicon.svg" width="34" height="34" alt=""><span>filefinch</span></a>
+    <nav id="tb-nav" class="tb-nav" :class="open ? 'is-open' : ''" aria-label="Principal">
+      <a href="#how">Cómo funciona</a>
+      <a href="#privacy">Privacidad</a>
+      <a href="#features">Funciones</a>
+      <a href="#faq">Preguntas</a>
+      <a href="../es/guias/">Guías</a>
+      <a class="tb-btn tb-btn-coral tb-btn-sm tb-nav-cta" href="../app/"><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-send"/></svg><span>Empezar a enviar</span></a>
+    </nav>
+    <div class="tb-tools">
+      <div class="tb-lang" v-data="{ open: false }" v-langmenu @keydown.escape.stop="open = false; $refs.btn.focus()" @click.outside="open = false">
+        <button type="button" class="tb-tool tb-lang-btn" v-ref="btn" aria-haspopup="true" aria-controls="tb-lang-list" :aria-expanded="open ? 'true' : 'false'" aria-expanded="false" @click="open = !open" aria-label="Idioma: Español"><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-globe"/></svg><span>ES</span><svg class="tb-ic tb-chev" aria-hidden="true" focusable="false"><use href="#g-chevron-down"/></svg></button>
+        <ul id="tb-lang-list" class="tb-lang-list" v-show="open" style="display:none">
+          <li><a href="../" hreflang="en" lang="en" data-lang="en"><span class="tb-lang-code">EN</span><span>English</span></a></li><li><a href="../pt/" hreflang="pt-BR" lang="pt-BR" data-lang="pt"><span class="tb-lang-code">PT</span><span>Português (Brasil)</span></a></li><li><a href="../es/" hreflang="es" lang="es" data-lang="es" aria-current="true"><span class="tb-lang-code">ES</span><span>Español</span><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-check"/></svg></a></li><li><a href="../ja/" hreflang="ja" lang="ja" data-lang="ja"><span class="tb-lang-code">JA</span><span>日本語</span></a></li>
+        </ul>
+      </div>
+      <button type="button" class="tb-lever" role="switch" aria-checked="false" aria-label="Tema oscuro" title="Tema oscuro"><span class="tb-lever-track" aria-hidden="true"><svg class="tb-ic tb-lever-sun" aria-hidden="true" focusable="false"><use href="#g-sun"/></svg><svg class="tb-ic tb-lever-moon" aria-hidden="true" focusable="false"><use href="#g-moon"/></svg><span class="tb-lever-knob"></span></span></button>
+      <a class="tb-tool" href="https://github.com/kwy404/filefinch" rel="noopener" aria-label="filefinch en GitHub"><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-brand-github"/></svg></a>
+      <button type="button" class="tb-tool tb-menu-btn" aria-controls="tb-nav" :aria-expanded="open ? 'true' : 'false'" aria-expanded="false" @click="open = !open" aria-label="Menú"><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="tb-hero" aria-labelledby="hero-h" data-hero>
+  <div class="tb-hero-bg" aria-hidden="true" data-season-slot="accent" data-season-fx></div>
+  <div class="tb-wrap tb-hero-grid">
+    <div class="tb-hero-copy">
+      <p class="tb-plate"><span>Línea privada, sin oficina de correos</span></p>
+      <h1 id="hero-h">Envía archivos directo a <span class="tb-hl">tus propios dispositivos.</span></h1>
+      <p class="tb-lede">Abre filefinch en dos dispositivos, escribe seis palabras y suelta tus archivos. Van de un dispositivo al otro, de cualquier tamaño, con cifrado de extremo a extremo. Sin cuenta, sin subir nada.</p>
+      <div class="tb-cta-row">
+        <a class="tb-btn tb-btn-coral tb-btn-lg" href="../app/"><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-send"/></svg><span>Empezar a enviar</span></a>
+        <a class="tb-btn tb-btn-line tb-btn-lg" href="#how"><span>Mira cómo funciona</span><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-arrow-right"/></svg></a>
+      </div>
+      <ul class="tb-tags"><li><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-check"/></svg><span>Sin cuenta</span></li><li><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-check"/></svg><span>Sin subir nada</span></li><li><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-check"/></svg><span>Sin límite de tamaño</span></li><li><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-check"/></svg><span>Código abierto</span></li></ul>
+    </div>
+    <figure class="tb-hero-art">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" width="720" height="540" role="img" aria-label="Una laptop y un celular en dos estaciones de despacho, unidos por un solo tubo de vidrio. Una cápsula sellada de archivos viaja por dentro mientras Finn, el pinzón, observa desde la abrazadera del tubo." class="tb-hero-svg">
+<defs><pattern id="tbg-h" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".8" fill="var(--tb-grain)"/><circle cx="4.5" cy="4.5" r=".6" fill="var(--tb-grain)"/></pattern><path id="tb-hero-tube" d="M150 300 C150 170 250 130 360 130 C470 130 570 170 570 300"/></defs>
+<ellipse cx="360" cy="506" rx="340" ry="22" fill="var(--tb-shadow)"/>
+<rect x="20" y="440" width="680" height="64" rx="10" fill="var(--tb-enamel2)"/>
+<rect x="20" y="440" width="680" height="64" rx="10" fill="url(#tbg-h)"/>
+<rect x="20" y="436" width="680" height="12" rx="6" fill="var(--tb-brass)"/>
+<path d="M30 438h660" stroke="var(--tb-brass-hi)" stroke-width="2" opacity=".8"/>
+<circle cx="60" cy="472" r="3" fill="var(--tb-brass)"/><circle cx="59.1" cy="471.1" r="1.2000000000000002" fill="var(--tb-brass-hi)"/><circle cx="200" cy="472" r="3" fill="var(--tb-brass)"/><circle cx="199.1" cy="471.1" r="1.2000000000000002" fill="var(--tb-brass-hi)"/><circle cx="520" cy="472" r="3" fill="var(--tb-brass)"/><circle cx="519.1" cy="471.1" r="1.2000000000000002" fill="var(--tb-brass-hi)"/><circle cx="660" cy="472" r="3" fill="var(--tb-brass)"/><circle cx="659.1" cy="471.1" r="1.2000000000000002" fill="var(--tb-brass-hi)"/>
+<path d="M90 300v-6h120v6" fill="none"/>
+<rect x="96" y="292" width="108" height="20" rx="4" fill="var(--tb-brass)"/><path d="M100 296h100" stroke="var(--tb-brass-hi)" stroke-width="2"/>
+<rect x="516" y="292" width="108" height="20" rx="4" fill="var(--tb-brass)"/><path d="M520 296h100" stroke="var(--tb-brass-hi)" stroke-width="2"/>
+<path d="M150 300 C150 170 250 130 360 130 C470 130 570 170 570 300" fill="none" stroke="var(--tb-glass)" stroke-width="38" stroke-linecap="round" opacity=".55"/>
+<path d="M150 300 C150 170 250 130 360 130 C470 130 570 170 570 300" fill="none" stroke="var(--tb-glass-soft)" stroke-width="34" stroke-linecap="round"/>
+<path d="M150 300 C150 170 250 130 360 130 C470 130 570 170 570 300" fill="none" stroke="var(--tb-glass-hi)" stroke-width="3" stroke-linecap="round" opacity=".75" transform="translate(0 -9.520000000000001)"/>
+<g class="tb-lamps"><path d="M166.0 203.3v-8" stroke="var(--tb-brass2)" stroke-width="2"/><circle class="tb-lamp" style="--i:0" cx="166.0" cy="191.3" r="5" fill="var(--tb-lamp)"/><path d="M223.3 142.3v-8" stroke="var(--tb-brass2)" stroke-width="2"/><circle class="tb-lamp" style="--i:1" cx="223.3" cy="130.3" r="5" fill="var(--tb-lamp)"/><path d="M496.7 142.3v-8" stroke="var(--tb-brass2)" stroke-width="2"/><circle class="tb-lamp" style="--i:2" cx="496.7" cy="130.3" r="5" fill="var(--tb-lamp)"/><path d="M554.0 203.3v-8" stroke="var(--tb-brass2)" stroke-width="2"/><circle class="tb-lamp" style="--i:3" cx="554.0" cy="191.3" r="5" fill="var(--tb-lamp)"/></g>
+<g class="tb-flight">
+<g class="tb-cap tb-cap-a"><g class="tb-capsule">
+<rect x="-29" y="-12" width="58" height="24" rx="12" fill="var(--tb-glass-soft)" stroke="var(--tb-glass)" stroke-width="2.4"/>
+<rect x="-18.2" y="-7" width="36.4" height="14" rx="3" fill="var(--tb-coral)" opacity=".9"/>
+<path d="M-14.2 -3h28.4" stroke="var(--tb-cream)" stroke-width="2" opacity=".6"/>
+<path d="M-29 0a12 12 0 0 1 12 -12h4v24h-4a12 12 0 0 1 -12 -12Z" fill="var(--tb-brass)"/>
+<path d="M29 0a12 12 0 0 0 -12 -12h-4v24h4a12 12 0 0 0 12 -12Z" fill="var(--tb-brass)"/>
+<path d="M-25 -5.4a8.399999999999999 8.399999999999999 0 0 1 7.199999999999999 -4.199999999999999" stroke="var(--tb-brass-hi)" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+<path d="M-17 -9h34" stroke="var(--tb-glass-hi)" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+
+</g><animateMotion dur="5.2s" repeatCount="indefinite" rotate="auto" keyPoints="0;1;1" keyTimes="0;.7;1" calcMode="linear"><mpath href="#tb-hero-tube"/></animateMotion></g>
+<g class="tb-cap tb-cap-b"><g class="tb-capsule">
+<rect x="-22" y="-10" width="44" height="20" rx="10" fill="var(--tb-glass-soft)" stroke="var(--tb-glass)" stroke-width="2.4"/>
+<rect x="-13" y="-5" width="26" height="10" rx="3" fill="var(--tb-coral)" opacity=".9"/>
+<path d="M-9 -1h18" stroke="var(--tb-cream)" stroke-width="2" opacity=".6"/>
+<path d="M-22 0a10 10 0 0 1 10 -10h4v20h-4a10 10 0 0 1 -10 -10Z" fill="var(--tb-brass)"/>
+<path d="M22 0a10 10 0 0 0 -10 -10h-4v20h4a10 10 0 0 0 10 -10Z" fill="var(--tb-brass)"/>
+<path d="M-18 -4.5a7 7 0 0 1 6 -3.5" stroke="var(--tb-brass-hi)" stroke-width="2" fill="none" stroke-linecap="round"/>
+<rect x="-5" y="-12" width="10" height="24" rx="2" fill="var(--tb-ink)"/><circle cx="0" cy="0" r="2.4" fill="var(--tb-lamp)"/>
+<path d="M-12 -7h24" stroke="var(--tb-glass-hi)" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+
+</g><animateMotion dur="5.2s" begin="-2.6s" repeatCount="indefinite" rotate="auto" keyPoints="0;1;1" keyTimes="0;.7;1" calcMode="linear"><mpath href="#tb-hero-tube"/></animateMotion></g>
+</g>
+<path d="M330 112h60v36h-60Z" fill="var(--tb-brass)"/><path d="M334 118h52" stroke="var(--tb-brass-hi)" stroke-width="2"/>
+<circle cx="340" cy="140" r="2.6" fill="var(--tb-brass)"/><circle cx="339.22" cy="139.22" r="1.04" fill="var(--tb-brass-hi)"/><circle cx="380" cy="140" r="2.6" fill="var(--tb-brass)"/><circle cx="379.22" cy="139.22" r="1.04" fill="var(--tb-brass-hi)"/>
+<g transform="translate(296 -6) scale(.52)"><g class="tb-finn">
+<ellipse cx="120" cy="238" rx="66" ry="8" fill="var(--tb-shadow)"/>
+<path d="M98 214v20M92 236h12M140 214v20M134 236h12" stroke="var(--tb-beak)" stroke-width="5" stroke-linecap="round"/>
+<path d="M58 150c-22 4-40 14-52 26 14 2 26 0 36-4-8 10-12 20-12 30 18-8 32-22 40-38Z" fill="var(--tb-coral2)"/>
+<path d="M120 96c44 0 72 30 72 68s-30 58-72 58-72-22-72-58 28-68 72-68Z" fill="var(--tb-coral)"/>
+<path d="M140 120c30 6 44 30 40 56-4 26-24 40-48 42-22-6-30-28-28-52 2-24 14-42 36-46Z" fill="var(--tb-cream)"/>
+<path d="M96 132l34 18v54l-34-14Z" fill="var(--tb-enamel2)"/>
+<path d="M96 132l34 18" stroke="var(--tb-brass)" stroke-width="3"/>
+<circle cx="112" cy="158" r="3" fill="var(--tb-brass)"/>
+<circle cx="112" cy="174" r="3" fill="var(--tb-brass)"/>
+<path d="M120 22c38 0 62 26 62 58s-26 54-62 54-62-22-62-54 24-58 62-58Z" fill="var(--tb-coral)"/>
+<path d="M150 46c18 6 28 22 28 38" stroke="var(--tb-coral2)" stroke-width="4" fill="none" stroke-linecap="round" opacity=".5"/>
+<path d="M76 34c2-14 20-24 44-24s42 10 44 24l-4 14H80Z" fill="var(--tb-enamel)"/>
+<path d="M78 46h84" stroke="var(--tb-brass)" stroke-width="6" stroke-linecap="round"/>
+<rect x="112" y="20" width="16" height="14" rx="3" fill="var(--tb-brass)"/>
+<path d="M115 27h10" stroke="var(--tb-brass-hi)" stroke-width="2"/>
+<path d="M162 44c14-2 26 2 32 10-10 4-22 4-32 0Z" fill="var(--tb-enamel2)"/>
+<circle cx="142" cy="78" r="9" fill="#1c2427"/>
+<circle cx="145" cy="75" r="3" fill="#fff"/>
+<path d="M130 64c6-4 14-4 20 0" stroke="#1c2427" stroke-width="3" stroke-linecap="round" fill="none"/>
+<path d="M166 84c14 0 26 6 30 14-8 6-20 8-30 6Z" fill="var(--tb-beak)"/>
+<path d="M166 94h26" stroke="var(--tb-brass2)" stroke-width="2"/>
+<circle cx="150" cy="100" r="7" fill="var(--tb-coral2)" opacity=".45"/>
+<path d="M70 150c10-24 34-34 56-28 18 6 26 24 20 40-14 12-40 12-60 4-12-4-18-8-16-16Z" fill="var(--tb-coral2)"/>
+<g transform="translate(150 150) rotate(-8)"><rect x="0" y="0" width="58" height="40" rx="3" fill="var(--tb-card)" stroke="var(--tb-ink2)" stroke-width="1.5"/><path d="M0 8h58" stroke="var(--tb-coral)" stroke-width="3"/><rect x="6" y="14" width="40" height="3" rx="1.5" fill="var(--tb-ink2)" opacity=".6"/><rect x="6" y="22" width="30" height="3" rx="1.5" fill="var(--tb-ink2)" opacity=".6"/><rect x="6" y="30" width="36" height="3" rx="1.5" fill="var(--tb-ink2)" opacity=".6"/><circle cx="6" cy="37" r="1.4" fill="var(--tb-ink2)"/><circle cx="15.2" cy="37" r="1.4" fill="var(--tb-ink2)"/><circle cx="24.4" cy="37" r="1.4" fill="var(--tb-ink2)"/><circle cx="33.599999999999994" cy="37" r="1.4" fill="var(--tb-ink2)"/><circle cx="42.8" cy="37" r="1.4" fill="var(--tb-ink2)"/><circle cx="52" cy="37" r="1.4" fill="var(--tb-ink2)"/></g>
+</g></g>
+<g transform="translate(150 440) scale(0.96)">
+<path d="M-120 0h240l-14 -18h-212Z" fill="var(--tb-enamel2)"/>
+<rect x="-112" y="-158" width="224" height="140" rx="10" fill="var(--tb-enamel)"/>
+<rect x="-102" y="-148" width="204" height="120" rx="5" fill="var(--tb-screen)"/>
+<rect x="-94" y="-140" width="96" height="10" rx="3" fill="var(--tb-screen-hi)"/>
+<rect x="-94" y="-122" width="188" height="26" rx="5" fill="var(--tb-screen-hi)"/>
+<rect x="-86" y="-114" width="28" height="10" rx="3" fill="var(--tb-coral)"/>
+<rect x="-52" y="-114" width="86" height="4" rx="2" fill="var(--tb-glass)" opacity=".9"/>
+<rect x="-52" y="-106" width="56" height="4" rx="2" fill="var(--tb-ink2)" opacity=".6"/>
+<rect x="-94" y="-88" width="188" height="8" rx="4" fill="var(--tb-screen-hi)"/>
+<rect x="-94" y="-88" width="124" height="8" rx="4" fill="var(--tb-glass)"/>
+<rect x="-94" y="-72" width="60" height="22" rx="4" fill="var(--tb-screen-hi)"/>
+<rect x="-28" y="-72" width="60" height="22" rx="4" fill="var(--tb-screen-hi)"/>
+<rect x="38" y="-72" width="56" height="22" rx="4" fill="var(--tb-screen-hi)"/>
+<path d="M-112 -18h224" stroke="var(--tb-brass)" stroke-width="3"/>
+<path d="M-20 -6h40" stroke="var(--tb-ink2)" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+</g>
+<g transform="translate(570 440) scale(0.96)">
+<path d="M-54 0h108l-8 -26h-92Z" fill="var(--tb-brass)"/>
+<path d="M-46 -26h92" stroke="var(--tb-brass-hi)" stroke-width="2"/>
+<rect x="-38" y="-176" width="76" height="160" rx="14" fill="var(--tb-ink)"/>
+<rect x="-32" y="-168" width="64" height="144" rx="9" fill="var(--tb-screen)"/>
+<rect x="-10" y="-164" width="20" height="5" rx="2.5" fill="var(--tb-ink)"/>
+<rect x="-24" y="-148" width="48" height="48" rx="6" fill="var(--tb-screen-hi)"/>
+<path d="M-18 -110l12 -16 8 10 6 -6 12 12Z" fill="var(--tb-glass)" opacity=".8"/>
+<circle cx="10" cy="-136" r="5" fill="var(--tb-lamp)"/>
+<rect x="-24" y="-92" width="48" height="6" rx="3" fill="var(--tb-screen-hi)"/>
+<rect x="-24" y="-92" width="30" height="6" rx="3" fill="var(--tb-coral)"/>
+<rect x="-24" y="-78" width="48" height="18" rx="5" fill="var(--tb-glass)" opacity=".85"/>
+<rect x="-24" y="-54" width="48" height="18" rx="5" fill="var(--tb-screen-hi)"/>
+</g>
+<g class="tb-gauge" data-gauge="hero">
+<circle cx="360" cy="386" r="43" fill="var(--tb-brass)"/>
+<circle cx="358" cy="384" r="40" fill="none" stroke="var(--tb-brass-hi)" stroke-width="1.5" opacity=".8"/>
+<circle cx="360" cy="386" r="38" fill="var(--tb-cream)"/>
+<path d="M385.98076211353316 371A30 30 0 0 1 385.98076211353316 401" fill="none" stroke="var(--tb-coral)" stroke-width="4"/>
+<path d="M332.3 402.0L338.3 398.5" stroke="var(--tb-ink)" stroke-width="2"/><path d="M328.0 386.0L332.0 386.0" stroke="var(--tb-ink)" stroke-width="1.2"/><path d="M332.3 370.0L338.3 373.5" stroke="var(--tb-ink)" stroke-width="2"/><path d="M344.0 358.3L346.0 361.8" stroke="var(--tb-ink)" stroke-width="1.2"/><path d="M360.0 354.0L360.0 361.0" stroke="var(--tb-ink)" stroke-width="2"/><path d="M376.0 358.3L374.0 361.8" stroke="var(--tb-ink)" stroke-width="1.2"/><path d="M387.7 370.0L381.7 373.5" stroke="var(--tb-ink)" stroke-width="2"/><path d="M392.0 386.0L388.0 386.0" stroke="var(--tb-ink)" stroke-width="1.2"/><path d="M387.7 402.0L381.7 398.5" stroke="var(--tb-ink)" stroke-width="2"/>
+<g class="tb-needle" style="transform-origin:360px 386px;transform:rotate(-40deg)"><path d="M357.5 386L360 357L362.5 386Z" fill="var(--tb-coral2)"/></g>
+<circle cx="360" cy="386" r="4.5" fill="var(--tb-ink)"/>
+</g>
+<rect x="318" y="430" width="84" height="8" rx="3" fill="var(--tb-ink)" opacity=".7"/>
+</svg>
+      <span class="tb-hero-finn" data-season-slot="finn"></span>
+      <figcaption class="tb-slip tb-hero-slip"><span class="tb-slip-k">Palabras de emparejamiento</span><span class="tb-slip-words"><b>maple</b> <b>harbor</b> <b>orbit</b> <b>canyon</b> <b>river</b> <b>meadow</b></span></figcaption>
+    </figure>
+  </div>
+  <div class="tb-wrap tb-strip" aria-label="Plataformas en las que funciona filefinch" role="group">
+    <p class="tb-strip-k">Funciona en el navegador de</p>
+    <ul class="tb-plats"><li class="plat"><svg viewBox="0 0 48 48" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="38" height="34" rx="4"/><path d="M5 15h38M24 15v26M5 28h38"/><circle cx="10" cy="11" r="1" fill="currentColor" stroke="none"/><circle cx="14" cy="11" r="1" fill="currentColor" stroke="none"/></svg><span>Windows</span></li><li class="plat"><svg viewBox="0 0 48 48" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="38" height="27" rx="4"/><path d="M19 41h10M24 34v7"/><rect x="14" y="27" width="20" height="3.5" rx="1.75" fill="currentColor" stroke="none" opacity=".55"/></svg><span>macOS</span></li><li class="plat"><svg viewBox="0 0 48 48" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="9" width="38" height="30" rx="4"/><path d="M12 19l6 5-6 5M22 31h10"/></svg><span>Linux</span></li><li class="plat"><svg viewBox="0 0 48 48" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="13" y="4" width="22" height="40" rx="5"/><circle cx="24" cy="9.5" r="1.6" fill="currentColor" stroke="none"/><path d="M20 39h8"/></svg><span>Android</span></li><li class="plat"><svg viewBox="0 0 48 48" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="13" y="4" width="22" height="40" rx="6"/><rect x="19.5" y="7.5" width="9" height="3" rx="1.5" fill="currentColor" stroke="none"/></svg><span>iPhone</span></li><li class="plat"><svg viewBox="0 0 48 48" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="10" width="30" height="21" rx="2.5"/><path d="M4 35h40l-2 4H6Z"/><circle cx="24" cy="20.5" r="4.5"/></svg><span>ChromeOS</span></li></ul>
+  </div>
+</section>
+
+<section id="counter" class="tb-sec tb-console" aria-labelledby="counter-h">
+  <div class="tb-wrap">
+    <header class="tb-head"><p class="tb-plate"><span>Mostrador de despacho</span></p><h2 id="counter-h">Envía una cápsula y mírala volar</h2><p class="tb-lede">Elige qué va dentro, define la dirección y séllala. Este mostrador simula lo que hace la app con un archivo de verdad.</p></header>
+    <div class="tb-counter" v-data="ffDemo({&quot;items&quot;:[&quot;Video de las vacaciones&quot;,&quot;Carpeta del proyecto&quot;,&quot;Fotos del celular&quot;,&quot;Un enlace para abrir después&quot;],&quot;idle&quot;:&quot;Listo en el mostrador.&quot;,&quot;flying&quot;:&quot;En el tubo, directo al otro dispositivo.&quot;,&quot;done&quot;:&quot;Entregado.&quot;})" :class="'is-' + phase + (sealed ? ' is-sealed' : '') + (dir ? ' is-back' : '')">
+      <div class="tb-counter-controls">
+        <div class="tb-field">
+          <span class="tb-label" id="dm-what-l">Qué va en la cápsula</span>
+          <div class="tb-select" @keydown.escape.stop="close(true)" @click.outside="close(false)">
+            <button type="button" id="dm-what" class="tb-select-btn" aria-haspopup="listbox" aria-controls="dm-list" aria-labelledby="dm-what-l dm-what" :aria-expanded="open ? 'true' : 'false'" aria-expanded="false" @click="toggle()" @keydown="btnKey($event)" :disabled="phase === 'flying'"><span class="tb-select-val" v-text="S.items[item]">Video de las vacaciones</span><svg class="tb-ic tb-chev" aria-hidden="true" focusable="false"><use href="#g-chevron-down"/></svg></button>
+            <ul id="dm-list" role="listbox" tabindex="-1" aria-labelledby="dm-what-l" :aria-activedescendant="'dm-opt-' + active" v-show="open" style="display:none" @keydown="listKey($event)"><li role="option" id="dm-opt-0" :aria-selected="item === 0 ? 'true' : 'false'" aria-selected="true" :class="active === 0 ? 'is-active' : ''" @click="pick(0)" @mousemove="active = 0"><span class="tb-opt-name">Video de las vacaciones</span><span class="tb-opt-size">4,2 GB</span><svg class="tb-ic tb-opt-check" aria-hidden="true" focusable="false"><use href="#g-check"/></svg></li><li role="option" id="dm-opt-1" :aria-selected="item === 1 ? 'true' : 'false'" aria-selected="false" :class="active === 1 ? 'is-active' : ''" @click="pick(1)" @mousemove="active = 1"><span class="tb-opt-name">Carpeta del proyecto</span><span class="tb-opt-size">1.284 archivos</span><svg class="tb-ic tb-opt-check" aria-hidden="true" focusable="false"><use href="#g-check"/></svg></li><li role="option" id="dm-opt-2" :aria-selected="item === 2 ? 'true' : 'false'" aria-selected="false" :class="active === 2 ? 'is-active' : ''" @click="pick(2)" @mousemove="active = 2"><span class="tb-opt-name">Fotos del celular</span><span class="tb-opt-size">86 fotos</span><svg class="tb-ic tb-opt-check" aria-hidden="true" focusable="false"><use href="#g-check"/></svg></li><li role="option" id="dm-opt-3" :aria-selected="item === 3 ? 'true' : 'false'" aria-selected="false" :class="active === 3 ? 'is-active' : ''" @click="pick(3)" @mousemove="active = 3"><span class="tb-opt-name">Un enlace para abrir después</span><span class="tb-opt-size">1 texto</span><svg class="tb-ic tb-opt-check" aria-hidden="true" focusable="false"><use href="#g-check"/></svg></li></ul>
+          </div>
+          <p class="tb-hint"><span v-show="item === 0">4,2 GB, un archivo, enviado en bloques de 64 KiB</span><span v-show="item === 1" style="display:none">1.284 archivos, todo el árbol, con las rutas intactas</span><span v-show="item === 2" style="display:none">86 fotos, calidad original, nada recomprimido</span><span v-show="item === 3" style="display:none">1 texto, como un portapapeles compartido</span></p>
+        </div>
+        <div class="tb-field">
+          <span class="tb-label" id="dm-dir-l">Dirección</span>
+          <div class="tb-seg" role="radiogroup" aria-labelledby="dm-dir-l"><button type="button" role="radio" :aria-checked="dir === 0 ? 'true' : 'false'" aria-checked="true" :tabindex="dir === 0 ? '0' : '-1'" tabindex="0" @click="setDir(0)" @keydown="dirKey($event)"><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-laptop"/></svg><span>Laptop al celular</span></button><button type="button" role="radio" :aria-checked="dir === 1 ? 'true' : 'false'" aria-checked="false" :tabindex="dir === 1 ? '0' : '-1'" tabindex="-1" @click="setDir(1)" @keydown="dirKey($event)"><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-smartphone"/></svg><span>Celular a la laptop</span></button></div>
+        </div>
+        <div class="tb-field tb-field-row">
+          <button type="button" class="tb-switch" role="switch" id="dm-seal" :aria-checked="sealed ? 'true' : 'false'" aria-checked="false" aria-describedby="dm-seal-h" @click="sealed = !sealed" :disabled="phase === 'flying'"><span class="tb-switch-track" aria-hidden="true"><span class="tb-switch-knob"></span></span><span>Sellar con una contraseña</span></button>
+          <p class="tb-hint" id="dm-seal-h">Una segunda capa AES-GCM sobre el cifrado del navegador.</p>
+        </div>
+        <button type="button" class="tb-btn tb-btn-coral tb-btn-lg tb-dispatch" @click="phase === 'done' ? reset() : send()" :disabled="phase === 'flying'"><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-send"/></svg><span v-show="phase !== 'done'">Despachar</span><span v-show="phase === 'done'" style="display:none">Enviar otra</span></button>
+      </div>
+      <div class="tb-counter-stage">
+        <div class="tb-mini" aria-hidden="true">
+          <span class="tb-mini-st tb-mini-a"><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-laptop"/></svg><small>Laptop</small></span>
+          <span class="tb-mini-tube"><span class="tb-mini-cap"><svg viewBox="-34 -16 68 32" width="68" height="32"><g class="tb-capsule">
+<rect x="-32" y="-13" width="64" height="26" rx="13" fill="var(--tb-glass-soft)" stroke="var(--tb-glass)" stroke-width="2.4"/>
+<rect x="-20.299999999999997" y="-8" width="40.599999999999994" height="16" rx="3" fill="var(--tb-coral)" opacity=".9"/>
+<path d="M-16.299999999999997 -4h32.599999999999994" stroke="var(--tb-cream)" stroke-width="2" opacity=".6"/>
+<path d="M-32 0a13 13 0 0 1 13 -13h4v26h-4a13 13 0 0 1 -13 -13Z" fill="var(--tb-brass)"/>
+<path d="M32 0a13 13 0 0 0 -13 -13h-4v26h4a13 13 0 0 0 13 -13Z" fill="var(--tb-brass)"/>
+<path d="M-28 -5.8500000000000005a9.1 9.1 0 0 1 7.8 -4.55" stroke="var(--tb-brass-hi)" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+<path d="M-19 -10h38" stroke="var(--tb-glass-hi)" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+
+</g><g class="tb-mini-band"><rect x="-5" y="-15" width="10" height="30" rx="2" fill="var(--tb-ink)"/><circle r="2.4" fill="var(--tb-lamp)"/></g></svg></span></span>
+          <span class="tb-mini-st tb-mini-b"><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-smartphone"/></svg><small>Celular</small></span>
+        </div>
+        <div class="tb-counter-gauge" aria-hidden="true"><svg viewBox="0 0 120 120" width="120" height="120"><g class="tb-gauge" data-gauge="demo">
+<circle cx="60" cy="60" r="51" fill="var(--tb-brass)"/>
+<circle cx="58" cy="58" r="48" fill="none" stroke="var(--tb-brass-hi)" stroke-width="1.5" opacity=".8"/>
+<circle cx="60" cy="60" r="46" fill="var(--tb-cream)"/>
+<path d="M92.90896534380866 41A38 38 0 0 1 92.90896534380867 79" fill="none" stroke="var(--tb-coral)" stroke-width="4"/>
+<path d="M25.4 80.0L31.4 76.5" stroke="var(--tb-ink)" stroke-width="2"/><path d="M20.0 60.0L24.0 60.0" stroke="var(--tb-ink)" stroke-width="1.2"/><path d="M25.4 40.0L31.4 43.5" stroke="var(--tb-ink)" stroke-width="2"/><path d="M40.0 25.4L42.0 28.8" stroke="var(--tb-ink)" stroke-width="1.2"/><path d="M60.0 20.0L60.0 27.0" stroke="var(--tb-ink)" stroke-width="2"/><path d="M80.0 25.4L78.0 28.8" stroke="var(--tb-ink)" stroke-width="1.2"/><path d="M94.6 40.0L88.6 43.5" stroke="var(--tb-ink)" stroke-width="2"/><path d="M100.0 60.0L96.0 60.0" stroke="var(--tb-ink)" stroke-width="1.2"/><path d="M94.6 80.0L88.6 76.5" stroke="var(--tb-ink)" stroke-width="2"/>
+<g class="tb-needle" :style="'transform-origin:60px 60px;transform:rotate(' + needle + 'deg)'" style="transform-origin:60px 60px;transform:rotate(-120deg)"><path d="M57.5 60L60 23L62.5 60Z" fill="var(--tb-coral2)"/></g>
+<circle cx="60" cy="60" r="4.5" fill="var(--tb-ink)"/>
+</g></svg><span class="tb-gauge-k">Presión</span><span class="tb-gauge-v"><span v-text="pct">0</span>%</span></div>
+        <p class="tb-status" role="status" v-text="S[phase]">Listo en el mostrador.</p>
+        <div class="tb-receipt" v-show="phase === 'done'" style="display:none">
+          <p class="tb-receipt-h">Comprobante de entrega</p>
+          <dl>
+            <div><dt>De</dt><dd><span v-show="!dir">Laptop</span><span v-show="dir" style="display:none">Celular</span></dd></div>
+            <div><dt>Para</dt><dd><span v-show="!dir">Celular</span><span v-show="dir" style="display:none">Laptop</span></dd></div>
+            <div><dt>Contenido</dt><dd><span v-show="item === 0">Video de las vacaciones, 4,2 GB</span><span v-show="item === 1" style="display:none">Carpeta del proyecto, 1.284 archivos</span><span v-show="item === 2" style="display:none">Fotos del celular, 86 fotos</span><span v-show="item === 3" style="display:none">Un enlace para abrir después, 1 texto</span></dd></div>
+          </dl>
+          <ul>
+            <li><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-check"/></svg><span>Cada archivo verificado con SHA-256</span></li>
+            <li><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-lock"/></svg><span v-show="sealed">Sellado con tu contraseña</span><span v-show="!sealed">Cifrado con DTLS por el navegador</span></li>
+            <li><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-cloud"/></svg><span>Copias guardadas en línea: ninguna</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="words" class="tb-sec" aria-labelledby="words-h">
+  <div class="tb-wrap tb-words-grid" v-data="ffPunch([&quot;maple&quot;,&quot;harbor&quot;,&quot;orbit&quot;,&quot;canyon&quot;,&quot;river&quot;,&quot;meadow&quot;])">
+    <header class="tb-head"><p class="tb-plate"><span>Boleta de despacho</span></p><h2 id="words-h">Seis palabras abren la línea</h2><p class="tb-lede">Un dispositivo muestra seis palabras sencillas y un QR code. Escríbelas en el otro y los dos se encuentran. Bastan cuatro letras de cada palabra. Pruébalo en la boleta.</p></header>
+    <div class="tb-tape">
+      <ol class="tb-tape-words" aria-hidden="true"><li :class="state(0)"><span class="tb-tape-n">1</span><span class="tb-tape-holes"><span :class="hit(0, 0) ? 'is-punched' : ''">m</span><span :class="hit(0, 1) ? 'is-punched' : ''">a</span><span :class="hit(0, 2) ? 'is-punched' : ''">p</span><span :class="hit(0, 3) ? 'is-punched' : ''">l</span><span :class="hit(0, 4) ? 'is-punched' : ''">e</span></span></li><li :class="state(1)"><span class="tb-tape-n">2</span><span class="tb-tape-holes"><span :class="hit(1, 0) ? 'is-punched' : ''">h</span><span :class="hit(1, 1) ? 'is-punched' : ''">a</span><span :class="hit(1, 2) ? 'is-punched' : ''">r</span><span :class="hit(1, 3) ? 'is-punched' : ''">b</span><span :class="hit(1, 4) ? 'is-punched' : ''">o</span><span :class="hit(1, 5) ? 'is-punched' : ''">r</span></span></li><li :class="state(2)"><span class="tb-tape-n">3</span><span class="tb-tape-holes"><span :class="hit(2, 0) ? 'is-punched' : ''">o</span><span :class="hit(2, 1) ? 'is-punched' : ''">r</span><span :class="hit(2, 2) ? 'is-punched' : ''">b</span><span :class="hit(2, 3) ? 'is-punched' : ''">i</span><span :class="hit(2, 4) ? 'is-punched' : ''">t</span></span></li><li :class="state(3)"><span class="tb-tape-n">4</span><span class="tb-tape-holes"><span :class="hit(3, 0) ? 'is-punched' : ''">c</span><span :class="hit(3, 1) ? 'is-punched' : ''">a</span><span :class="hit(3, 2) ? 'is-punched' : ''">n</span><span :class="hit(3, 3) ? 'is-punched' : ''">y</span><span :class="hit(3, 4) ? 'is-punched' : ''">o</span><span :class="hit(3, 5) ? 'is-punched' : ''">n</span></span></li><li :class="state(4)"><span class="tb-tape-n">5</span><span class="tb-tape-holes"><span :class="hit(4, 0) ? 'is-punched' : ''">r</span><span :class="hit(4, 1) ? 'is-punched' : ''">i</span><span :class="hit(4, 2) ? 'is-punched' : ''">v</span><span :class="hit(4, 3) ? 'is-punched' : ''">e</span><span :class="hit(4, 4) ? 'is-punched' : ''">r</span></span></li><li :class="state(5)"><span class="tb-tape-n">6</span><span class="tb-tape-holes"><span :class="hit(5, 0) ? 'is-punched' : ''">m</span><span :class="hit(5, 1) ? 'is-punched' : ''">e</span><span :class="hit(5, 2) ? 'is-punched' : ''">a</span><span :class="hit(5, 3) ? 'is-punched' : ''">d</span><span :class="hit(5, 4) ? 'is-punched' : ''">o</span><span :class="hit(5, 5) ? 'is-punched' : ''">w</span></span></li></ol>
+      <label class="tb-label" for="tb-punch">Escribe las palabras en la boleta</label>
+      <input id="tb-punch" class="tb-input" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="maple harbor orbit" aria-describedby="tb-punch-h tb-punch-s" @input="typed = $event.target.value">
+      <p class="tb-hint" id="tb-punch-h">Separa las palabras con espacios. Cuatro letras fijan una palabra.</p>
+      <p class="tb-punch-status" id="tb-punch-s" aria-live="polite"><span><b v-text="count()">0</b>/6 palabras fijadas</span> <span class="tb-punch-done" v-show="count() === 6" style="display:none"><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-check"/></svg>Las seis fijadas. Eso es todo para emparejar.</span></p>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="tb-sec tb-console" aria-labelledby="how-h">
+  <div class="tb-wrap">
+    <header class="tb-head"><p class="tb-plate"><span>Cómo funciona</span></p><h2 id="how-h">Cinco pasos. Más o menos un minuto.</h2><p class="tb-lede">Sin cuenta, sin subir nada. Dos navegadores se encuentran, comprueban que son tuyos y hablan directamente.</p></header>
+    <ol class="tb-route"><li><span class="tb-stop" aria-hidden="true">1</span><h3>Abre filefinch en los dos dispositivos</h3><p>Cualquier navegador moderno, en celular, tableta o computadora. Nada que instalar, ninguna cuenta.</p></li><li><span class="tb-stop" aria-hidden="true">2</span><h3>Muestra el código de emparejamiento</h3><p>En un dispositivo, toca Mostrar código de emparejamiento, o simplemente suelta tus archivos. Aparecen seis palabras sencillas y un QR code.</p></li><li><span class="tb-stop" aria-hidden="true">3</span><h3>Escribe las palabras en el otro</h3><p>O escanea el QR code con tu celular. Bastan las primeras cuatro letras de cada palabra.</p></li><li><span class="tb-stop" aria-hidden="true">4</span><h3>Confirma que es tu dispositivo</h3><p>Una pantalla muestra seis palabras nuevas para escribir en la otra. Un dispositivo que solo vio tu código no puede acertarlas.</p></li><li><span class="tb-stop" aria-hidden="true">5</span><h3>Suelta los archivos, van directo</h3><p>Elige archivos o una carpeta completa. Van directo al otro dispositivo, cifrados y verificados.</p></li></ol>
+    <p class="tb-note"><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-route"/></svg><span>¿La red bloquea los relays? En Opciones, Conectar sin relays (avanzado) lo cambia por escanear un QR code en cada sentido.</span></p>
+  </div>
+</section>
+
+<section id="features" class="tb-sec" aria-labelledby="features-h">
+  <div class="tb-wrap">
+    <header class="tb-head"><p class="tb-plate"><span>Funciones</span></p><h2 id="features-h">Todo lo que una cápsula necesita en el camino</h2><p class="tb-lede">Pensado para archivos de verdad: videos enormes, carpetas profundas, Wi-Fi inestable y celulares que se duermen.</p></header>
+    <div class="tb-shows"><article class="tb-show" data-reveal>
+        <div class="tb-show-copy"><p class="tb-show-k"><span class="tb-port"><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-gauge"/></svg></span>Cualquier tamaño</p><h3>Cualquier tamaño. Nunca en memoria.</h3><p>Los archivos se leen en bloques pequeños y se escriben en el disco a medida que llegan, así que un video de 50 GB viaja igual que una foto. Cada archivo se verifica con SHA-256 antes de marcarlo como terminado.</p></div>
+        <figure class="tb-window"><img src="../assets/shots/transfer.png" width="2200" height="1400" alt="Una transferencia grande en la app, con velocidad, tiempo restante y la verificación del hash" loading="lazy" decoding="async"><span class="tb-rivets" aria-hidden="true"><i></i><i></i><i></i><i></i></span></figure>
+      </article>
+      <article class="tb-show tb-show-flip tb-show-phone" data-reveal>
+        <div class="tb-show-copy"><p class="tb-show-k"><span class="tb-port"><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-rotate-ccw"/></svg></span>Resistente</p><h3>Pausa, reanuda y sobrevive a cortes.</h3><p>El Wi-Fi parpadea, el celular se duerme, se cierra la tapa de la laptop. Reconecta y la transferencia sigue desde el último bloque confirmado.</p></div>
+        <figure class="tb-window"><img src="../assets/shots/resume.png" width="780" height="1688" alt="Una transferencia en la app con los controles de pausar y reanudar" loading="lazy" decoding="async"><span class="tb-rivets" aria-hidden="true"><i></i><i></i><i></i><i></i></span></figure>
+      </article>
+      <article class="tb-show" data-reveal>
+        <div class="tb-show-copy"><p class="tb-show-k"><span class="tb-port"><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-folder"/></svg></span>Carpetas</p><h3>Carpetas completas. Sincronización en ambos sentidos.</h3><p>Suelta una carpeta y el árbol llega intacto. O mantén una carpeta al día entre dos computadoras y revisa el plan de cambios antes de que se escriba nada.</p></div>
+        <figure class="tb-window"><img src="../assets/shots/sync.png" width="2200" height="1400" alt="El plan de sincronización con los archivos que se copiarán, actualizarán o conservarán" loading="lazy" decoding="async"><span class="tb-rivets" aria-hidden="true"><i></i><i></i><i></i><i></i></span></figure>
+      </article>
+      <article class="tb-show tb-show-flip" data-reveal>
+        <div class="tb-show-copy"><p class="tb-show-k"><span class="tb-port"><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-eye"/></svg></span>Biblioteca y vistas previas</p><h3>Míralo antes de guardarlo.</h3><p>Mira fotos, video, audio, PDF y texto directo en el navegador, y guarda lo que quieras en una biblioteca local en tu propio dispositivo.</p></div>
+        <figure class="tb-window"><img src="../assets/shots/library.png" width="2200" height="1400" alt="La biblioteca local con fotos recibidas, un video y documentos" loading="lazy" decoding="async"><span class="tb-rivets" aria-hidden="true"><i></i><i></i><i></i><i></i></span></figure>
+      </article></div>
+    <h3 class="tb-sub">Y en cada cápsula</h3>
+    <ul class="tb-capsules"><li><span class="tb-port"><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-key"/></svg></span><div><h4>Seis palabras para conectar</h4><p>Escribe seis palabras sencillas en el otro dispositivo. El saludo inicial viaja cifrado por relays públicos que no pueden leerlo.</p></div></li><li><span class="tb-port"><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-clipboard"/></svg></span><div><h4>Texto y enlaces</h4><p>Manda una nota o un enlace a tu otro dispositivo, como un portapapeles compartido. Los textos escritos sin conexión salen en la siguiente conexión.</p></div></li><li><span class="tb-port"><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-monitor"/></svg></span><div><h4>Dispositivos conocidos</h4><p>¿Ya emparejaste una vez? La próxima, elige el dispositivo y escribe solo las palabras de confirmación. Olvídalo cuando quieras.</p></div></li><li><span class="tb-port"><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-qr-code"/></svg></span><div><h4>Opción sin relays</h4><p>Para redes que bloquean los relays, una opción avanzada conecta escaneando un QR code en cada sentido, o pegando los códigos.</p></div></li><li><span class="tb-port"><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-folder"/></svg></span><div><h4>Carpetas completas</h4><p>El árbol llega intacto. Las rutas entrantes se limpian, así que nada cae fuera de la carpeta que elegiste.</p></div></li><li><span class="tb-port"><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-rotate-ccw"/></svg></span><div><h4>Reanuda tras un corte</h4><p>Reconecta y la transferencia sigue desde el último bloque confirmado en vez de empezar de nuevo.</p></div></li><li><span class="tb-port"><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-refresh"/></svg></span><div><h4>Sincronización en ambos sentidos</h4><p>En ambos sentidos, enviando o trayendo. Revisas el plan de cambios antes de que se escriba nada.</p></div></li><li><span class="tb-port"><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-shield"/></svg></span><div><h4>Verificado con SHA-256</h4><p>Cada archivo se procesa con un hash mientras viaja y quien recibe lo verifica antes de marcarlo como terminado.</p></div></li><li><span class="tb-port"><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-fingerprint"/></svg></span><div><h4>Confirma con seis palabras</h4><p>Después de emparejar, escribe las seis palabras que muestra la otra pantalla. Un dispositivo que solo vio tu código recibe otras distintas.</p></div></li><li><span class="tb-port"><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-lock"/></svg></span><div><h4>Contraseña opcional</h4><p>PBKDF2 con 600.000 rondas genera una clave AES-GCM en cada dispositivo. Cada bloque se sella de nuevo.</p></div></li><li><span class="tb-port"><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-eye"/></svg></span><div><h4>Vistas previas seguras</h4><p>Fotos, video, audio, PDF y texto, dibujados de modo que una página o script recibido nunca se ejecuta.</p></div></li><li><span class="tb-port"><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-library"/></svg></span><div><h4>Biblioteca local</h4><p>Guarda los archivos recibidos en este navegador, en tu propio dispositivo, para guardarlos o reenviarlos después.</p></div></li><li><span class="tb-port"><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-download"/></svg></span><div><h4>Instalable, funciona sin conexión</h4><p>Instálala como una app. Una vez cargada, abre sin internet.</p></div></li><li><span class="tb-port"><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-route"/></svg></span><div><h4>Ayuda en redes estrictas</h4><p>Cuando una ruta directa está bloqueada, filefinch explica por qué y te deja agregar tu propio relay TURN.</p></div></li></ul>
+  </div>
+</section>
+
+<section id="privacy" class="tb-sec tb-console" aria-labelledby="privacy-h">
+  <div class="tb-wrap">
+    <div class="tb-privacy">
+      <div>
+        <p class="tb-plate"><span>Privado por diseño</span></p>
+        <h2 id="privacy-h">Tus archivos van por la línea directa.</h2>
+        <p class="tb-lede">filefinch es una página web que conecta dos navegadores entre sí. Después, se hace a un lado.</p>
+        <ul class="tb-ticks"><li><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-check"/></svg><span><strong>Ningún servidor nuestro</strong> ve jamás tus archivos ni tus mensajes.</span></li><li><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-check"/></svg><span><strong>DTLS en cada conexión,</strong> con claves creadas dentro de los dos navegadores.</span></li><li><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-check"/></svg><span><strong>Confirma con seis palabras.</strong> No se mueve ningún archivo hasta que las palabras escritas en una pantalla coincidan con las de la otra.</span></li><li><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-check"/></svg><span><strong>Agrega una contraseña</strong> para una segunda capa AES-GCM. Nunca viaja.</span></li></ul>
+      </div>
+      <figure class="tb-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="Una cápsula de vidrio sellada con dos cierres: el cifrado del navegador y una banda opcional de contraseña" class="tb-spot tb-spot-sealed"><defs><pattern id="tbg-sealed" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".8" fill="var(--tb-grain)"/><circle cx="4.5" cy="4.5" r=".6" fill="var(--tb-grain)"/></pattern></defs><ellipse cx="320" cy="372" rx="290" ry="16" fill="var(--tb-shadow)"/><rect x="40" y="330" width="560" height="36" rx="8" fill="var(--tb-enamel2)"/><rect x="40" y="330" width="560" height="36" rx="8" fill="url(#tbg-sealed)"/><rect x="40" y="326" width="560" height="9" rx="4" fill="var(--tb-brass)"/>
+<g transform="translate(320 200) rotate(-6)">
+<rect x="-210" y="-70" width="420" height="140" rx="70" fill="var(--tb-glass-soft)" stroke="var(--tb-glass)" stroke-width="5"/>
+<rect x="-150" y="-46" width="300" height="92" rx="10" fill="var(--tb-coral)"/>
+<rect x="-136" y="-34" width="120" height="68" rx="6" fill="var(--tb-cream)"/>
+<path d="M-124 -16h96M-124 0h80M-124 16h88" stroke="var(--tb-ink2)" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+<rect x="0" y="-34" width="56" height="68" rx="6" fill="var(--tb-cream)" opacity=".9"/><path d="M8 20l14 -22 10 14 6 -8 12 16Z" fill="var(--tb-glass)"/>
+<rect x="70" y="-34" width="66" height="68" rx="6" fill="var(--tb-cream)" opacity=".9"/><path d="M84 -20h38M84 -6h30" stroke="var(--tb-coral2)" stroke-width="5" stroke-linecap="round"/>
+<path d="M-210 0a70 70 0 0 1 70 -70h14v140h-14a70 70 0 0 1 -70 -70Z" fill="var(--tb-brass)"/>
+<path d="M210 0a70 70 0 0 0 -70 -70h-14v140h14a70 70 0 0 0 70 -70Z" fill="var(--tb-brass)"/>
+<path d="M-190 -30a50 50 0 0 1 30 -26" stroke="var(--tb-brass-hi)" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M-140 -62h280" stroke="var(--tb-glass-hi)" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+<rect x="-24" y="-82" width="48" height="164" rx="8" fill="var(--tb-ink)"/>
+<path d="M-24 -50h48M-24 50h48" stroke="var(--tb-brass)" stroke-width="3"/>
+<g transform="translate(0 0)"><rect x="-15" y="-10" width="30" height="24" rx="4" fill="var(--tb-lamp)"/><path d="M-9 -10v-8a9 9 0 0 1 18 0v8" stroke="var(--tb-lamp)" stroke-width="5" fill="none"/><circle cx="0" cy="2" r="3.5" fill="var(--tb-ink)"/></g>
+</g>
+<g transform="translate(110 96)"><circle r="34" fill="var(--tb-card)" stroke="var(--tb-brass)" stroke-width="4"/><rect x="-13" y="-6" width="26" height="22" rx="4" fill="var(--tb-glass)"/><path d="M-8 -6v-6a8 8 0 0 1 16 0v6" stroke="var(--tb-glass)" stroke-width="4.5" fill="none"/><text y="30" dy="22" text-anchor="middle" font-family="'Michroma', sans-serif" font-size="11" fill="var(--tb-ink2)">DTLS</text></g>
+<g transform="translate(540 300)"><circle r="30" fill="var(--tb-card)" stroke="var(--tb-brass)" stroke-width="4"/><path d="M-12 4a12 12 0 1 1 10 -12l14 0 0 8-4 0 0 6-6 0 0 -6" fill="none" stroke="var(--tb-coral2)" stroke-width="4" stroke-linejoin="round"/></g></svg></figure>
+    </div>
+    <aside class="tb-memo" aria-label="Memorándum interno"><p class="tb-memo-k">Memorándum interno</p><p><strong>La parte sincera.</strong> El saludo inicial de seis palabras viaja por relays MQTT públicos, que ven que dos dispositivos intercambian unos pocos mensajes pequeños y cifrados, nunca lo que dicen. Tus archivos jamás pasan por ellos. Cuando ambas redes bloquean toda ruta directa, un relay TURN que tú configures puede reenviar el tráfico cifrado. Para encontrar una ruta, cada navegador le pregunta a un servidor STUN público cuál es su dirección pública, y ese servidor ve tu dirección IP como cualquier sitio web. Con la opción avanzada sin relays, nada intermedia el saludo inicial.</p></aside>
+    <dl class="tb-gauges"><div data-reveal><dt>servidores nuestros</dt><dd><svg viewBox="0 0 100 100" width="100" height="100" aria-hidden="true"><g class="tb-gauge" data-gauge="p0">
+<circle cx="50" cy="52" r="43" fill="var(--tb-brass)"/>
+<circle cx="48" cy="50" r="40" fill="none" stroke="var(--tb-brass-hi)" stroke-width="1.5" opacity=".8"/>
+<circle cx="50" cy="52" r="38" fill="var(--tb-cream)"/>
+<path d="M75.98076211353316 37A30 30 0 0 1 75.98076211353316 67" fill="none" stroke="var(--tb-coral)" stroke-width="4"/>
+<path d="M22.3 68.0L28.3 64.5" stroke="var(--tb-ink)" stroke-width="2"/><path d="M18.0 52.0L22.0 52.0" stroke="var(--tb-ink)" stroke-width="1.2"/><path d="M22.3 36.0L28.3 39.5" stroke="var(--tb-ink)" stroke-width="2"/><path d="M34.0 24.3L36.0 27.8" stroke="var(--tb-ink)" stroke-width="1.2"/><path d="M50.0 20.0L50.0 27.0" stroke="var(--tb-ink)" stroke-width="2"/><path d="M66.0 24.3L64.0 27.8" stroke="var(--tb-ink)" stroke-width="1.2"/><path d="M77.7 36.0L71.7 39.5" stroke="var(--tb-ink)" stroke-width="2"/><path d="M82.0 52.0L78.0 52.0" stroke="var(--tb-ink)" stroke-width="1.2"/><path d="M77.7 68.0L71.7 64.5" stroke="var(--tb-ink)" stroke-width="2"/>
+<g class="tb-needle" data-angle="-120" style="transform-origin:50px 52px;transform:rotate(-120deg)"><path d="M47.5 52L50 23L52.5 52Z" fill="var(--tb-coral2)"/></g>
+<circle cx="50" cy="52" r="4.5" fill="var(--tb-ink)"/>
+</g></svg><span class="tb-gauge-num" data-count="0" data-locale="es-ES">0</span></dd></div><div data-reveal><dt>cuentas por crear</dt><dd><svg viewBox="0 0 100 100" width="100" height="100" aria-hidden="true"><g class="tb-gauge" data-gauge="p1">
+<circle cx="50" cy="52" r="43" fill="var(--tb-brass)"/>
+<circle cx="48" cy="50" r="40" fill="none" stroke="var(--tb-brass-hi)" stroke-width="1.5" opacity=".8"/>
+<circle cx="50" cy="52" r="38" fill="var(--tb-cream)"/>
+<path d="M75.98076211353316 37A30 30 0 0 1 75.98076211353316 67" fill="none" stroke="var(--tb-coral)" stroke-width="4"/>
+<path d="M22.3 68.0L28.3 64.5" stroke="var(--tb-ink)" stroke-width="2"/><path d="M18.0 52.0L22.0 52.0" stroke="var(--tb-ink)" stroke-width="1.2"/><path d="M22.3 36.0L28.3 39.5" stroke="var(--tb-ink)" stroke-width="2"/><path d="M34.0 24.3L36.0 27.8" stroke="var(--tb-ink)" stroke-width="1.2"/><path d="M50.0 20.0L50.0 27.0" stroke="var(--tb-ink)" stroke-width="2"/><path d="M66.0 24.3L64.0 27.8" stroke="var(--tb-ink)" stroke-width="1.2"/><path d="M77.7 36.0L71.7 39.5" stroke="var(--tb-ink)" stroke-width="2"/><path d="M82.0 52.0L78.0 52.0" stroke="var(--tb-ink)" stroke-width="1.2"/><path d="M77.7 68.0L71.7 64.5" stroke="var(--tb-ink)" stroke-width="2"/>
+<g class="tb-needle" data-angle="-120" style="transform-origin:50px 52px;transform:rotate(-120deg)"><path d="M47.5 52L50 23L52.5 52Z" fill="var(--tb-coral2)"/></g>
+<circle cx="50" cy="52" r="4.5" fill="var(--tb-ink)"/>
+</g></svg><span class="tb-gauge-num" data-count="0" data-locale="es-ES">0</span></dd></div><div data-reveal><dt>rondas de PBKDF2 para una contraseña</dt><dd><svg viewBox="0 0 100 100" width="100" height="100" aria-hidden="true"><g class="tb-gauge" data-gauge="p2">
+<circle cx="50" cy="52" r="43" fill="var(--tb-brass)"/>
+<circle cx="48" cy="50" r="40" fill="none" stroke="var(--tb-brass-hi)" stroke-width="1.5" opacity=".8"/>
+<circle cx="50" cy="52" r="38" fill="var(--tb-cream)"/>
+<path d="M75.98076211353316 37A30 30 0 0 1 75.98076211353316 67" fill="none" stroke="var(--tb-coral)" stroke-width="4"/>
+<path d="M22.3 68.0L28.3 64.5" stroke="var(--tb-ink)" stroke-width="2"/><path d="M18.0 52.0L22.0 52.0" stroke="var(--tb-ink)" stroke-width="1.2"/><path d="M22.3 36.0L28.3 39.5" stroke="var(--tb-ink)" stroke-width="2"/><path d="M34.0 24.3L36.0 27.8" stroke="var(--tb-ink)" stroke-width="1.2"/><path d="M50.0 20.0L50.0 27.0" stroke="var(--tb-ink)" stroke-width="2"/><path d="M66.0 24.3L64.0 27.8" stroke="var(--tb-ink)" stroke-width="1.2"/><path d="M77.7 36.0L71.7 39.5" stroke="var(--tb-ink)" stroke-width="2"/><path d="M82.0 52.0L78.0 52.0" stroke="var(--tb-ink)" stroke-width="1.2"/><path d="M77.7 68.0L71.7 64.5" stroke="var(--tb-ink)" stroke-width="2"/>
+<g class="tb-needle" data-angle="96" style="transform-origin:50px 52px;transform:rotate(-120deg)"><path d="M47.5 52L50 23L52.5 52Z" fill="var(--tb-coral2)"/></g>
+<circle cx="50" cy="52" r="4.5" fill="var(--tb-ink)"/>
+</g></svg><span class="tb-gauge-num" data-count="600000" data-locale="es-ES">600.000</span></dd></div><div data-reveal><dt>palabras en la lista de emparejamiento</dt><dd><svg viewBox="0 0 100 100" width="100" height="100" aria-hidden="true"><g class="tb-gauge" data-gauge="p3">
+<circle cx="50" cy="52" r="43" fill="var(--tb-brass)"/>
+<circle cx="48" cy="50" r="40" fill="none" stroke="var(--tb-brass-hi)" stroke-width="1.5" opacity=".8"/>
+<circle cx="50" cy="52" r="38" fill="var(--tb-cream)"/>
+<path d="M75.98076211353316 37A30 30 0 0 1 75.98076211353316 67" fill="none" stroke="var(--tb-coral)" stroke-width="4"/>
+<path d="M22.3 68.0L28.3 64.5" stroke="var(--tb-ink)" stroke-width="2"/><path d="M18.0 52.0L22.0 52.0" stroke="var(--tb-ink)" stroke-width="1.2"/><path d="M22.3 36.0L28.3 39.5" stroke="var(--tb-ink)" stroke-width="2"/><path d="M34.0 24.3L36.0 27.8" stroke="var(--tb-ink)" stroke-width="1.2"/><path d="M50.0 20.0L50.0 27.0" stroke="var(--tb-ink)" stroke-width="2"/><path d="M66.0 24.3L64.0 27.8" stroke="var(--tb-ink)" stroke-width="1.2"/><path d="M77.7 36.0L71.7 39.5" stroke="var(--tb-ink)" stroke-width="2"/><path d="M82.0 52.0L78.0 52.0" stroke="var(--tb-ink)" stroke-width="1.2"/><path d="M77.7 68.0L71.7 64.5" stroke="var(--tb-ink)" stroke-width="2"/>
+<g class="tb-needle" data-angle="58" style="transform-origin:50px 52px;transform:rotate(-120deg)"><path d="M47.5 52L50 23L52.5 52Z" fill="var(--tb-coral2)"/></g>
+<circle cx="50" cy="52" r="4.5" fill="var(--tb-ink)"/>
+</g></svg><span class="tb-gauge-num" data-count="2048" data-locale="es-ES">2048</span></dd></div></dl>
+  </div>
+</section>
+
+<section id="devices" class="tb-sec" aria-labelledby="devices-h" v-data="{ tab: 0 }">
+  <div class="tb-wrap">
+    <header class="tb-head"><p class="tb-plate"><span>Escenarios de uso</span></p><h2 id="devices-h">De cualquier dispositivo a cualquier dispositivo</h2><p class="tb-lede">filefinch funciona en el navegador, así que la pareja puede ser cualquier cosa con un navegador moderno.</p></header>
+    <div class="tb-keys" role="tablist" aria-label="Escenarios de uso"><button type="button" role="tab" id="tab-phone-pc" aria-controls="panel-phone-pc" :aria-selected="tab === 0 ? 'true' : 'false'" aria-selected="true" :tabindex="tab === 0 ? '0' : '-1'" tabindex="0" @click="tab = 0"><span class="tb-key-n">1</span>Celular a PC</button><button type="button" role="tab" id="tab-pc-pc" aria-controls="panel-pc-pc" :aria-selected="tab === 1 ? 'true' : 'false'" aria-selected="false" :tabindex="tab === 1 ? '0' : '-1'" tabindex="-1" @click="tab = 1"><span class="tb-key-n">2</span>PC a PC</button><button type="button" role="tab" id="tab-android-iphone" aria-controls="panel-android-iphone" :aria-selected="tab === 2 ? 'true' : 'false'" aria-selected="false" :tabindex="tab === 2 ? '0' : '-1'" tabindex="-1" @click="tab = 2"><span class="tb-key-n">3</span>Android a iPhone</button></div>
+    <div class="tb-scene" role="tabpanel" id="panel-phone-pc" aria-labelledby="tab-phone-pc" tabindex="0" v-show="tab === 0">
+      <figure class="tb-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="Un celular enviando una cápsula de fotos por un tubo hasta una computadora de escritorio" class="tb-spot tb-spot-stations"><defs><pattern id="tbg-sc0" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".8" fill="var(--tb-grain)"/><circle cx="4.5" cy="4.5" r=".6" fill="var(--tb-grain)"/></pattern></defs><ellipse cx="320" cy="372" rx="290" ry="16" fill="var(--tb-shadow)"/><rect x="40" y="330" width="560" height="36" rx="8" fill="var(--tb-enamel2)"/><rect x="40" y="330" width="560" height="36" rx="8" fill="url(#tbg-sc0)"/><rect x="40" y="326" width="560" height="9" rx="4" fill="var(--tb-brass)"/><defs><path id="tbp-sc0" d="M150 200 C150 70 230 50 320 50 C410 50 490 70 490 200"/></defs>
+<path d="M150 200 C150 70 230 50 320 50 C410 50 490 70 490 200" fill="none" stroke="var(--tb-glass)" stroke-width="30" stroke-linecap="round" opacity=".55"/>
+<path d="M150 200 C150 70 230 50 320 50 C410 50 490 70 490 200" fill="none" stroke="var(--tb-glass-soft)" stroke-width="26" stroke-linecap="round"/>
+<path d="M150 200 C150 70 230 50 320 50 C410 50 490 70 490 200" fill="none" stroke="var(--tb-glass-hi)" stroke-width="3" stroke-linecap="round" opacity=".75" transform="translate(0 -7.280000000000001)"/>
+<g transform="translate(320 50)"><g class="tb-capsule">
+<rect x="-26" y="-11" width="52" height="22" rx="11" fill="var(--tb-glass-soft)" stroke="var(--tb-glass)" stroke-width="2.4"/>
+<rect x="-16.1" y="-6" width="32.2" height="12" rx="3" fill="var(--tb-coral)" opacity=".9"/>
+<path d="M-12.100000000000001 -2h24.200000000000003" stroke="var(--tb-cream)" stroke-width="2" opacity=".6"/>
+<path d="M-26 0a11 11 0 0 1 11 -11h4v22h-4a11 11 0 0 1 -11 -11Z" fill="var(--tb-brass)"/>
+<path d="M26 0a11 11 0 0 0 -11 -11h-4v22h4a11 11 0 0 0 11 -11Z" fill="var(--tb-brass)"/>
+<path d="M-22 -4.95a7.699999999999999 7.699999999999999 0 0 1 6.6 -3.8499999999999996" stroke="var(--tb-brass-hi)" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+<path d="M-15 -8h30" stroke="var(--tb-glass-hi)" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+
+</g></g>
+<g transform="translate(206 84) rotate(-38)"><g class="tb-capsule">
+<rect x="-20" y="-9" width="40" height="18" rx="9" fill="var(--tb-glass-soft)" stroke="var(--tb-glass)" stroke-width="2.4"/>
+<rect x="-11.9" y="-4" width="23.8" height="8" rx="3" fill="var(--tb-coral)" opacity=".9"/>
+<path d="M-7.9 0h15.8" stroke="var(--tb-cream)" stroke-width="2" opacity=".6"/>
+<path d="M-20 0a9 9 0 0 1 9 -9h4v18h-4a9 9 0 0 1 -9 -9Z" fill="var(--tb-brass)"/>
+<path d="M20 0a9 9 0 0 0 -9 -9h-4v18h4a9 9 0 0 0 9 -9Z" fill="var(--tb-brass)"/>
+<path d="M-16 -4.05a6.3 6.3 0 0 1 5.3999999999999995 -3.15" stroke="var(--tb-brass-hi)" stroke-width="2" fill="none" stroke-linecap="round"/>
+<rect x="-5" y="-11" width="10" height="22" rx="2" fill="var(--tb-ink)"/><circle cx="0" cy="0" r="2.4" fill="var(--tb-lamp)"/>
+<path d="M-11 -6h22" stroke="var(--tb-glass-hi)" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+
+</g></g>
+<g transform="translate(150 330) scale(0.84)">
+<path d="M-54 0h108l-8 -26h-92Z" fill="var(--tb-brass)"/>
+<path d="M-46 -26h92" stroke="var(--tb-brass-hi)" stroke-width="2"/>
+<rect x="-38" y="-176" width="76" height="160" rx="14" fill="var(--tb-ink)"/>
+<rect x="-32" y="-168" width="64" height="144" rx="9" fill="var(--tb-screen)"/>
+<rect x="-10" y="-164" width="20" height="5" rx="2.5" fill="var(--tb-ink)"/>
+<rect x="-24" y="-148" width="48" height="48" rx="6" fill="var(--tb-screen-hi)"/>
+<path d="M-18 -110l12 -16 8 10 6 -6 12 12Z" fill="var(--tb-glass)" opacity=".8"/>
+<circle cx="10" cy="-136" r="5" fill="var(--tb-lamp)"/>
+<rect x="-24" y="-92" width="48" height="6" rx="3" fill="var(--tb-screen-hi)"/>
+<rect x="-24" y="-92" width="30" height="6" rx="3" fill="var(--tb-coral)"/>
+<rect x="-24" y="-78" width="48" height="18" rx="5" fill="var(--tb-glass)" opacity=".85"/>
+<rect x="-24" y="-54" width="48" height="18" rx="5" fill="var(--tb-screen-hi)"/>
+</g><g transform="translate(490 330) scale(0.78)">
+<path d="M-70 0h140l-10 -14h-120Z" fill="var(--tb-enamel2)"/>
+<path d="M-14 -14h28l-6 -30h-16Z" fill="var(--tb-brass)"/>
+<rect x="-110" y="-176" width="220" height="134" rx="10" fill="var(--tb-enamel)"/>
+<rect x="-100" y="-166" width="200" height="114" rx="5" fill="var(--tb-screen)"/>
+<rect x="-92" y="-158" width="56" height="98" rx="4" fill="var(--tb-screen-hi)"/>
+<rect x="-28" y="-158" width="120" height="44" rx="4" fill="var(--tb-screen-hi)"/>
+<path d="M-20 -122l14 -18 10 12 8 -8 16 14Z" fill="var(--tb-glass)" opacity=".8"/>
+<rect x="-28" y="-106" width="120" height="6" rx="3" fill="var(--tb-glass)"/>
+<rect x="-28" y="-94" width="80" height="6" rx="3" fill="var(--tb-ink2)" opacity=".5"/>
+<rect x="-28" y="-80" width="44" height="16" rx="4" fill="var(--tb-coral)"/>
+</g></svg></figure>
+      <div class="tb-scene-copy"><h3>Fotos del celular a la PC, sin cable</h3><ol class="tb-scene-steps"><li>Abre filefinch en la PC. Aparecen lado a lado seis palabras y un QR code.</li><li>Escribe las seis palabras en el celular, o escanea el QR code con la cámara.</li><li>Escribe las palabras de confirmación y elige las fotos y los videos.</li></ol><p class="tb-scene-note">Los videos llegan con su calidad y tamaño originales. Nada se recomprime.</p><a class="tb-btn tb-btn-coral" href="../app/"><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-send"/></svg><span>Empezar a enviar</span></a></div>
+    </div>
+    <div class="tb-scene" role="tabpanel" id="panel-pc-pc" aria-labelledby="tab-pc-pc" tabindex="0" v-show="tab === 1" style="display:none">
+      <figure class="tb-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="Dos computadoras unidas por un tubo, manteniendo una carpeta al día" class="tb-spot tb-spot-stations"><defs><pattern id="tbg-sc1" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".8" fill="var(--tb-grain)"/><circle cx="4.5" cy="4.5" r=".6" fill="var(--tb-grain)"/></pattern></defs><ellipse cx="320" cy="372" rx="290" ry="16" fill="var(--tb-shadow)"/><rect x="40" y="330" width="560" height="36" rx="8" fill="var(--tb-enamel2)"/><rect x="40" y="330" width="560" height="36" rx="8" fill="url(#tbg-sc1)"/><rect x="40" y="326" width="560" height="9" rx="4" fill="var(--tb-brass)"/><defs><path id="tbp-sc1" d="M150 200 C150 70 230 50 320 50 C410 50 490 70 490 200"/></defs>
+<path d="M150 200 C150 70 230 50 320 50 C410 50 490 70 490 200" fill="none" stroke="var(--tb-glass)" stroke-width="30" stroke-linecap="round" opacity=".55"/>
+<path d="M150 200 C150 70 230 50 320 50 C410 50 490 70 490 200" fill="none" stroke="var(--tb-glass-soft)" stroke-width="26" stroke-linecap="round"/>
+<path d="M150 200 C150 70 230 50 320 50 C410 50 490 70 490 200" fill="none" stroke="var(--tb-glass-hi)" stroke-width="3" stroke-linecap="round" opacity=".75" transform="translate(0 -7.280000000000001)"/>
+<g transform="translate(320 50)"><g class="tb-capsule">
+<rect x="-26" y="-11" width="52" height="22" rx="11" fill="var(--tb-glass-soft)" stroke="var(--tb-glass)" stroke-width="2.4"/>
+<rect x="-16.1" y="-6" width="32.2" height="12" rx="3" fill="var(--tb-coral)" opacity=".9"/>
+<path d="M-12.100000000000001 -2h24.200000000000003" stroke="var(--tb-cream)" stroke-width="2" opacity=".6"/>
+<path d="M-26 0a11 11 0 0 1 11 -11h4v22h-4a11 11 0 0 1 -11 -11Z" fill="var(--tb-brass)"/>
+<path d="M26 0a11 11 0 0 0 -11 -11h-4v22h4a11 11 0 0 0 11 -11Z" fill="var(--tb-brass)"/>
+<path d="M-22 -4.95a7.699999999999999 7.699999999999999 0 0 1 6.6 -3.8499999999999996" stroke="var(--tb-brass-hi)" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+<path d="M-15 -8h30" stroke="var(--tb-glass-hi)" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+
+</g></g>
+<g transform="translate(206 84) rotate(-38)"><g class="tb-capsule">
+<rect x="-20" y="-9" width="40" height="18" rx="9" fill="var(--tb-glass-soft)" stroke="var(--tb-glass)" stroke-width="2.4"/>
+<rect x="-11.9" y="-4" width="23.8" height="8" rx="3" fill="var(--tb-coral)" opacity=".9"/>
+<path d="M-7.9 0h15.8" stroke="var(--tb-cream)" stroke-width="2" opacity=".6"/>
+<path d="M-20 0a9 9 0 0 1 9 -9h4v18h-4a9 9 0 0 1 -9 -9Z" fill="var(--tb-brass)"/>
+<path d="M20 0a9 9 0 0 0 -9 -9h-4v18h4a9 9 0 0 0 9 -9Z" fill="var(--tb-brass)"/>
+<path d="M-16 -4.05a6.3 6.3 0 0 1 5.3999999999999995 -3.15" stroke="var(--tb-brass-hi)" stroke-width="2" fill="none" stroke-linecap="round"/>
+<rect x="-5" y="-11" width="10" height="22" rx="2" fill="var(--tb-ink)"/><circle cx="0" cy="0" r="2.4" fill="var(--tb-lamp)"/>
+<path d="M-11 -6h22" stroke="var(--tb-glass-hi)" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+
+</g></g>
+<g transform="translate(150 330) scale(0.72)">
+<path d="M-120 0h240l-14 -18h-212Z" fill="var(--tb-enamel2)"/>
+<rect x="-112" y="-158" width="224" height="140" rx="10" fill="var(--tb-enamel)"/>
+<rect x="-102" y="-148" width="204" height="120" rx="5" fill="var(--tb-screen)"/>
+<rect x="-94" y="-140" width="96" height="10" rx="3" fill="var(--tb-screen-hi)"/>
+<rect x="-94" y="-122" width="188" height="26" rx="5" fill="var(--tb-screen-hi)"/>
+<rect x="-86" y="-114" width="28" height="10" rx="3" fill="var(--tb-coral)"/>
+<rect x="-52" y="-114" width="86" height="4" rx="2" fill="var(--tb-glass)" opacity=".9"/>
+<rect x="-52" y="-106" width="56" height="4" rx="2" fill="var(--tb-ink2)" opacity=".6"/>
+<rect x="-94" y="-88" width="188" height="8" rx="4" fill="var(--tb-screen-hi)"/>
+<rect x="-94" y="-88" width="124" height="8" rx="4" fill="var(--tb-glass)"/>
+<rect x="-94" y="-72" width="60" height="22" rx="4" fill="var(--tb-screen-hi)"/>
+<rect x="-28" y="-72" width="60" height="22" rx="4" fill="var(--tb-screen-hi)"/>
+<rect x="38" y="-72" width="56" height="22" rx="4" fill="var(--tb-screen-hi)"/>
+<path d="M-112 -18h224" stroke="var(--tb-brass)" stroke-width="3"/>
+<path d="M-20 -6h40" stroke="var(--tb-ink2)" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+</g><g transform="translate(490 330) scale(0.78)">
+<path d="M-70 0h140l-10 -14h-120Z" fill="var(--tb-enamel2)"/>
+<path d="M-14 -14h28l-6 -30h-16Z" fill="var(--tb-brass)"/>
+<rect x="-110" y="-176" width="220" height="134" rx="10" fill="var(--tb-enamel)"/>
+<rect x="-100" y="-166" width="200" height="114" rx="5" fill="var(--tb-screen)"/>
+<rect x="-92" y="-158" width="56" height="98" rx="4" fill="var(--tb-screen-hi)"/>
+<rect x="-28" y="-158" width="120" height="44" rx="4" fill="var(--tb-screen-hi)"/>
+<path d="M-20 -122l14 -18 10 12 8 -8 16 14Z" fill="var(--tb-glass)" opacity=".8"/>
+<rect x="-28" y="-106" width="120" height="6" rx="3" fill="var(--tb-glass)"/>
+<rect x="-28" y="-94" width="80" height="6" rx="3" fill="var(--tb-ink2)" opacity=".5"/>
+<rect x="-28" y="-80" width="44" height="16" rx="4" fill="var(--tb-coral)"/>
+</g></svg></figure>
+      <div class="tb-scene-copy"><h3>Un proyecto completo de una computadora a otra</h3><ol class="tb-scene-steps"><li>Abre filefinch en las dos computadoras y escribe las seis palabras en una de ellas.</li><li>Suelta una carpeta, o elige Sincronizar para mantener una carpeta al día.</li><li>Revisa el plan de cambios y envía. La próxima vez solo se envía lo que cambió.</li></ol><p class="tb-scene-note">En el mismo Wi-Fi o red por cable, los archivos se quedan dentro de tu casa u oficina.</p><a class="tb-btn tb-btn-coral" href="../app/"><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-send"/></svg><span>Empezar a enviar</span></a></div>
+    </div>
+    <div class="tb-scene" role="tabpanel" id="panel-android-iphone" aria-labelledby="tab-android-iphone" tabindex="0" v-show="tab === 2" style="display:none">
+      <figure class="tb-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="Dos celulares distintos intercambiando cápsulas por un mismo tubo" class="tb-spot tb-spot-stations"><defs><pattern id="tbg-sc2" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".8" fill="var(--tb-grain)"/><circle cx="4.5" cy="4.5" r=".6" fill="var(--tb-grain)"/></pattern></defs><ellipse cx="320" cy="372" rx="290" ry="16" fill="var(--tb-shadow)"/><rect x="40" y="330" width="560" height="36" rx="8" fill="var(--tb-enamel2)"/><rect x="40" y="330" width="560" height="36" rx="8" fill="url(#tbg-sc2)"/><rect x="40" y="326" width="560" height="9" rx="4" fill="var(--tb-brass)"/><defs><path id="tbp-sc2" d="M150 200 C150 70 230 50 320 50 C410 50 490 70 490 200"/></defs>
+<path d="M150 200 C150 70 230 50 320 50 C410 50 490 70 490 200" fill="none" stroke="var(--tb-glass)" stroke-width="30" stroke-linecap="round" opacity=".55"/>
+<path d="M150 200 C150 70 230 50 320 50 C410 50 490 70 490 200" fill="none" stroke="var(--tb-glass-soft)" stroke-width="26" stroke-linecap="round"/>
+<path d="M150 200 C150 70 230 50 320 50 C410 50 490 70 490 200" fill="none" stroke="var(--tb-glass-hi)" stroke-width="3" stroke-linecap="round" opacity=".75" transform="translate(0 -7.280000000000001)"/>
+<g transform="translate(320 50)"><g class="tb-capsule">
+<rect x="-26" y="-11" width="52" height="22" rx="11" fill="var(--tb-glass-soft)" stroke="var(--tb-glass)" stroke-width="2.4"/>
+<rect x="-16.1" y="-6" width="32.2" height="12" rx="3" fill="var(--tb-coral)" opacity=".9"/>
+<path d="M-12.100000000000001 -2h24.200000000000003" stroke="var(--tb-cream)" stroke-width="2" opacity=".6"/>
+<path d="M-26 0a11 11 0 0 1 11 -11h4v22h-4a11 11 0 0 1 -11 -11Z" fill="var(--tb-brass)"/>
+<path d="M26 0a11 11 0 0 0 -11 -11h-4v22h4a11 11 0 0 0 11 -11Z" fill="var(--tb-brass)"/>
+<path d="M-22 -4.95a7.699999999999999 7.699999999999999 0 0 1 6.6 -3.8499999999999996" stroke="var(--tb-brass-hi)" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+<path d="M-15 -8h30" stroke="var(--tb-glass-hi)" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+
+</g></g>
+<g transform="translate(206 84) rotate(-38)"><g class="tb-capsule">
+<rect x="-20" y="-9" width="40" height="18" rx="9" fill="var(--tb-glass-soft)" stroke="var(--tb-glass)" stroke-width="2.4"/>
+<rect x="-11.9" y="-4" width="23.8" height="8" rx="3" fill="var(--tb-coral)" opacity=".9"/>
+<path d="M-7.9 0h15.8" stroke="var(--tb-cream)" stroke-width="2" opacity=".6"/>
+<path d="M-20 0a9 9 0 0 1 9 -9h4v18h-4a9 9 0 0 1 -9 -9Z" fill="var(--tb-brass)"/>
+<path d="M20 0a9 9 0 0 0 -9 -9h-4v18h4a9 9 0 0 0 9 -9Z" fill="var(--tb-brass)"/>
+<path d="M-16 -4.05a6.3 6.3 0 0 1 5.3999999999999995 -3.15" stroke="var(--tb-brass-hi)" stroke-width="2" fill="none" stroke-linecap="round"/>
+<rect x="-5" y="-11" width="10" height="22" rx="2" fill="var(--tb-ink)"/><circle cx="0" cy="0" r="2.4" fill="var(--tb-lamp)"/>
+<path d="M-11 -6h22" stroke="var(--tb-glass-hi)" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+
+</g></g>
+<g transform="translate(150 330) scale(0.84)">
+<path d="M-54 0h108l-8 -26h-92Z" fill="var(--tb-brass)"/>
+<path d="M-46 -26h92" stroke="var(--tb-brass-hi)" stroke-width="2"/>
+<rect x="-38" y="-176" width="76" height="160" rx="14" fill="var(--tb-ink)"/>
+<rect x="-32" y="-168" width="64" height="144" rx="9" fill="var(--tb-screen)"/>
+<rect x="-10" y="-164" width="20" height="5" rx="2.5" fill="var(--tb-ink)"/>
+<rect x="-24" y="-148" width="48" height="48" rx="6" fill="var(--tb-screen-hi)"/>
+<path d="M-18 -110l12 -16 8 10 6 -6 12 12Z" fill="var(--tb-glass)" opacity=".8"/>
+<circle cx="10" cy="-136" r="5" fill="var(--tb-lamp)"/>
+<rect x="-24" y="-92" width="48" height="6" rx="3" fill="var(--tb-screen-hi)"/>
+<rect x="-24" y="-92" width="30" height="6" rx="3" fill="var(--tb-coral)"/>
+<rect x="-24" y="-78" width="48" height="18" rx="5" fill="var(--tb-glass)" opacity=".85"/>
+<rect x="-24" y="-54" width="48" height="18" rx="5" fill="var(--tb-screen-hi)"/>
+</g><g transform="translate(490 330) scale(0.84)">
+<path d="M-54 0h108l-8 -26h-92Z" fill="var(--tb-brass)"/>
+<path d="M-46 -26h92" stroke="var(--tb-brass-hi)" stroke-width="2"/>
+<rect x="-38" y="-176" width="76" height="160" rx="14" fill="var(--tb-ink)"/>
+<rect x="-32" y="-168" width="64" height="144" rx="9" fill="var(--tb-screen)"/>
+<circle cx="0" cy="-161" r="3" fill="var(--tb-ink)"/>
+<rect x="-24" y="-148" width="48" height="48" rx="6" fill="var(--tb-screen-hi)"/>
+<path d="M-18 -110l12 -16 8 10 6 -6 12 12Z" fill="var(--tb-glass)" opacity=".8"/>
+<circle cx="10" cy="-136" r="5" fill="var(--tb-lamp)"/>
+<rect x="-24" y="-92" width="48" height="6" rx="3" fill="var(--tb-screen-hi)"/>
+<rect x="-24" y="-92" width="30" height="6" rx="3" fill="var(--tb-coral)"/>
+<rect x="-24" y="-78" width="48" height="18" rx="5" fill="var(--tb-glass)" opacity=".85"/>
+<rect x="-24" y="-54" width="48" height="18" rx="5" fill="var(--tb-screen-hi)"/>
+</g></svg></figure>
+      <div class="tb-scene-copy"><h3>De Android a iPhone, y de regreso</h3><ol class="tb-scene-steps"><li>Abre filefinch en el navegador de los dos celulares. Sin tienda de apps.</li><li>Escribe las seis palabras, o escanea el QR code con el otro celular.</li><li>Elige archivos de cualquiera de los dos lados. Ambos celulares envían y reciben por una sola conexión.</li></ol><p class="tb-scene-note">Deja la pantalla encendida mientras viajan archivos grandes, porque los celulares pueden pausar las pestañas en segundo plano.</p><a class="tb-btn tb-btn-coral" href="../app/"><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-send"/></svg><span>Empezar a enviar</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section id="compare" class="tb-sec tb-console" aria-labelledby="compare-h">
+  <div class="tb-wrap">
+    <header class="tb-head"><p class="tb-plate"><span>Dos rutas</span></p><h2 id="compare-h">¿Oficina de correos o tubo privado?</h2><p class="tb-lede">Las dos sirven. Subir a un almacenamiento es genial cuando quien recibe está sin conexión. La transferencia directa es mejor cuando quieres el archivo en tu otro dispositivo ahora, en privado y sin límites.</p></header>
+    <div class="tb-table-wrap" tabindex="0" role="region" aria-labelledby="compare-h"><table class="tb-vs"><caption class="sr-only">Subir a la nube frente a una transferencia directa</caption><thead><tr><td></td><th scope="col"><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-cloud"/></svg><span>Subir a almacenamiento en la nube</span></th><th scope="col" class="tb-vs-us"><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-route"/></svg><span>Directo con filefinch</span></th></tr></thead><tbody><tr><th scope="row">A dónde van tus archivos</th><td data-h="Subir a almacenamiento en la nube">Se suben a un servicio de almacenamiento y luego se descargan</td><td class="tb-vs-us" data-h="Directo con filefinch">Directo de un dispositivo al otro</td></tr><tr><th scope="row">Tiempo de espera</th><td data-h="Subir a almacenamiento en la nube">Primero se sube, y solo después puede empezar la descarga</td><td class="tb-vs-us" data-h="Directo con filefinch">Quien recibe obtiene los datos en cuanto se envían</td></tr><tr><th scope="row">Cuenta</th><td data-h="Subir a almacenamiento en la nube">Normalmente hace falta, al menos para archivos grandes</td><td class="tb-vs-us" data-h="Directo con filefinch">Ninguna</td></tr><tr><th scope="row">Límites de tamaño</th><td data-h="Subir a almacenamiento en la nube">Los fija el plan que tengas</td><td class="tb-vs-us" data-h="Directo con filefinch">Ninguno fijado por filefinch</td></tr><tr><th scope="row">Copias que quedan en línea</th><td data-h="Subir a almacenamiento en la nube">Hasta que las borres o caduquen</td><td class="tb-vs-us" data-h="Directo con filefinch">Ninguna, nada se guarda en línea</td></tr><tr><th scope="row">Quién puede leer los archivos</th><td data-h="Subir a almacenamiento en la nube">El servicio puede, salvo que ofrezca cifrado del lado del cliente</td><td class="tb-vs-us" data-h="Directo con filefinch">Solo los dos dispositivos (DTLS, más una contraseña opcional)</td></tr><tr><th scope="row">Los dos dispositivos en línea</th><td data-h="Subir a almacenamiento en la nube">No hace falta, quien recibe puede descargar después</td><td class="tb-vs-us" data-h="Directo con filefinch">Hace falta mientras viajan los archivos</td></tr><tr><th scope="row">Funciona sin internet</th><td data-h="Subir a almacenamiento en la nube">No</td><td class="tb-vs-us" data-h="Directo con filefinch">Sí, con la opción sin relays en la misma red local</td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section id="limits" class="tb-sec" aria-labelledby="limits-h">
+  <div class="tb-wrap">
+    <header class="tb-head"><p class="tb-plate"><span>Reglas del tubo</span></p><h2 id="limits-h">Lo que necesita una línea directa</h2><p class="tb-lede">Sin almacenamiento de por medio hay unas cuantas reglas de la casa. Aquí están, antes de que las descubras por las malas.</p></header>
+    <ol class="tb-signs"><li><span class="tb-sign-n" aria-hidden="true">01</span><div><h3>Los dos dispositivos deben estar en línea</h3><p>No hay un buzón en el medio. Deja filefinch abierto en los dos dispositivos hasta que termine la transferencia. Si un lado se cae, la reanudación la retoma después.</p></div></li><li><span class="tb-sign-n" aria-hidden="true">02</span><div><h3>Las redes estrictas pueden bloquear la ruta directa</h3><p>Cuando los dos dispositivos están detrás de un NAT estricto (común en algunos operadores móviles y redes de oficina), una conexión directa puede ser imposible. filefinch lo avisa y ofrece la opción de un relay TURN. Un relay solo reenvía paquetes cifrados.</p></div></li><li><span class="tb-sign-n" aria-hidden="true">03</span><div><h3>Las seis palabras necesitan que responda un relay público</h3><p>El saludo inicial de las palabras viaja por relays MQTT públicos. Si ninguno responde, la opción avanzada sin relays sigue funcionando.</p></div></li><li><span class="tb-sign-n" aria-hidden="true">04</span><div><h3>La velocidad la marca el lado más lento</h3><p>Una conexión directa es tan rápida como el más lento de los dos enlaces. En el mismo Wi-Fi suele ser mucho más rápida que cualquier subida; por internet depende de la velocidad de subida de quien envía.</p></div></li><li><span class="tb-sign-n" aria-hidden="true">05</span><div><h3>Los celulares se duermen</h3><p>Los navegadores móviles pueden pausar una pestaña en segundo plano. Deja la pantalla encendida en transferencias largas, o deja que la reanudación siga cuando vuelvas.</p></div></li></ol>
+  </div>
+</section>
+
+<section id="faq" class="tb-sec tb-console" aria-labelledby="faq-h">
+  <div class="tb-wrap tb-faq-grid">
+    <header class="tb-head"><p class="tb-plate"><span>Preguntas</span></p><h2 id="faq-h">Lo que la gente pregunta</h2></header>
+    <div class="tb-drawers"><div class="tb-drawer" v-data="{ o: false }" :class="o ? 'is-open' : ''"><h3><button type="button" id="faq-q0" aria-controls="faq-a0" :aria-expanded="o ? 'true' : 'false'" aria-expanded="false" @click="o = !o"><span class="tb-drawer-cap" aria-hidden="true"></span><span class="tb-drawer-q">¿filefinch es de verdad gratis?</span><svg class="tb-ic tb-chev" aria-hidden="true" focusable="false"><use href="#g-chevron-down"/></svg></button></h3><div class="tb-drawer-body" id="faq-a0" role="region" aria-labelledby="faq-q0"><p>Sí. Es gratis y de código abierto bajo la licencia MIT. No hay planes, ni anuncios, ni cuenta, ni rastreo. Como ningún servidor nuestro transporta tus archivos, no hay nada que pagar.</p></div></div><div class="tb-drawer" v-data="{ o: false }" :class="o ? 'is-open' : ''"><h3><button type="button" id="faq-q1" aria-controls="faq-a1" :aria-expanded="o ? 'true' : 'false'" aria-expanded="false" @click="o = !o"><span class="tb-drawer-cap" aria-hidden="true"></span><span class="tb-drawer-q">¿Cómo funcionan las seis palabras?</span><svg class="tb-ic tb-chev" aria-hidden="true" focusable="false"><use href="#g-chevron-down"/></svg></button></h3><div class="tb-drawer-body" id="faq-a1" role="region" aria-labelledby="faq-q1"><p>El primer dispositivo muestra seis palabras de una lista de 2048 palabras sencillas en inglés, más un QR code que lleva las mismas palabras. Escríbelas en el otro dispositivo: bastan las primeras cuatro letras de cada una. El saludo corto que necesitan los dos navegadores para encontrarse viaja cifrado por relays públicos que no pueden leerlo. El código funciona una sola vez y caduca en 10 minutos. Cuando los dispositivos se encuentran, uno muestra seis palabras nuevas de confirmación para escribir en el otro, así que un dispositivo que solo vio tu código no puede entrar. Luego tus archivos van directo de dispositivo a dispositivo.</p></div></div><div class="tb-drawer" v-data="{ o: false }" :class="o ? 'is-open' : ''"><h3><button type="button" id="faq-q2" aria-controls="faq-a2" :aria-expanded="o ? 'true' : 'false'" aria-expanded="false" @click="o = !o"><span class="tb-drawer-cap" aria-hidden="true"></span><span class="tb-drawer-q">¿Mis archivos pasan por algún servidor?</span><svg class="tb-ic tb-chev" aria-hidden="true" focusable="false"><use href="#g-chevron-down"/></svg></button></h3><div class="tb-drawer-body" id="faq-a2" role="region" aria-labelledby="faq-q2"><p>No. Los archivos viajan por una conexión WebRTC directa entre tus dos navegadores. El saludo de seis palabras pasa por relays públicos como texto cifrado, y cuando ambas redes bloquean las rutas directas, un relay TURN puede reenviar el tráfico cifrado. Ningún servidor nuestro interviene.</p></div></div><div class="tb-drawer" v-data="{ o: false }" :class="o ? 'is-open' : ''"><h3><button type="button" id="faq-q3" aria-controls="faq-a3" :aria-expanded="o ? 'true' : 'false'" aria-expanded="false" @click="o = !o"><span class="tb-drawer-cap" aria-hidden="true"></span><span class="tb-drawer-q">¿Y si una red bloquea los relays?</span><svg class="tb-ic tb-chev" aria-hidden="true" focusable="false"><use href="#g-chevron-down"/></svg></button></h3><div class="tb-drawer-body" id="faq-a3" role="region" aria-labelledby="faq-q3"><p>Abre Opciones y elige Conectar sin relays (avanzado). Cada dispositivo muestra un QR code: escanea uno en cada sentido, o copia y pega los códigos. Nada pasa por un relay. Como en todos los modos, los navegadores aún le preguntan a un servidor STUN público cuál es su dirección pública.</p></div></div><div class="tb-drawer" v-data="{ o: false }" :class="o ? 'is-open' : ''"><h3><button type="button" id="faq-q4" aria-controls="faq-a4" :aria-expanded="o ? 'true' : 'false'" aria-expanded="false" @click="o = !o"><span class="tb-drawer-cap" aria-hidden="true"></span><span class="tb-drawer-q">¿Hay un límite de tamaño de archivo?</span><svg class="tb-ic tb-chev" aria-hidden="true" focusable="false"><use href="#g-chevron-down"/></svg></button></h3><div class="tb-drawer-body" id="faq-a4" role="region" aria-labelledby="faq-q4"><p>filefinch no fija ninguno. Los archivos se leen y se envían en bloques de 64 KiB y se escriben en el disco a medida que llegan, así que un video de 50 GB funciona como una foto. Los límites reales son el espacio libre en el dispositivo que recibe y que ambos sigan conectados.</p></div></div><div class="tb-drawer" v-data="{ o: false }" :class="o ? 'is-open' : ''"><h3><button type="button" id="faq-q5" aria-controls="faq-a5" :aria-expanded="o ? 'true' : 'false'" aria-expanded="false" @click="o = !o"><span class="tb-drawer-cap" aria-hidden="true"></span><span class="tb-drawer-q">¿Los dos dispositivos deben estar en línea al mismo tiempo?</span><svg class="tb-ic tb-chev" aria-hidden="true" focusable="false"><use href="#g-chevron-down"/></svg></button></h3><div class="tb-drawer-body" id="faq-a5" role="region" aria-labelledby="faq-q5"><p>Sí. No hay almacenamiento en el medio, así que quien envía y quien recibe deben tener filefinch abierto mientras viajan los archivos. Si uno cierra la pestaña, la transferencia puede reanudarse cuando se reconecten.</p></div></div><div class="tb-drawer" v-data="{ o: false }" :class="o ? 'is-open' : ''"><h3><button type="button" id="faq-q6" aria-controls="faq-a6" :aria-expanded="o ? 'true' : 'false'" aria-expanded="false" @click="o = !o"><span class="tb-drawer-cap" aria-hidden="true"></span><span class="tb-drawer-q">¿Puedo enviar una carpeta completa?</span><svg class="tb-ic tb-chev" aria-hidden="true" focusable="false"><use href="#g-chevron-down"/></svg></button></h3><div class="tb-drawer-body" id="faq-a6" role="region" aria-labelledby="faq-q6"><p>Sí. Elige o suelta una carpeta y filefinch envía cada archivo con su ruta relativa. En navegadores con acceso a carpetas, el árbol se escribe directo en una carpeta que elijas; en los demás, la carpeta llega como una sola descarga .zip en flujo.</p></div></div><div class="tb-drawer" v-data="{ o: false }" :class="o ? 'is-open' : ''"><h3><button type="button" id="faq-q7" aria-controls="faq-a7" :aria-expanded="o ? 'true' : 'false'" aria-expanded="false" @click="o = !o"><span class="tb-drawer-cap" aria-hidden="true"></span><span class="tb-drawer-q">¿Funciona entre Android y iPhone, o entre Windows y Mac?</span><svg class="tb-ic tb-chev" aria-hidden="true" focusable="false"><use href="#g-chevron-down"/></svg></button></h3><div class="tb-drawer-body" id="faq-a7" role="region" aria-labelledby="faq-q7"><p>Sí. filefinch funciona en el navegador, así que cualquier par de navegadores modernos puede conectarse: Android con iPhone, Windows con Mac, celular con PC o laptop con laptop.</p></div></div><div class="tb-drawer" v-data="{ o: false }" :class="o ? 'is-open' : ''"><h3><button type="button" id="faq-q8" aria-controls="faq-a8" :aria-expanded="o ? 'true' : 'false'" aria-expanded="false" @click="o = !o"><span class="tb-drawer-cap" aria-hidden="true"></span><span class="tb-drawer-q">¿Qué pasa si la conexión falla?</span><svg class="tb-ic tb-chev" aria-hidden="true" focusable="false"><use href="#g-chevron-down"/></svg></button></h3><div class="tb-drawer-body" id="faq-a8" role="region" aria-labelledby="faq-q8"><p>Por lo general una de las redes es muy estricta (NAT simétrico o un firewall corporativo). filefinch detecta la conexión fallida, la explica con palabras sencillas y ofrece la opción TURN. Probar otra red, como el punto de acceso del celular, muchas veces también funciona.</p></div></div><div class="tb-drawer" v-data="{ o: false }" :class="o ? 'is-open' : ''"><h3><button type="button" id="faq-q9" aria-controls="faq-a9" :aria-expanded="o ? 'true' : 'false'" aria-expanded="false" @click="o = !o"><span class="tb-drawer-cap" aria-hidden="true"></span><span class="tb-drawer-q">¿filefinch funciona sin internet?</span><svg class="tb-ic tb-chev" aria-hidden="true" focusable="false"><use href="#g-chevron-down"/></svg></button></h3><div class="tb-drawer-body" id="faq-a9" role="region" aria-labelledby="faq-q9"><p>Una vez cargada o instalada, la app abre sin conexión, y la opción avanzada sin relays puede conectar dos dispositivos en la misma red local. El emparejamiento con seis palabras necesita internet para llegar a los relays públicos.</p></div></div></div>
+  </div>
+</section>
+
+<section id="guides" class="tb-sec" aria-labelledby="guides-h">
+  <div class="tb-wrap">
+    <header class="tb-head tb-head-row"><div><p class="tb-plate"><span>Guías</span></p><h2 id="guides-h">Guías</h2><p class="tb-lede">Guías cortas sobre lo principal que hace filefinch.</p></div><a class="tb-btn tb-btn-line" href="../es/guias/"><span>Todas las guías</span><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-arrow-right"/></svg></a></header>
+    <div class="tb-dockets"><a class="tb-docket" href="../es/guias/transferir-archivos-del-celular-a-la-pc-sin-cable/"><span class="tb-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" aria-hidden="true" class="tb-spot tb-spot-stations"><defs><pattern id="tbg-pp-u16" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".8" fill="var(--tb-grain)"/><circle cx="4.5" cy="4.5" r=".6" fill="var(--tb-grain)"/></pattern></defs><ellipse cx="320" cy="372" rx="290" ry="16" fill="var(--tb-shadow)"/><rect x="40" y="330" width="560" height="36" rx="8" fill="var(--tb-enamel2)"/><rect x="40" y="330" width="560" height="36" rx="8" fill="url(#tbg-pp-u16)"/><rect x="40" y="326" width="560" height="9" rx="4" fill="var(--tb-brass)"/><defs><path id="tbp-pp-u16" d="M150 200 C150 70 230 50 320 50 C410 50 490 70 490 200"/></defs>
+<path d="M150 200 C150 70 230 50 320 50 C410 50 490 70 490 200" fill="none" stroke="var(--tb-glass)" stroke-width="30" stroke-linecap="round" opacity=".55"/>
+<path d="M150 200 C150 70 230 50 320 50 C410 50 490 70 490 200" fill="none" stroke="var(--tb-glass-soft)" stroke-width="26" stroke-linecap="round"/>
+<path d="M150 200 C150 70 230 50 320 50 C410 50 490 70 490 200" fill="none" stroke="var(--tb-glass-hi)" stroke-width="3" stroke-linecap="round" opacity=".75" transform="translate(0 -7.280000000000001)"/>
+<g transform="translate(320 50)"><g class="tb-capsule">
+<rect x="-26" y="-11" width="52" height="22" rx="11" fill="var(--tb-glass-soft)" stroke="var(--tb-glass)" stroke-width="2.4"/>
+<rect x="-16.1" y="-6" width="32.2" height="12" rx="3" fill="var(--tb-coral)" opacity=".9"/>
+<path d="M-12.100000000000001 -2h24.200000000000003" stroke="var(--tb-cream)" stroke-width="2" opacity=".6"/>
+<path d="M-26 0a11 11 0 0 1 11 -11h4v22h-4a11 11 0 0 1 -11 -11Z" fill="var(--tb-brass)"/>
+<path d="M26 0a11 11 0 0 0 -11 -11h-4v22h4a11 11 0 0 0 11 -11Z" fill="var(--tb-brass)"/>
+<path d="M-22 -4.95a7.699999999999999 7.699999999999999 0 0 1 6.6 -3.8499999999999996" stroke="var(--tb-brass-hi)" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+<path d="M-15 -8h30" stroke="var(--tb-glass-hi)" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+
+</g></g>
+<g transform="translate(206 84) rotate(-38)"><g class="tb-capsule">
+<rect x="-20" y="-9" width="40" height="18" rx="9" fill="var(--tb-glass-soft)" stroke="var(--tb-glass)" stroke-width="2.4"/>
+<rect x="-11.9" y="-4" width="23.8" height="8" rx="3" fill="var(--tb-coral)" opacity=".9"/>
+<path d="M-7.9 0h15.8" stroke="var(--tb-cream)" stroke-width="2" opacity=".6"/>
+<path d="M-20 0a9 9 0 0 1 9 -9h4v18h-4a9 9 0 0 1 -9 -9Z" fill="var(--tb-brass)"/>
+<path d="M20 0a9 9 0 0 0 -9 -9h-4v18h4a9 9 0 0 0 9 -9Z" fill="var(--tb-brass)"/>
+<path d="M-16 -4.05a6.3 6.3 0 0 1 5.3999999999999995 -3.15" stroke="var(--tb-brass-hi)" stroke-width="2" fill="none" stroke-linecap="round"/>
+<rect x="-5" y="-11" width="10" height="22" rx="2" fill="var(--tb-ink)"/><circle cx="0" cy="0" r="2.4" fill="var(--tb-lamp)"/>
+<path d="M-11 -6h22" stroke="var(--tb-glass-hi)" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+
+</g></g>
+<g transform="translate(150 330) scale(0.84)">
+<path d="M-54 0h108l-8 -26h-92Z" fill="var(--tb-brass)"/>
+<path d="M-46 -26h92" stroke="var(--tb-brass-hi)" stroke-width="2"/>
+<rect x="-38" y="-176" width="76" height="160" rx="14" fill="var(--tb-ink)"/>
+<rect x="-32" y="-168" width="64" height="144" rx="9" fill="var(--tb-screen)"/>
+<rect x="-10" y="-164" width="20" height="5" rx="2.5" fill="var(--tb-ink)"/>
+<rect x="-24" y="-148" width="48" height="48" rx="6" fill="var(--tb-screen-hi)"/>
+<path d="M-18 -110l12 -16 8 10 6 -6 12 12Z" fill="var(--tb-glass)" opacity=".8"/>
+<circle cx="10" cy="-136" r="5" fill="var(--tb-lamp)"/>
+<rect x="-24" y="-92" width="48" height="6" rx="3" fill="var(--tb-screen-hi)"/>
+<rect x="-24" y="-92" width="30" height="6" rx="3" fill="var(--tb-coral)"/>
+<rect x="-24" y="-78" width="48" height="18" rx="5" fill="var(--tb-glass)" opacity=".85"/>
+<rect x="-24" y="-54" width="48" height="18" rx="5" fill="var(--tb-screen-hi)"/>
+</g><g transform="translate(490 330) scale(0.78)">
+<path d="M-70 0h140l-10 -14h-120Z" fill="var(--tb-enamel2)"/>
+<path d="M-14 -14h28l-6 -30h-16Z" fill="var(--tb-brass)"/>
+<rect x="-110" y="-176" width="220" height="134" rx="10" fill="var(--tb-enamel)"/>
+<rect x="-100" y="-166" width="200" height="114" rx="5" fill="var(--tb-screen)"/>
+<rect x="-92" y="-158" width="56" height="98" rx="4" fill="var(--tb-screen-hi)"/>
+<rect x="-28" y="-158" width="120" height="44" rx="4" fill="var(--tb-screen-hi)"/>
+<path d="M-20 -122l14 -18 10 12 8 -8 16 14Z" fill="var(--tb-glass)" opacity=".8"/>
+<rect x="-28" y="-106" width="120" height="6" rx="3" fill="var(--tb-glass)"/>
+<rect x="-28" y="-94" width="80" height="6" rx="3" fill="var(--tb-ink2)" opacity=".5"/>
+<rect x="-28" y="-80" width="44" height="16" rx="4" fill="var(--tb-coral)"/>
+</g></svg></span><span class="tb-docket-k">Celular a computadora</span><span class="tb-docket-t">Enviar archivos del celular a la computadora</span><span class="tb-docket-more">Leer la guía <svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-arrow-right"/></svg></span></a></div>
+  </div>
+</section>
+
+<section class="tb-close" aria-labelledby="close-h">
+  <div class="tb-wrap tb-close-in">
+    <span class="tb-close-finn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 250" width="240" height="250" role="img" aria-label="Finn, el pinzón y empleado del despacho, saludando desde la estación" class="tb-finn-svg"><g class="tb-finn">
+<ellipse cx="120" cy="238" rx="66" ry="8" fill="var(--tb-shadow)"/>
+<path d="M98 214v20M92 236h12M140 214v20M134 236h12" stroke="var(--tb-beak)" stroke-width="5" stroke-linecap="round"/>
+<path d="M58 150c-22 4-40 14-52 26 14 2 26 0 36-4-8 10-12 20-12 30 18-8 32-22 40-38Z" fill="var(--tb-coral2)"/>
+<path d="M120 96c44 0 72 30 72 68s-30 58-72 58-72-22-72-58 28-68 72-68Z" fill="var(--tb-coral)"/>
+<path d="M140 120c30 6 44 30 40 56-4 26-24 40-48 42-22-6-30-28-28-52 2-24 14-42 36-46Z" fill="var(--tb-cream)"/>
+<path d="M96 132l34 18v54l-34-14Z" fill="var(--tb-enamel2)"/>
+<path d="M96 132l34 18" stroke="var(--tb-brass)" stroke-width="3"/>
+<circle cx="112" cy="158" r="3" fill="var(--tb-brass)"/>
+<circle cx="112" cy="174" r="3" fill="var(--tb-brass)"/>
+<path d="M120 22c38 0 62 26 62 58s-26 54-62 54-62-22-62-54 24-58 62-58Z" fill="var(--tb-coral)"/>
+<path d="M150 46c18 6 28 22 28 38" stroke="var(--tb-coral2)" stroke-width="4" fill="none" stroke-linecap="round" opacity=".5"/>
+<path d="M76 34c2-14 20-24 44-24s42 10 44 24l-4 14H80Z" fill="var(--tb-enamel)"/>
+<path d="M78 46h84" stroke="var(--tb-brass)" stroke-width="6" stroke-linecap="round"/>
+<rect x="112" y="20" width="16" height="14" rx="3" fill="var(--tb-brass)"/>
+<path d="M115 27h10" stroke="var(--tb-brass-hi)" stroke-width="2"/>
+<path d="M162 44c14-2 26 2 32 10-10 4-22 4-32 0Z" fill="var(--tb-enamel2)"/>
+<circle cx="142" cy="78" r="9" fill="#1c2427"/>
+<circle cx="145" cy="75" r="3" fill="#fff"/>
+<path d="M130 64c6-4 14-4 20 0" stroke="#1c2427" stroke-width="3" stroke-linecap="round" fill="none"/>
+<path d="M166 84c14 0 26 6 30 14-8 6-20 8-30 6Z" fill="var(--tb-beak)"/>
+<path d="M166 94h26" stroke="var(--tb-brass2)" stroke-width="2"/>
+<circle cx="150" cy="100" r="7" fill="var(--tb-coral2)" opacity=".45"/>
+<path d="M182 140c20-14 30-34 32-56" stroke="var(--tb-coral2)" stroke-width="20" stroke-linecap="round" fill="none"/><path d="M206 72l10-14M214 80l14-8M212 90l16 0" stroke="var(--tb-coral2)" stroke-width="6" stroke-linecap="round"/>
+<g transform="translate(150 150) rotate(-8)"><rect x="0" y="0" width="58" height="40" rx="3" fill="var(--tb-card)" stroke="var(--tb-ink2)" stroke-width="1.5"/><path d="M0 8h58" stroke="var(--tb-coral)" stroke-width="3"/><rect x="6" y="14" width="40" height="3" rx="1.5" fill="var(--tb-ink2)" opacity=".6"/><rect x="6" y="22" width="30" height="3" rx="1.5" fill="var(--tb-ink2)" opacity=".6"/><rect x="6" y="30" width="36" height="3" rx="1.5" fill="var(--tb-ink2)" opacity=".6"/><circle cx="6" cy="37" r="1.4" fill="var(--tb-ink2)"/><circle cx="15.2" cy="37" r="1.4" fill="var(--tb-ink2)"/><circle cx="24.4" cy="37" r="1.4" fill="var(--tb-ink2)"/><circle cx="33.599999999999994" cy="37" r="1.4" fill="var(--tb-ink2)"/><circle cx="42.8" cy="37" r="1.4" fill="var(--tb-ink2)"/><circle cx="52" cy="37" r="1.4" fill="var(--tb-ink2)"/></g>
+</g></svg></span>
+    <div>
+      <h2 id="close-h">Tus archivos, en una línea privada.</h2>
+      <p>Abre filefinch en dos dispositivos y envía tu primer archivo en menos de un minuto. Gratis, de código abierto, sin cuenta.</p>
+      <p class="tb-cta-row"><a class="tb-btn tb-btn-coral tb-btn-lg" href="../app/"><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-send"/></svg><span>Empezar a enviar</span></a><a class="tb-btn tb-btn-line tb-btn-lg" href="https://github.com/kwy404/filefinch" rel="noopener"><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-brand-github"/></svg><span>Código en GitHub</span></a></p>
+    </div>
+  </div>
+</section>
+<nav class="tb-dial" aria-label="Secciones de esta página"><span class="tb-dial-face" aria-hidden="true"><span class="tb-dial-needle"></span></span><ol><li style="--k:0"><a href="#how" data-dial="0"><span class="tb-dial-n">1</span><span class="tb-dial-t">Cómo funciona</span></a></li><li style="--k:1"><a href="#features" data-dial="1"><span class="tb-dial-n">2</span><span class="tb-dial-t">Funciones</span></a></li><li style="--k:2"><a href="#privacy" data-dial="2"><span class="tb-dial-n">3</span><span class="tb-dial-t">Privacidad</span></a></li><li style="--k:3"><a href="#devices" data-dial="3"><span class="tb-dial-n">4</span><span class="tb-dial-t">Escenarios de uso</span></a></li><li style="--k:4"><a href="#compare" data-dial="4"><span class="tb-dial-n">5</span><span class="tb-dial-t">Dos rutas</span></a></li><li style="--k:5"><a href="#faq" data-dial="5"><span class="tb-dial-n">6</span><span class="tb-dial-t">Preguntas</span></a></li></ol></nav>
+</main>
+<footer class="tb-foot">
+  <div class="tb-foot-in">
+    <div class="tb-foot-brand">
+      <a class="tb-brand" href="../es/"><img src="../favicon.svg" width="34" height="34" alt=""><span>filefinch</span></a>
+      <p>Envía archivos y carpetas completas directo entre tus propios dispositivos. De igual a igual en el navegador: ningún servidor nuestro, ninguna cuenta, nada guardado en línea.</p>
+      <p class="tb-foot-made">Hecho por <strong>Alexandre Kohler</strong> (<a href="https://github.com/kwy404" rel="me noopener">GitHub</a> y <a href="https://www.linkedin.com/in/alexandre-silva-173687256/" rel="me noopener">LinkedIn</a>).</p>
+      <p class="tb-foot-built">Hecho con <a href="https://github.com/kwy404/monsoon" rel="noopener">Monsoon</a>, <a href="https://github.com/kwy404/Voodoo.js" rel="noopener">Voodoo.js</a> y <a href="https://github.com/kwy404/glyphfox" rel="noopener">glyphfox</a>.</p>
+    </div>
+    <div>
+      <h2 class="tb-foot-h">filefinch</h2>
+      <ul class="tb-foot-list"><li><a href="../app/">Abrir la app</a></li><li><a href="#how">Cómo funciona</a></li><li><a href="../es/guias/">Todas las guías</a></li><li><a href="https://github.com/kwy404/filefinch" rel="noopener">Código en GitHub</a></li><li><a href="https://github.com/kwy404/filefinch/blob/main/SECURITY.md" rel="noopener">Política de seguridad</a></li><li><a href="https://github.com/kwy404/filefinch/blob/main/CHANGELOG.md" rel="noopener">Registro de cambios</a></li></ul>
+    </div>
+    <div>
+      <h2 class="tb-foot-h">Guías</h2>
+      <ul class="tb-foot-list"><li><a href="../es/guias/transferir-archivos-del-celular-a-la-pc-sin-cable/">Celular a computadora</a></li></ul>
+    </div>
+    <div>
+      <h2 class="tb-foot-h">Más de kwy404</h2>
+      <ul class="tb-foot-list tb-foot-more"><li><a href="https://kwy404.github.io/monsoon/" rel="noopener">Monsoon</a><small>framework de CSS sin paso de compilación</small></li><li><a href="https://kwy404.github.io/Voodoo.js/" rel="noopener">Voodoo.js</a><small>atributos HTML reactivos</small></li><li><a href="https://kwy404.github.io/glyphfox/" rel="noopener">glyphfox</a><small>íconos que se mueven, se transforman y se fusionan</small></li><li><a href="https://kwy404.github.io/howlden/" rel="noopener">howlden</a><small>salas de voz y chat de igual a igual, sin servidor</small></li><li><a href="https://kwy404.github.io/installkite/" rel="noopener">installkite</a><small>convierte cualquier sitio en una PWA instalable</small></li><li><a href="https://kwy404.github.io/kastor/" rel="noopener">kastor</a><small>ORM de TypeScript para casi cualquier base de datos</small></li></ul>
+    </div>
+  </div>
+  <p class="tb-foot-legal"><span>Licencia MIT. Gratis y de código abierto, sin rastreo.</span> <span>filefinch 0.4.0</span></p>
+</footer>
+</body>
+</html>

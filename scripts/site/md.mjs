@@ -63,7 +63,9 @@ export function render(body, ctx) {
   let words = 0;
   let i = 0;
   const count = (t) => {
-    words += t.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+    // Japanese has no spaces: two characters count as about one word.
+    const cjk = (t.match(/[\u3040-\u30ff\u3400-\u9fff]/g) || []).length;
+    words += cjk ? Math.round(cjk / 2) : t.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
   };
   let open = false;
   const closeSection = () => {
