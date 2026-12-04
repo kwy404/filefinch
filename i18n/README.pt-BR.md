@@ -12,10 +12,12 @@
   <a href="https://kwy404.github.io/filefinch/">Site</a> &middot;
   <a href="https://kwy404.github.io/filefinch/pt/guias/">Guias</a> &middot;
   <a href="https://github.com/kwy404/filefinch/blob/main/SECURITY.md">Segurança</a> &middot;
-  <a href="https://github.com/kwy404/filefinch/blob/main/README.md">English</a>
+  <a href="https://github.com/kwy404/filefinch/blob/main/README.md">English</a> &middot;
+  <a href="https://github.com/kwy404/filefinch/blob/main/i18n/README.es.md">Español</a> &middot;
+  <a href="https://github.com/kwy404/filefinch/blob/main/i18n/README.ja.md">日本語</a>
 </p>
 
-O filefinch envia arquivos, pastas e textos curtos entre os seus aparelhos, direto de um navegador para o outro. Abra nos dois aparelhos, pareie com 6 palavras ou um QR code e solte os arquivos. Sem conta, sem upload e sem nenhum servidor nosso no meio.
+O filefinch é um app gratuito e de código aberto para transferir arquivos ponto a ponto (P2P) pelo navegador. Ele envia arquivos, pastas inteiras e textos curtos entre os seus aparelhos por WebRTC, com criptografia de ponta a ponta: do celular para o PC, de PC para PC, de Android para iPhone. Abra nos dois aparelhos, pareie com 6 palavras ou um QR code e solte os arquivos. Sem conta, sem upload, sem limite de tamanho e sem nenhum servidor nosso no meio.
 
 ## Começo rápido
 
@@ -61,6 +63,12 @@ Veja o [SECURITY.md](https://github.com/kwy404/filefinch/blob/main/SECURITY.md) 
 - [Enviar arquivos do celular para o computador](https://kwy404.github.io/filefinch/pt/guias/transferir-arquivos-do-celular-para-o-pc-sem-cabo/)
 - [Enviar arquivos grandes direto entre aparelhos](https://kwy404.github.io/filefinch/pt/guias/enviar-arquivos-grandes-sem-limite/)
 
+Também em [English](https://kwy404.github.io/filefinch/guides/), [Español](https://kwy404.github.io/filefinch/es/guias/) e [日本語](https://kwy404.github.io/filefinch/ja/guides/).
+
+## Site
+
+O [site](https://kwy404.github.io/filefinch/pt/) está em português, inglês, espanhol e japonês, com tema claro e escuro. É HTML simples gerado por `scripts/site/`, feito com [Monsoon](https://github.com/kwy404/monsoon) (estilos), [Voodoo.js](https://github.com/kwy404/Voodoo.js) (as partes interativas) e [glyphfox](https://github.com/kwy404/glyphfox) (ícones), cada um fixado numa versão exata. O app em si fala inglês e português.
+
 ## Rodar localmente
 
 O filefinch é feito de arquivos estáticos. Com Node 18 ou mais novo:
@@ -73,6 +81,8 @@ npm run build:app     # copia src/ para docs/app/lib/
 npm run build:site    # gera o site em docs/
 npm run serve         # serve docs/ localmente
 npm test              # testes unitários e do site
+npm run test:e2e      # dois navegadores conectam e transferem de verdade
+npm run check:i18n    # todo texto do site existe nos quatro idiomas
 ```
 
 ## Autor e licença
