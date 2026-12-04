@@ -1,6 +1,6 @@
 {
   "name": "filefinch",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": false,
   "description": "Send files and folders straight between your own devices in the browser, peer to peer over WebRTC.",
   "keywords": [
@@ -11,7 +11,9 @@
     "browser",
     "end to end encryption",
     "folder sync",
-    "pwa"
+    "pwa",
+    "file sharing",
+    "send files"
   ],
   "homepage": "https://kwy404.github.io/filefinch/",
   "bugs": {

@@ -4,6 +4,27 @@ All notable changes to filefinch are documented here. The format follows [Keep a
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-04
+
+### Added
+
+- The website is now in four languages: English, Português, Español and 日本語. Every page has hreflang links, its own Open Graph image and a language menu that remembers the choice. A first visit to the home page goes to the browser's language when it is one of the four.
+- A Spanish and a Japanese guide for sending files from a phone to a computer, linked to the English and Portuguese versions of the same guide.
+- `npm run check:i18n` fails when a website string is missing, empty or too long in any language. CI runs it.
+- README translations in Spanish and Japanese, next to the Portuguese one in `i18n/`.
+
+### Changed
+
+- A new look for the website: a mid century pneumatic tube dispatch office, with Finn on the tube, a light theme and a dark theme with a switch, and hand drawn illustrations that follow the theme. The home page has a small dispatch counter that simulates a transfer and a pairing slip to try the six words.
+- Every control on the website is drawn by the site (dropdown, segmented choice, switch, tabs, drawers, scrollbars), built with Monsoon, Voodoo.js and glyphfox at pinned versions.
+- The five dropdowns in the app (sync direction, conflicts, where received files go, language, theme) are now custom listboxes with full keyboard support. The native select stays underneath, so nothing else changed. Scrollbars in the app match its surfaces.
+- CI uses actions/checkout and actions/setup-node v7 (the v4 releases ran on the deprecated Node 20 runtime) and also tests on Node 24.
+
+### Fixed
+
+- Japanese text is counted by characters for the guide length and reading time, instead of as a handful of words.
+- Open Graph images load the site fonts before they are drawn, and Japanese titles wrap between words.
+
 ## [0.3.0] - 2026-10-17
 
 ### Added
@@ -65,6 +86,7 @@ First public release.
 - Website with a landing page, eleven English guides, three Portuguese guides, sitemap, robots, Open Graph images and a 404 page.
 - Finn the finch courier mascot, an original icon set and illustrations in light and dark.
 
+[0.4.0]: https://github.com/kwy404/filefinch/releases/tag/v0.4.0
 [0.3.0]: https://github.com/kwy404/filefinch/releases/tag/v0.3.0
 [0.2.0]: https://github.com/kwy404/filefinch/releases/tag/v0.2.0
 [0.1.0]: https://github.com/kwy404/filefinch/releases/tag/v0.1.0
