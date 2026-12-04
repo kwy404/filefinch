@@ -83,7 +83,12 @@ function syncPlan(p) {
 }
 
 const SCHEMAS = {
-  hello: (m) => isStr(m.name, 80) && isId(m.device) && isUint(m.v) && (m.check === undefined || isStr(m.check, 400)),
+  hello: (m) =>
+    isStr(m.name, 80) &&
+    isId(m.device) &&
+    isUint(m.v) &&
+    (m.check === undefined || isStr(m.check, 400)) &&
+    (m.key === undefined || (typeof m.key === 'string' && /^[A-Za-z0-9_-]{43,86}$/.test(m.key))),
   offer: (m) =>
     isId(m.id) &&
     Array.isArray(m.files) &&
@@ -112,7 +117,6 @@ const SCHEMAS = {
   'sync-delete': (m) => isId(m.sync) && Array.isArray(m.paths) && m.paths.every((p) => isStr(p, 4096)),
   'sync-done': (m) => isId(m.sync) && (m.base === undefined || typeof m.base === 'object'),
   'sync-cancel': (m) => isId(m.sync) && (m.reason === undefined || isStr(m.reason, 300)),
-  pair: (m) => typeof m.ok === 'boolean' && (m.key === undefined || (typeof m.key === 'string' && /^[A-Za-z0-9_-]{43,86}$/.test(m.key))),
   clip: (m) => isId(m.id) && (typeof m.text === 'string') !== (typeof m.sealed === 'string') && (m.text === undefined || isStr(m.text, MAX_CLIP_CHARS)) && (m.sealed === undefined || isStr(m.sealed, MAX_CLIP_CHARS * 4 + 64)),
   'clip-ok': (m) => isId(m.id),
   ping: () => true,

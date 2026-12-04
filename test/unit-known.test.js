@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { MAX_KNOWN, forgetDevice, knownRole, loadKnown, newPairSecret, rememberDevice, validSecret } from '../src/known.js';
+import { MAX_KNOWN, forgetDevice, knownRole, loadKnown, newPairSecret, pairKeyForHello, pairKeyFromHello, rememberDevice, validSecret } from '../src/known.js';
 import { deriveKnownRendezvous, deriveRendezvous, openMessage, sealMessage } from '../src/rendezvous.js';
 
 const A = 'deviceAAAA01';
@@ -94,5 +94,29 @@ describe('known device rendezvous', () => {
 
   it('refuses a secret that is too short', async () => {
     await expect(deriveKnownRendezvous('abc')).rejects.toThrow(/16 bytes/);
+  });
+});
+
+describe('the secret for next time travels in the hello', () => {
+  it('the device that showed the code makes one on a first pairing, and keeps it', () => {
+    const pairing = { role: 'creator', known: null };
+    const key = pairKeyForHello(pairing);
+    expect(validSecret(key)).toBe(true);
+    expect(pairKeyForHello({ ...pairing, key })).toBe(key);
+  });
+
+  it('the device that joined takes it from the hello, with nothing to confirm first', () => {
+    const key = newPairSecret();
+    expect(pairKeyFromHello({ role: 'joiner', known: null }, { t: 'hello', key })).toBe(key);
+    expect(pairKeyFromHello({ role: 'joiner', known: null }, { t: 'hello', key: 'short' })).toBe(null);
+    expect(pairKeyFromHello({ role: 'joiner', known: null }, { t: 'hello' })).toBe(null);
+  });
+
+  it('known devices keep their secret, and link mode has none', () => {
+    expect(pairKeyForHello({ role: 'creator', known: A })).toBe(null);
+    expect(pairKeyFromHello({ role: 'joiner', known: A }, { key: newPairSecret() })).toBe(null);
+    expect(pairKeyForHello({ role: 'joiner', known: null })).toBe(null);
+    expect(pairKeyForHello(null)).toBe(null);
+    expect(pairKeyFromHello(null, { key: newPairSecret() })).toBe(null);
   });
 });

@@ -51,7 +51,7 @@ O jeito padrão de conectar é parear com 6 palavras, mais ou menos como no Blue
 2. No aparelho que vai enviar, toque em Mostrar código de pareamento. Aparecem um QR code e 6 palavras lado a lado.
 3. Se a pessoa estiver do seu lado, ela só escaneia o QR code. Se estiver longe, mande as 6 palavras por mensagem ou leia numa ligação.
 4. Do outro lado, a pessoa digita as palavras na caixa Tem um código de pareamento. As 4 primeiras letras de cada palavra bastam, e dá para colar a frase inteira.
-5. Conectou? O aparelho de quem recebe mostra 6 novas palavras de confirmação. Digite essas palavras no aparelho que envia. Se a pessoa estiver longe, ela pode ler as palavras para você numa ligação. Nenhum arquivo se move até elas conferirem.
+5. Pronto, os dois já estão conectados, sem mais nada para digitar nem confirmar. Cada tela mostra o nome do outro aparelho.
 6. Escolha o arquivo ou a pasta e envie.
 
 O código vale para uma conexão só e expira em 10 minutos. Para o pareamento acontecer, o handshake de 6 palavras viaja criptografado por relays públicos que não conseguem lê-lo. Depois disso, seus arquivos vão de aparelho para aparelho e nunca passam por esses relays.

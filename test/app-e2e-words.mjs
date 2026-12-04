@@ -1,14 +1,13 @@
 // End to end test of pairing with six words through the real public MQTT brokers.
 //   1. A (the PC) picks a file on the start screen, and the QR code and six words appear right
-//      away. B (the phone) opens the QR link, as a camera scan would, and joins through the
-//      encrypted relay handshake with nothing typed.
-//   2. B shows six confirmation words. Wrong words typed on A are rejected and nothing can be
-//      sent; the right words connect, and the file picked first goes to B by itself, hash checked.
-//   3. Both devices remember each other. After a disconnect each taps the other under "Your
-//      devices": they meet again with no pairing words, only the confirmation words, and a text
-//      goes across.
-//   4. The reverse: B shows a code, A types B's words (prefixes, one typo), A shows the
-//      confirmation words and B types them. Then a file goes from B to A.
+//      away. B (the phone) opens the QR link, as a camera scan would, and both are connected with
+//      nothing typed and nothing to confirm. The file picked first goes to B by itself.
+//   2. Both devices remember each other. After a disconnect each taps the other under "Your
+//      devices": they connect again with no words at all, and a text goes across. Then the
+//      connection drops and both reconnect by themselves.
+//   3. The reverse: B shows a code, A types B's words (prefixes, one typo) and both are
+//      connected. Then a file goes from B to A.
+//   4. A used code does not let a third device in.
 // Needs network access to the public brokers. If none answers, the test says so and fails.
 //
 // Usage: node test/app-e2e-words.mjs
@@ -133,35 +132,32 @@ async function main() {
     const pending = (await A.textContent('#connect-code .ff-pending')).trim();
     check('picking a file first shows the code right away, with the file counted under it', (await A.isVisible('#connect-code .ff-pending')) && /1 file/.test(pending), pending);
 
-    // B "scans": it opens the link from the QR code. Nothing is typed on B.
+    // B "scans": it opens the link from the QR code. Nothing is typed on either device.
+    let sawConfirm = false;
+    const watchConfirm = (p) => p.evaluate(() => {
+      window.__confirmSeen = false;
+      new MutationObserver(() => {
+        if (document.querySelector('[id^="connect-confirm"]:not([hidden]), #confirm-inputs, #confirm-words')) window.__confirmSeen = true;
+      }).observe(document.body, { subtree: true, childList: true, attributes: true });
+    });
+    await watchConfirm(A);
     await B.goto(link);
-    await B.locator('#connect-confirm-show').waitFor({ state: 'visible', timeout: 60000 });
-    await A.locator('#connect-confirm-type').waitFor({ state: 'visible', timeout: 30000 });
-    const handshakeMs = Date.now() - t0;
-    const confirm = await words(B, '#confirm-words');
-    check('B joined through the encrypted relay handshake and shows confirmation words', confirm.length === 6, `${handshakeMs} ms from code to channel`);
-
-    // Wrong words are rejected, and A accepts nothing while it waits.
-    const wrong = [...confirm];
-    wrong[2] = wrong[2] === 'abandon' ? 'ability' : 'abandon';
-    await typeWords(A, 'confirm-word', wrong);
-    await A.click('#confirm-btn');
-    await A.locator('#confirm-error').waitFor({ state: 'visible' });
-    const locked = await A.evaluate(() => ({ connected: window.filefinch.app.isConnected(), link: !!window.filefinch.engine.link }));
-    const lockedB = await B.evaluate(() => ({ connected: window.filefinch.app.isConnected(), link: !!window.filefinch.engine.link }));
-    check('wrong confirmation words are rejected and no transfer is possible', !locked.connected && !locked.link && !lockedB.link, (await A.textContent('#confirm-error-text')).trim());
-
-    // The right words, typed as four letter prefixes, connect both sides.
-    await typeWords(A, 'confirm-word', confirm.map((w) => w.slice(0, 4)));
-    await A.click('#confirm-btn');
+    await watchConfirm(B);
     // A has a file waiting, so it shows the Send tab with the file going out.
-    await A.locator('#view-send').waitFor({ state: 'visible', timeout: 15000 });
-    await B.locator('#connect-status').waitFor({ state: 'visible', timeout: 15000 });
-    const paired = await A.$eval('#paired-note', (n) => !n.hidden);
-    check('the right words pair the devices, and the PC moves to the Send tab', paired && (await B.isVisible('#paired-note')) && (await A.evaluate(() => window.filefinch.app.isConnected())));
+    await A.locator('#view-send').waitFor({ state: 'visible', timeout: 60000 });
+    await B.locator('#connect-status').waitFor({ state: 'visible', timeout: 30000 });
+    const handshakeMs = Date.now() - t0;
+    sawConfirm = (await A.evaluate(() => window.__confirmSeen)) || (await B.evaluate(() => window.__confirmSeen));
+    const both = (await A.evaluate(() => window.filefinch.app.isConnected())) && (await B.evaluate(() => window.filefinch.app.isConnected()));
+    check('B joined with the QR link alone: both are connected with nothing typed or confirmed', both && !sawConfirm, `${handshakeMs} ms from code to connected`);
+    check('there is no confirmation screen in the app any more', (await A.locator('[id^="connect-confirm"], #confirm-inputs, #confirm-btn').count()) === 0);
+    const named = (await A.textContent('#peer-title')).trim();
+    const nameB = await B.evaluate(() => window.filefinch.settings.name);
+    const pairedNote = await A.$eval('#paired-note', (n) => !n.hidden);
+    check('the device that showed the code names the device that joined', named.includes(nameB) && pairedNote, named);
     check('the file picked first goes from the PC to the phone by itself, hash verified', await receiveAndCheck(B, 'words-a-to-b.bin', first.hash));
 
-    // 3. Known devices: both remember each other with the same secret.
+    // 2. Known devices: both remember each other with the same secret.
     const knownA = await A.evaluate(() => window.filefinch.settings.known);
     const knownB = await B.evaluate(() => window.filefinch.settings.known);
     const idA = await A.evaluate(() => window.filefinch.settings.deviceId);
@@ -187,18 +183,10 @@ async function main() {
     await A.click('#known-list .ff-known-btn');
     await A.locator('#connect-known').waitFor({ state: 'visible', timeout: 45000 });
     await B.click('#known-list .ff-known-btn');
-    // The device with the smaller id shows the offer; the other shows the confirmation words.
-    const [shower, typer] = idA < idB ? [B, A] : [A, B];
-    await shower.locator('#connect-confirm-show').waitFor({ state: 'visible', timeout: 60000 });
-    await typer.locator('#connect-confirm-type').waitFor({ state: 'visible', timeout: 30000 });
-    const again = await words(shower, '#confirm-words');
-    check('known devices meet again with no pairing words to type', again.length === 6, `${Date.now() - t0} ms`);
-    await typeWords(typer, 'confirm-word', again);
-    await typer.click('#confirm-btn');
-    await A.locator('#connect-status').waitFor({ state: 'visible', timeout: 15000 });
-    await B.locator('#connect-status').waitFor({ state: 'visible', timeout: 15000 });
+    await A.locator('#connect-status').waitFor({ state: 'visible', timeout: 60000 });
+    await B.locator('#connect-status').waitFor({ state: 'visible', timeout: 30000 });
     const keyAfter = await A.evaluate(() => window.filefinch.settings.known[0].key);
-    check('only the confirmation words were needed, and the secret is unchanged', keyAfter === knownA[0].key);
+    check('known devices connect again with no words at all, and the secret is unchanged', keyAfter === knownA[0].key && !(await A.evaluate(() => window.__confirmSeen)), `${Date.now() - t0} ms`);
     const note = 'https://example.com/boarding-pass';
     await B.click('[data-go="send"]');
     await B.fill('#clip-input', note);
@@ -207,11 +195,26 @@ async function main() {
     await B.waitForFunction(() => document.querySelector('#clips-out li')?.dataset.state === 'delivered', null, { timeout: 30000 });
     check('a link goes from the phone to the PC as text', true);
 
-    // 4. The reverse: the phone shows a code and the PC types it.
+    // The connection drops: both known devices meet again by themselves.
+    t0 = Date.now();
+    const before = await A.evaluate(() => window.filefinch.connection());
+    await A.evaluate(() => window.filefinch.connection().lost());
+    await A.waitForFunction(() => window.filefinch.app.isConnected(), null, { timeout: 90000, polling: 250 });
+    await B.waitForFunction(() => window.filefinch.app.isConnected(), null, { timeout: 30000, polling: 250 });
+    check('after a dropped connection both known devices reconnect by themselves', before !== null, `${Date.now() - t0} ms`);
+    const note2 = 'back again';
+    await A.click('[data-go="send"]');
+    await A.fill('#clip-input', note2);
+    await A.click('#clip-send');
+    await B.waitForFunction((t) => [...document.querySelectorAll('#clips-in .ff-clip-text')].some((e) => e.textContent === t), note2, { timeout: 30000 });
+    check('a text goes across on the reconnected link', true);
+
+    // 3. The reverse: the phone shows a code and the PC types it.
     await B.click('[data-go="connect"]');
     await B.click('#disconnect-btn');
     await A.click('[data-go="connect"]');
     await A.locator('#connect-start').waitFor({ state: 'visible', timeout: 15000 });
+    await B.locator('#connect-start').waitFor({ state: 'visible', timeout: 15000 });
     t0 = Date.now();
     await B.click('#code-btn');
     await B.locator('#connect-code').waitFor({ state: 'visible', timeout: 45000 });
@@ -219,38 +222,17 @@ async function main() {
     const typed = phoneWords.map((w, i) => (i === 1 && w.length > 5 ? w.slice(0, 4) + w[5] + w[4] + w.slice(6) : w.slice(0, 4)));
     await typeWords(A, 'join-word', typed);
     if (await A.isVisible('#words-join-btn')) await A.click('#words-join-btn'); // the last full word may have started it
-    await A.locator('#connect-confirm-show').waitFor({ state: 'visible', timeout: 60000 });
-    await B.locator('#connect-confirm-type').waitFor({ state: 'visible', timeout: 30000 });
-    const confirm2 = await words(A, '#confirm-words');
-    check('the PC joined by typing the phone code (prefixes and a typo)', confirm2.length === 6, `${Date.now() - t0} ms`);
-    // The phone pastes the whole phrase into the first box.
-    await B.focus('#confirm-word-0');
-    await B.evaluate((text) => {
-      const dt = new DataTransfer();
-      dt.setData('text/plain', text);
-      document.querySelector('#confirm-word-0').dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true }));
-    }, confirm2.join(' '));
-    // A phone keyboard inserts clipboard text with no paste event, here with a label around it.
-    await B.evaluate(() => { for (let i = 0; i < 6; i++) document.querySelector(`#confirm-word-${i}`).value = ''; });
-    await B.evaluate((text) => {
-      const box = document.querySelector('#confirm-word-0');
-      box.value = text;
-      box.dispatchEvent(new InputEvent('input', { inputType: 'insertFromPaste', data: text, bubbles: true }));
-    }, `Code: ${confirm2.join(' ')}`);
-    const spread = await B.evaluate(() => [...Array(6)].map((_, i) => document.querySelector(`#confirm-word-${i}`).value));
-    check('a phrase inserted by a phone keyboard fills one word per box', spread.join(' ') === confirm2.join(' '), spread.join(' '));
-    await B.click('#confirm-btn');
-    await B.locator('#connect-status').waitFor({ state: 'visible', timeout: 15000 });
-    await A.locator('#connect-status').waitFor({ state: 'visible', timeout: 15000 });
-    check('pasting the confirmation phrase pairs the devices the other way', true);
+    await A.locator('#connect-status').waitFor({ state: 'visible', timeout: 60000 });
+    await B.locator('#connect-status').waitFor({ state: 'visible', timeout: 30000 });
+    check('the PC joined by typing the phone code (prefixes and a typo), with nothing to confirm', !(await A.evaluate(() => window.__confirmSeen)), `${Date.now() - t0} ms`);
     check('a file goes from the phone to the PC, hash verified', await sendAndCheck(B, A, 'words-b-to-a.bin', 1024 * 1024));
 
-    // 5. The code cannot be used twice.
+    // 4. The code cannot be used twice.
     const C = await open(await browser.newContext(opts), 'C');
     await C.goto(base);
     await C.goto(link);
     const reused = await Promise.race([
-      C.locator('#connect-confirm-show').waitFor({ state: 'visible', timeout: 50000 }).then(() => 'joined'),
+      C.locator('#connect-status').waitFor({ state: 'visible', timeout: 50000 }).then(() => 'joined'),
       C.locator('#connect-failed').waitFor({ state: 'visible', timeout: 50000 }).then(() => 'refused'),
     ]).catch(() => 'timeout');
     check('a used code does not let a third device in', reused !== 'joined', reused);

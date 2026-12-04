@@ -2,11 +2,11 @@
 // that arrived on the Received tab with Copy and Open buttons. Texts typed before a device
 // connects wait and go out as soon as one does. Kept in this tab only, never stored.
 
-import { $, button, copyText, el, icon, toast } from './ui.js?v=21ad541339';
-import { t, locale } from './i18n.js?v=21ad541339';
-import { clipLink, clipPreview, makeClip, readClip } from './lib/clip.js?v=21ad541339';
-import { celebrate } from './motion.js?v=21ad541339';
-import { attachMenu } from './contextmenu.js?v=21ad541339';
+import { $, button, copyText, el, icon, toast } from './ui.js?v=812fe91368';
+import { t, locale } from './i18n.js?v=812fe91368';
+import { clipLink, clipPreview, makeClip, readClip } from './lib/clip.js?v=812fe91368';
+import { celebrate } from './motion.js?v=812fe91368';
+import { attachMenu } from './contextmenu.js?v=812fe91368';
 
 const MAX_KEPT = 50;
 const outgoing = []; // { id, text, state: 'waiting' | 'sent' | 'delivered', card }

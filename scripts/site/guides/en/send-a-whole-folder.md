@@ -12,8 +12,8 @@ howto: How to send a whole folder with filefinch
 steps:
   - name: Connect the two devices
     text: Open filefinch on both devices. Tap Show pairing code on one, then type the 6 words or scan the QR code on the other. If a network blocks the public relays, Options has Connect with no relays (advanced), where you scan a QR code each way or paste the codes.
-  - name: Confirm the 6 words
-    text: The receiving device shows 6 new confirmation words. Type them on the sending device before sending anything. In the no relay mode, check that both screens show the same 12 digit fingerprint instead.
+  - name: Check who connected
+    text: Both devices connect as soon as the words are scanned or typed, and each screen names the other device. If it is not the one you expected, tap Disconnect and make a new code.
   - name: Choose the folder on the sender
     text: Select the folder you want to send. filefinch reads every file inside it along with its relative path.
   - name: Pick where it lands on the receiver
@@ -65,7 +65,7 @@ There is no account and no server of ours to sign in to. By default, you connect
 
 1. Open [filefinch](app:) on the device that has the folder and tap Show pairing code. The screen shows 6 words and a QR code side by side.
 2. On the receiving device, type the 6 words in the "Have a pairing code?" box, or scan the QR code with the camera. The QR code holds the same words.
-3. The receiving device then shows 6 new confirmation words. Type them on the first device. When they match, you are connected directly, and no file moves before that.
+3. That is it: the two devices connect directly, and each screen names the other one. There is nothing else to type or confirm.
 4. Choose the folder and start sending.
 
 The words come from the BIP39 English list, so the first four letters of each word are enough and a single typo is fixed. The code works once and expires after 10 minutes. To set up the connection, the 6 word handshake travels encrypted through public relays that cannot read it (public MQTT brokers run by third parties, not by filefinch), and both devices leave them as soon as they are connected. The folder itself never touches those relays: your files go device to device.

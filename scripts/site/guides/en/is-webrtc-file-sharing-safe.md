@@ -2,7 +2,7 @@
 slug: is-webrtc-file-sharing-safe
 lang: en
 title: Security: what a filefinch transfer protects | filefinch
-description: How a filefinch transfer is protected: DTLS, confirmation words, fingerprints, relays and an optional passphrase, plus what a browser app cannot do.
+description: How a filefinch transfer is protected: DTLS, a single use pairing code, fingerprints, relays and an optional passphrase, plus what a browser app cannot do.
 h1: What a filefinch transfer protects, and what it does not
 topic: Security
 art: fingerprint-match
@@ -14,8 +14,8 @@ steps:
     text: Tap Show pairing code on one device, then type the 6 words or scan the QR code on the other. Show the words only to your own device or the one person receiving the files.
   - name: Or connect with no relays
     text: If you prefer that no relay carries the handshake, open Options and choose Connect with no relays (advanced). Each device shows a QR code and a Copy code button, and you scan the QR code each way or copy and paste the codes by hand.
-  - name: Confirm the words or compare the fingerprint
-    text: After a 6 word pairing, type the 6 confirmation words shown on the device that joined into the device that showed the code. In the no relay mode, check that both screens show the same 12 digit fingerprint. If anything differs, disconnect and start over.
+  - name: Check who connected
+    text: The device that showed the code is connected as soon as the other one scans or types the words, and its screen names the device that joined. If it is not the one you expected, tap Disconnect and make a new code. For extra care, compare the 12 digit fingerprint under Connection fingerprint on both screens.
   - name: Add a passphrase for sensitive files
     text: Agree on a passphrase in person or by phone, and have both people type it in filefinch before sending. Let the transfer finish so every file passes its SHA-256 check.
   - name: Close the session when done
@@ -30,7 +30,7 @@ faq:
   - q: Does WebRTC leak my IP address?
     a: To build a direct connection, each device has to learn the other device's network address, and the STUN server sees your public IP. That is how peer to peer works. Share pairing codes only with people you would give your address to.
   - q: What does the connection fingerprint protect against?
-    a: It protects against someone swapping the connection details during the handshake, whether that handshake went through the relays or was carried by hand as QR codes in the no relay mode. In the no relay mode you compare the 12 digit code on both screens. After a 6 word pairing, the 6 confirmation words are built from the same certificate fingerprints plus a session nonce, so typing them checks the same thing and also proves the device that joined is yours. If they match, the two browsers are talking directly to each other.
+    a: It protects against someone swapping the connection details during the handshake, whether that handshake went through the relays or was carried by hand as QR codes in the no relay mode. Both screens show the same 12 digit code under Connection fingerprint, and you can compare them if you want to be sure. After a 6 word pairing the handshake is already sealed with a key derived from the words, so nobody without the words can swap anything. If the codes match, the two browsers are talking directly to each other.
   - q: Is filefinch safe on a computer with malware?
     a: No browser app can fully protect you if one of the devices is compromised. Malware on either end can read files before they are encrypted or after they are decrypted. Keep both devices updated and trusted.
 related: [transfer-files-from-phone-to-pc-without-cable, send-a-whole-folder]
@@ -71,7 +71,8 @@ Six words is far shorter than a password you would use for an account, so it is 
 - **It works once.** A pairing code is used for a single connection and is then done.
 - **It expires after 10 minutes.** Anyone hoping to guess it has a small window, and the code is useless afterwards.
 - **It only protects the handshake.** Files and messages never pass through the relays, and the DTLS keys that encrypt the transfer are generated inside the two browsers.
-- **The confirmation words catch a stolen code.** If someone saw the words over your shoulder and joined with them, the confirmation words appear on their screen, not on yours. Each device has its own certificate, so your own device would show different words or none at all. No file moves until the right words are typed, and three wrong tries close the connection.
+- **Only the words open the handshake.** The handshake is sealed with a key derived from the words, so the relays and anyone else without them can neither read it nor answer it. The first device that uses the words is connected right away, with nothing else to confirm, and the code is then spent.
+- **You see who joined.** The device that showed the code names the device that connected. If someone saw the words over your shoulder and got in first, it is not your device's name: tap Disconnect and make a new code.
 
 None of this makes the 6 word mode perfect. Someone who sees your screen could read the words, and the relays do learn some metadata. Treat the words as private: show them only to your own device or the person you are sending to. If you would rather no third party carry the handshake at all, Connect with no relays (advanced) is always available under Options.
 
@@ -93,11 +94,11 @@ Encryption only helps if you are encrypting to the right device. The weak spot i
 
 filefinch adds a check for this. Each session description contains a DTLS certificate fingerprint, and filefinch derives a 12 digit code from both of them. In the no relay mode, both devices display that code after connecting, and you compare it on both screens.
 
-After a 6 word pairing, filefinch goes one step further. It hashes both certificate fingerprints and a session nonce with SHA-256 and turns the result into 6 confirmation words. The device that joined shows them, and you type them on the device that showed the pairing code. A device that joined with a code someone saw over your shoulder has its own certificate, so it gets different words. Three wrong tries close the connection, and the 12 digit code is still there under "Details: connection fingerprint" if you want it.
+After a 6 word pairing, the connection details themselves travel sealed with a key derived from the words, so swapping them would take the words. That is why the device that scans or types the code is connected right away, with no second set of words to read back. The 12 digit code is still there on both screens under Connection fingerprint if you want to compare it.
 
-> If the confirmation words match, or the two screens show the same fingerprint, nobody swapped the connection details on the way. If they differ, disconnect and start again with a fresh pairing code.
+> If the two screens show the same fingerprint, nobody swapped the connection details on the way. If they differ, disconnect and start again with a fresh pairing code.
 
-Typing the words or comparing the code takes a few seconds when both devices are in front of you. For a remote friend, read them to each other on a phone call. This is the single most useful habit for sensitive transfers.
+Comparing the code takes a few seconds when both devices are in front of you. For a remote friend, read it to each other on a phone call. It is a good habit for sensitive transfers.
 
 ## Network addresses, STUN and TURN
 
@@ -148,7 +149,7 @@ If the receiver cannot be online at the same time, if you need to hide your IP a
 ## A short safety checklist
 
 1. Show the QR code and the 6 words privately, and use each code only once.
-2. Type the confirmation words after a 6 word pairing, or compare the fingerprint on both screens in the no relay mode.
+2. Check that the device named on screen is the one you expected, and compare the fingerprint on both screens for sensitive transfers.
 3. Use a passphrase for anything sensitive, shared by voice.
 4. Choose Connect with no relays (advanced) under Options if you want no relay involved in the handshake.
 5. Keep browsers and operating systems updated, and clear the local library on shared devices.

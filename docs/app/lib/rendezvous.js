@@ -6,8 +6,8 @@
 // nonce and a timestamp, so relays only ever see a random topic and ciphertext, and replayed,
 // stale or altered messages are rejected.
 
-import { fromBase64Url, fromUtf8, randomBytes, randomId, toBase64Url, utf8 } from './bytes.js?v=21ad541339';
-import { phraseOf } from './words.js?v=21ad541339';
+import { fromBase64Url, fromUtf8, randomBytes, randomId, toBase64Url, utf8 } from './bytes.js?v=812fe91368';
+import { phraseOf } from './words.js?v=812fe91368';
 
 export const RENDEZVOUS_ITERATIONS = 100000;
 export const MAX_AGE_MS = 11 * 60 * 1000;
@@ -32,7 +32,7 @@ export async function deriveRendezvous(words, iterations = RENDEZVOUS_ITERATIONS
 
 /**
  * { topic, key } for two known devices: from the 32 byte secret they agreed on when they were
- * first paired (sent over the confirmed channel), so they meet again with no words to type.
+ * first paired (sent in the hello over the encrypted channel), so they meet again with no words to type.
  * HKDF straight from the secret: it is already random, so no slow PBKDF2 step is needed.
  */
 export async function deriveKnownRendezvous(secret) {

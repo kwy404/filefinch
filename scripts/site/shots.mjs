@@ -121,7 +121,7 @@ async function main() {
   });
 
   try {
-    // 1. The pairing screen (QR code and six words), then the confirmation words on the phone.
+    // 1. The pairing screen (QR code and six words). The phone opens the QR link and is connected.
     let paired = false;
     try {
       await pageA.click('#code-btn');
@@ -129,17 +129,8 @@ async function main() {
       await pageA.waitForTimeout(900);
       await snap(pageA, 'connect', WINDOW);
       const link = await pageA.getAttribute('#code-qr', 'data-link');
-      await pageB.setViewportSize(PHONE);
       await pageB.goto(link);
-      await pageB.locator('#connect-confirm-show').waitFor({ state: 'visible', timeout: 60000 });
-      await pageA.locator('#connect-confirm-type').waitFor({ state: 'visible', timeout: 30000 });
-      await pageB.waitForTimeout(900);
-      await snap(pageB, 'confirm', PHONE);
-      await pageB.setViewportSize(WINDOW);
-      const confirm = await pageB.$eval('#confirm-words', (el) => (el.dataset.words || '').split(' ').filter(Boolean));
-      for (let i = 0; i < 6; i++) await pageA.fill(`#confirm-word-${i}`, confirm[i]);
-      await pageA.click('#confirm-btn');
-      await pageA.locator('#connect-status').waitFor({ state: 'visible', timeout: 20000 });
+      await pageA.locator('#connect-status').waitFor({ state: 'visible', timeout: 60000 });
       await pageB.locator('#connect-status').waitFor({ state: 'visible', timeout: 20000 });
       paired = true;
     } catch (err) {

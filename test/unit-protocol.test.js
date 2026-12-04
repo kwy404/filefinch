@@ -51,6 +51,7 @@ describe('control messages', () => {
   it('round trips every message the app sends', () => {
     const samples = [
       { t: 'hello', name: 'Laptop', device: 'dev1', v: 1, check: 'abc' },
+      { t: 'hello', name: 'Phone', device: 'dev2', v: 2, key: 'k'.repeat(43) },
       offer,
       { t: 'accept', id: 'x', keys: [1, 2], offsets: { 1: 65536 } },
       { t: 'decline', id: 'x', reason: 'no' },
@@ -71,8 +72,6 @@ describe('control messages', () => {
       { t: 'sync-delete', sync: 's1', paths: ['old.txt'] },
       { t: 'sync-done', sync: 's1', base: {} },
       { t: 'sync-cancel', sync: 's1' },
-      { t: 'pair', ok: true },
-      { t: 'pair', ok: true, key: 'k'.repeat(43) },
       { t: 'clip', id: 'c1', text: 'https://example.com/a?b=1' },
       { t: 'clip', id: 'c2', sealed: 'AAAA' },
       { t: 'clip-ok', id: 'c1' },
@@ -105,8 +104,10 @@ describe('control messages', () => {
       JSON.stringify({ t: 'hello', name: 'x'.repeat(200), device: 'd', v: 1 }),
       JSON.stringify({ t: 'sync-plan', sync: 's', plan: { push: [{ path: 1 }], pull: [], deleteLocal: [], deleteRemote: [] } }),
       JSON.stringify({ t: 'sync-plan', sync: 's', plan: { push: [], pull: [], deleteLocal: 'all' } }),
-      JSON.stringify({ t: 'pair', ok: true, key: 'short' }),
-      JSON.stringify({ t: 'pair', ok: true, key: 'k'.repeat(42) + '!' }),
+      JSON.stringify({ t: 'hello', name: 'x', device: 'dev1', v: 2, key: 'short' }),
+      JSON.stringify({ t: 'hello', name: 'x', device: 'dev1', v: 2, key: 'k'.repeat(42) + '!' }),
+      // Pairing needs no confirmation step any more, so there is no message for one.
+      JSON.stringify({ t: 'pair', ok: true }),
       JSON.stringify({ t: 'clip', id: 'c', text: 'a', sealed: 'b' }),
       JSON.stringify({ t: 'clip', id: 'c' }),
       JSON.stringify({ t: 'clip', id: 'c', text: 5 }),

@@ -1,8 +1,8 @@
 // Small DOM helpers shared by the app modules. Text from the other device is always set with
 // textContent, never as HTML.
 
-import { formatBytes, formatDuration, formatSpeed } from './lib/format.js?v=21ad541339';
-import { locale, t } from './i18n.js?v=21ad541339';
+import { formatBytes, formatDuration, formatSpeed } from './lib/format.js?v=812fe91368';
+import { locale, t } from './i18n.js?v=812fe91368';
 
 export const $ = (sel, root = document) => root.querySelector(sel);
 export const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];

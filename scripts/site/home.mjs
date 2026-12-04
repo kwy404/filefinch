@@ -15,7 +15,7 @@ import { card } from './guides.mjs';
 
 const FEATURE_ICONS = ['key', 'clipboard', 'monitor', 'qr-code', 'folder', 'rotate-ccw', 'refresh', 'shield', 'fingerprint', 'lock', 'eye', 'library', 'download', 'route'];
 const SHOW = [['transfer', 'gauge'], ['resume', 'rotate-ccw'], ['sync', 'folder'], ['library', 'eye']];
-const SHOT_SIZE = { connect: [2200, 1400], transfer: [2200, 1400], sync: [2200, 1400], library: [2200, 1400], resume: [780, 1688], confirm: [780, 1688] };
+const SHOT_SIZE = { connect: [2200, 1400], transfer: [2200, 1400], sync: [2200, 1400], library: [2200, 1400], resume: [780, 1688] };
 const SCENE_ART = [['phone', 'desktop'], ['laptop', 'desktop'], ['phone', 'phone']];
 const SCENE_IDS = ['phone-pc', 'pc-pc', 'android-iphone'];
 const GAUGE_VALUES = [0, 0, 600000, 2048];

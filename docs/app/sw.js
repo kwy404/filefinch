@@ -2,8 +2,8 @@
 // streamed downloads, so a large file goes to disk as it arrives instead of filling memory.
 
 // precache:start
-const CACHE_VERSION = 'b5f4ba45a5c3';
-const ASSET_VERSION = '21ad541339';
+const CACHE_VERSION = '16eda62d2627';
+const ASSET_VERSION = '812fe91368';
 const PRECACHE = [
   './',
   '../assets/seasons/carnival/finn-dark.svg',

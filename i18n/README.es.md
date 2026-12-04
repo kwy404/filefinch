@@ -28,14 +28,14 @@ filefinch es una app gratuita y de código abierto para transferir archivos punt
 
 1. Abre [la app](https://kwy404.github.io/filefinch/app/) en el primer dispositivo y pulsa **Show pairing code**, o simplemente suelta los archivos que quieres enviar: el código aparece al instante.
 2. En el segundo dispositivo, escribe las seis palabras (bastan las primeras cuatro letras de cada una) o escanea el código QR.
-3. Una pantalla muestra seis palabras de confirmación. Escríbelas en el otro dispositivo. Cuando coincidan, los archivos se envían.
+3. Listo: los dos dispositivos quedan conectados y los archivos se envían. No hay nada más que escribir ni confirmar.
 
-Los dispositivos que ya vinculaste se recuerdan: la próxima vez eliges el dispositivo y solo escribes las palabras de confirmación.
+Los dispositivos que ya vinculaste se recuerdan: la próxima vez se tocan uno al otro en la lista de dispositivos y se conectan, sin palabras. Si se corta la conexión, un dispositivo recordado se vuelve a conectar solo.
 
 ## Características
 
 - **Vinculación con seis palabras o código QR.** El código sirve una sola vez y caduca en 10 minutos.
-- **Palabras de confirmación.** Un dispositivo que solo vio tu código no puede acertarlas, así que ningún archivo llega a un desconocido.
+- **Tu código es la llave.** El saludo va sellado con una clave derivada de las seis palabras, así que solo un dispositivo que las tiene puede conectarse. La pantalla muestra el nombre del dispositivo que se unió.
 - **Dispositivos conocidos.** Reconéctate a un dispositivo ya vinculado sin palabras nuevas. Olvídalo cuando quieras.
 - **Textos y enlaces.** Envía una nota o un enlace entre tus dispositivos, como un portapapeles compartido.
 - **Cualquier tamaño y carpetas completas.** Los archivos viajan en bloques de 64 KiB directo al disco, las carpetas conservan su estructura y cada archivo se verifica con SHA-256.

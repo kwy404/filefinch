@@ -17,8 +17,6 @@ steps:
     text: Open filefinch on the phone, then scan the QR code with the camera or type the 6 words in the Have a pairing code? box. The QR code holds the same words.
   - name: Or connect with no relays
     text: If the network blocks the public relays, open Options and choose Connect with no relays (advanced). Each device shows a QR code and a Copy code button, so scan the QR code each way or copy and paste the codes.
-  - name: Type the confirmation words on the computer
-    text: The phone shows 6 new confirmation words. Type them on the computer. If they match, the two devices are talking directly to each other. In the no relay mode, compare the 12 digit fingerprint on both screens instead.
   - name: Pick photos, videos or files on the phone
     text: Choose what to send. Files go across byte for byte, and you can preview them on the computer before saving.
 faq:
@@ -55,9 +53,8 @@ That is it. No cable, no Bluetooth pairing, no cloud account, and no sign up.
 
 1. On the computer, open [filefinch](app:) and tap Show pairing code. The screen shows 6 words and a QR code side by side.
 2. On the phone, open filefinch and scan the QR code with the camera, or type the 6 words in the "Have a pairing code?" box. The QR code holds the same words, so either route works.
-3. Wait a moment while the two browsers find each other and connect. The code works once and expires after 10 minutes.
-4. The phone shows 6 new confirmation words. Type them on the computer. They prove the phone is really yours, and no file moves until they match.
-5. On the phone, pick the photos, videos or files you want to send. They appear on the computer as they arrive.
+3. Wait a moment while the two browsers find each other and connect. There is nothing else to type or confirm: the computer names the phone that joined. The code works once and expires after 10 minutes.
+4. On the phone, pick the photos, videos or files you want to send. They appear on the computer as they arrive.
 
 Typing on a small keyboard is easier than it sounds. The words come from the BIP39 English list, so the first four letters of each word are enough, autocomplete suggests the rest, and a single typo is corrected. You can also paste the whole phrase into any box.
 
@@ -81,7 +78,7 @@ Before that path exists, the two browsers need a short introduction. With the 6 
 
 Either way, the two browsers then open a data channel between them. There is no server of ours in the middle, nothing is uploaded, and your files go device to device.
 
-The data channel is encrypted with DTLS, and the keys are created inside the two browsers for that one connection. Matching confirmation words, or in the no relay mode a matching 12 digit fingerprint on both screens, confirm that nobody slipped into the middle while the devices were being introduced. For a deeper look, read the [security guide](guide:is-webrtc-file-sharing-safe).
+The data channel is encrypted with DTLS, and the keys are created inside the two browsers for that one connection. The handshake is sealed with a key derived from the 6 words, so nobody without them can slip into the middle while the devices are being introduced, and a matching 12 digit fingerprint on both screens shows it. For a deeper look, read the [security guide](guide:is-webrtc-file-sharing-safe).
 
 ## Same Wi-Fi or not
 

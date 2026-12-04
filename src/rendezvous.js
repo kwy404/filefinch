@@ -31,7 +31,7 @@ export async function deriveRendezvous(words, iterations = RENDEZVOUS_ITERATIONS
 
 /**
  * { topic, key } for two known devices: from the 32 byte secret they agreed on when they were
- * first paired (sent over the confirmed channel), so they meet again with no words to type.
+ * first paired (sent in the hello over the encrypted channel), so they meet again with no words to type.
  * HKDF straight from the secret: it is already random, so no slow PBKDF2 step is needed.
  */
 export async function deriveKnownRendezvous(secret) {

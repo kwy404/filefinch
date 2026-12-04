@@ -15,8 +15,6 @@ steps:
     text: No computador, abra o filefinch no Chrome, Edge, Firefox ou Safari e toque em Mostrar código de pareamento. Aparecem um QR code e 6 palavras.
   - name: Escaneie com o celular
     text: Aponte a câmera do celular para o QR code, ou digite as 6 palavras no filefinch do celular. Não precisa instalar nenhum app.
-  - name: Digite as palavras de confirmação no PC
-    text: Com os dois conectados, o celular mostra 6 novas palavras de confirmação. Digite essas palavras no PC. No modo sem relays, veja se a impressão digital da conexão, de 12 dígitos, é igual nas duas telas.
   - name: Escolha as fotos e envie
     text: No celular, selecione fotos, vídeos ou documentos e envie. No PC, confira a prévia e salve onde quiser.
   - name: Sem internet, conecte sem relays
@@ -45,7 +43,7 @@ O filefinch conecta os dois aparelhos diretamente, de navegador para navegador, 
 1. No PC, abra o [filefinch](app:) e toque em Mostrar código de pareamento. Aparecem na tela um QR code e 6 palavras.
 2. No celular, aponte a câmera para o QR code e abra o filefinch. O QR code carrega as mesmas 6 palavras.
 3. Se a câmera não ajudar, abra o filefinch no celular e digite as 6 palavras na caixa Tem um código de pareamento. As 4 primeiras letras de cada palavra bastam, e o preenchimento automático sugere as palavras.
-4. Conectado! O celular mostra 6 novas palavras de confirmação. Digite essas palavras no PC. Elas provam que o celular é mesmo seu, e nenhum arquivo se move até elas conferirem.
+4. Conectado! Não há mais nada para digitar nem confirmar: o PC mostra o nome do celular que entrou.
 5. No celular, escolha os arquivos e envie.
 
 O código vale para uma conexão só e expira em 10 minutos. Durante o pareamento, o handshake de 6 palavras viaja criptografado por relays públicos que não conseguem lê-lo. Assim que a conexão abre, os dois saem dos relays e seus arquivos vão de aparelho para aparelho.
@@ -97,7 +95,7 @@ Funciona, com duas condições. O filefinch é um app web instalável (PWA) que,
 
 ## É seguro?
 
-A conexão WebRTC é sempre criptografada com DTLS. No pareamento por palavras, as 6 palavras de confirmação provam que o aparelho que entrou é seu, e não de alguém que viu o código. No modo sem relays, a impressão digital de 12 dígitos igual nas duas telas mostra que ninguém trocou os dados de conexão no meio do caminho. Para arquivos sensíveis, você pode ativar uma senha extra que os dois lados digitam, e cada pedaço do arquivo é lacrado de novo com AES-GCM.
+A conexão WebRTC é sempre criptografada com DTLS. No pareamento por palavras, o aperto de mão vai lacrado com uma chave derivada das 6 palavras, então só quem tem as palavras consegue entrar, e o PC mostra o nome do aparelho que entrou. No modo sem relays, a impressão digital de 12 dígitos igual nas duas telas mostra que ninguém trocou os dados de conexão no meio do caminho. Para arquivos sensíveis, você pode ativar uma senha extra que os dois lados digitam, e cada pedaço do arquivo é lacrado de novo com AES-GCM.
 
 Nenhum servidor nosso entra na história, o filefinch não pede cadastro e não usa rastreamento. No pareamento por palavras, os relays públicos que levam o handshake são de terceiros, mas só veem nomes aleatórios e texto cifrado, nunca seus arquivos. Só lembre que os dados de conexão contêm os endereços de rede do aparelho, então mostre o QR code e as 6 palavras apenas para o seu outro aparelho ou para quem vai receber.
 

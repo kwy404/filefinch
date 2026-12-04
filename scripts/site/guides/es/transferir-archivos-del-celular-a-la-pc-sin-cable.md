@@ -17,8 +17,6 @@ steps:
     text: Abre filefinch en el celular, luego escanea el QR code con la cámara o escribe las 6 palabras en el cuadro ¿Tienes un código de emparejamiento? El QR code lleva las mismas palabras.
   - name: O conecta sin relays
     text: Si la red bloquea los relays públicos, abre Opciones y elige Conectar sin relays (avanzado). Cada dispositivo muestra un QR code y un botón Copiar código, así que escanea el QR code en cada sentido o copia y pega los códigos.
-  - name: Escribe las palabras de confirmación en la computadora
-    text: El celular muestra 6 palabras nuevas de confirmación. Escríbelas en la computadora. Si coinciden, los dos dispositivos se están comunicando directamente. En el modo sin relays, compara en cambio la huella de 12 dígitos en las dos pantallas.
   - name: Elige fotos, videos o archivos en el celular
     text: Escoge qué enviar. Los archivos pasan byte por byte y puedes verlos en la computadora antes de guardarlos.
 faq:
@@ -55,9 +53,8 @@ Eso es todo. Sin cable, sin emparejar por Bluetooth, sin cuenta en la nube y sin
 
 1. En la computadora, abre [filefinch](app:) y toca Mostrar código de emparejamiento. La pantalla muestra lado a lado 6 palabras y un QR code.
 2. En el celular, abre filefinch y escanea el QR code con la cámara, o escribe las 6 palabras en el cuadro "¿Tienes un código de emparejamiento?". El QR code lleva las mismas palabras, así que sirve cualquiera de las dos rutas.
-3. Espera un momento mientras los dos navegadores se encuentran y se conectan. El código funciona una sola vez y caduca a los 10 minutos.
-4. El celular muestra 6 palabras nuevas de confirmación. Escríbelas en la computadora. Demuestran que el celular de verdad es tuyo, y no se mueve ningún archivo hasta que coincidan.
-5. En el celular, elige las fotos, los videos o los archivos que quieres enviar. Aparecen en la computadora a medida que llegan.
+3. Espera un momento mientras los dos navegadores se encuentran y se conectan. No hay nada más que escribir ni confirmar: la computadora muestra el nombre del celular que se unió. El código funciona una sola vez y caduca a los 10 minutos.
+4. En el celular, elige las fotos, los videos o los archivos que quieres enviar. Aparecen en la computadora a medida que llegan.
 
 Escribir en un teclado pequeño es más fácil de lo que parece. Las palabras salen de la lista BIP39 en inglés, así que bastan las primeras cuatro letras de cada una, el autocompletado sugiere el resto y un solo error de tecleo se corrige. También puedes pegar la frase completa en cualquier cuadro.
 
@@ -81,7 +78,7 @@ Antes de que exista ese camino, los dos navegadores necesitan una breve presenta
 
 De cualquier modo, los dos navegadores abren después un canal de datos entre ellos. No hay ningún servidor nuestro en el medio, no se sube nada y tus archivos van de dispositivo a dispositivo.
 
-El canal de datos se cifra con DTLS, y las claves se crean dentro de los dos navegadores para esa única conexión. Las palabras de confirmación que coinciden, o en el modo sin relays una huella de 12 dígitos igual en las dos pantallas, confirman que nadie se coló en el medio mientras se presentaban los dispositivos. Para verlo con más detalle, consulta la guía de seguridad de filefinch.
+El canal de datos se cifra con DTLS, y las claves se crean dentro de los dos navegadores para esa única conexión. El saludo viaja sellado con una clave derivada de las 6 palabras, así que nadie sin ellas puede colarse en el medio mientras se presentan los dispositivos, y una huella de 12 dígitos igual en las dos pantallas lo demuestra. Para verlo con más detalle, consulta la guía de seguridad de filefinch.
 
 ## Mismo Wi-Fi o no
 

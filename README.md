@@ -28,15 +28,15 @@ filefinch is a free, open source peer to peer file transfer app that runs in the
 
 1. Open [the app](https://kwy404.github.io/filefinch/app/) on the first device and press **Show pairing code**, or simply drop the files you want to send: the code appears right away.
 2. On the second device, type the six words (the first four letters of each are enough) or scan the QR code.
-3. One screen shows six confirmation words. Type them on the other device. Once they match, the files go across.
+3. That is it: the two devices are connected and the files go across. There is nothing else to type or confirm.
 
-Devices you have paired before are remembered, so next time you pick the device and only type the confirmation words.
+Devices you have paired before are remembered, so next time you tap each other under Your devices and they connect, with no words at all. If the connection drops, a remembered device reconnects by itself.
 
 ## Features
 
 - **Pair with six words or a QR code.** The code works once and expires in 10 minutes.
-- **Confirmation words.** A device that only saw your code cannot match them, so no file goes to a stranger.
-- **Known devices.** Reconnect to a device you paired before without new pairing words. Forget it at any time.
+- **Your code is the key.** The handshake is sealed with a key derived from the six words, so only a device that has them can connect. The screen names the device that joined.
+- **Known devices.** Reconnect to a device you paired before by tapping each other, with no words, or by itself after a drop. Forget it at any time.
 - **Text and links.** Send a note or a link between your devices, like a shared clipboard.
 - **Any size, whole folders.** Files stream in 64 KiB chunks straight to disk, folders keep their tree, and every file is checked with SHA-256.
 - **Resume.** If the connection drops, the transfer continues from the last confirmed chunk.

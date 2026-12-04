@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://cdn.jsdelivr.net; img-src 'self' blob: data:; media-src 'self' blob:; frame-src 'self' blob:; worker-src 'self'; connect-src 'self' https://cdn.jsdelivr.net wss://broker.emqx.io:8084 wss://test.mosquitto.org:8081 wss://broker.hivemq.com:8884 wss://broker-cn.emqx.io:8084; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<script src="theme.js?v=21ad541339"></script>
-<script src="../assets/site/seasons.js?v=21ad541339"></script>
+<script src="theme.js?v=812fe91368"></script>
+<script src="../assets/site/seasons.js?v=812fe91368"></script>
 <title>filefinch app: send files and folders between your devices</title>
 <meta name="description" content="The filefinch app: pair two of your devices with a QR code or 6 words and send files and whole folders straight between them, peer to peer, with no server and no account.">
 <link rel="canonical" href="https://kwy404.github.io/filefinch/app/">
@@ -21,8 +21,8 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@0.2.0/dist/monsoon.min.css">
-<link rel="stylesheet" href="app.css?v=21ad541339">
-<script type="module" src="main.js?v=21ad541339"></script>
+<link rel="stylesheet" href="app.css?v=812fe91368">
+<script type="module" src="main.js?v=812fe91368"></script>
 </head>
 <body class="antialiased">
 <svg class="sprite" aria-hidden="true" focusable="false">
@@ -113,7 +113,7 @@
       <section id="known-box" class="ff-known" aria-labelledby="known-title" hidden>
         <div class="ff-known-head">
           <h2 class="ff-h3" id="known-title" data-i18n="known.title">Your devices</h2>
-          <p class="text-sm text-muted-foreground" data-i18n="known.text">Tap a device here, then tap this one on that device. You only type the 6 confirmation words.</p>
+          <p class="text-sm text-muted-foreground" data-i18n="known.text">Tap a device here, and tap this one on that device. They connect with nothing to type.</p>
         </div>
         <ul class="ff-known-list" id="known-list"></ul>
       </section>
@@ -243,36 +243,6 @@
         </article>
       </div>
 
-      <div id="connect-confirm-show" class="ff-stage" hidden>
-        <article class="ff-panel ff-confirm">
-          <span class="ff-confirm-icon" aria-hidden="true"><svg class="ic"><use href="#i-key"/></svg></span>
-          <h2 class="ff-h2" data-i18n="confirm.show.title">Type these 6 words on your other device</h2>
-          <p class="ff-muted" data-i18n="confirm.show.text">They prove the other screen is really yours. No file moves until they match.</p>
-          <ol class="ff-words ff-words-confirm" id="confirm-words"></ol>
-          <p class="ff-waiting"><span class="spinner spinner-sm spinner-primary" aria-hidden="true"></span> <span data-i18n="confirm.show.waiting">Waiting for the words to be typed on the other device...</span></p>
-          <details class="ff-fp-more"><summary data-i18n="confirm.details">Details: connection fingerprint</summary><p class="ff-fp-digits ff-fp-small" id="confirm-fp-show"></p></details>
-          <div class="ff-actions ff-actions-center"><button type="button" class="btn btn-ghost btn-sm" data-action="cancel-connect"><span data-i18n="cancel">Cancel</span></button></div>
-        </article>
-      </div>
-
-      <div id="connect-confirm-type" class="ff-stage" hidden>
-        <article class="ff-panel ff-confirm">
-          <span class="ff-confirm-icon" aria-hidden="true"><svg class="ic"><use href="#i-key"/></svg></span>
-          <h2 class="ff-h2" id="confirm-type-title" data-i18n="confirm.type.title">Type the 6 words shown on your other device</h2>
-          <p class="ff-muted" data-i18n="confirm.type.text">This proves the device that joined is yours, not someone who saw the code. No file moves until the words match.</p>
-          <div id="confirm-inputs"></div>
-          <div class="alert alert-danger" id="confirm-error" role="alert" hidden>
-            <svg class="alert-icon" aria-hidden="true"><use href="#i-alert"/></svg>
-            <div class="alert-content"><p class="alert-description" id="confirm-error-text"></p></div>
-          </div>
-          <div class="ff-actions ff-actions-center">
-            <button type="button" class="btn btn-ghost" data-action="cancel-connect"><span data-i18n="cancel">Cancel</span></button>
-            <button type="button" class="btn btn-primary" id="confirm-btn"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="confirm.type.button">Confirm</span></button>
-          </div>
-          <details class="ff-fp-more"><summary data-i18n="confirm.details">Details: connection fingerprint</summary><p class="ff-fp-digits ff-fp-small" id="confirm-fp-type"></p></details>
-        </article>
-      </div>
-
       <div id="connect-invite" class="ff-stage" hidden>
         <article class="ff-panel ff-share">
           <div class="ff-qr-wrap">
@@ -356,7 +326,7 @@
             </div>
             <span class="badge badge-success badge-dot" id="peer-badge" data-i18n="status.connected">Connected</span>
           </div>
-          <p class="ff-paired" id="paired-note" hidden><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="status.paired">Confirmed: the 6 words matched on both devices.</span></p>
+          <p class="ff-paired" id="paired-note" hidden><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="status.paired">Paired with your code: only a device that had it could join.</span></p>
           <dl class="ff-stats">
             <div><dt data-i18n="status.rtt">Round trip</dt><dd id="stat-rtt">-</dd></div>
             <div><dt data-i18n="status.sent">Sent</dt><dd id="stat-sent">0 B</dd></div>
@@ -368,7 +338,7 @@
           </div>
           <div class="ff-remember" id="remember-box" hidden>
             <label class="label ff-check"><input type="checkbox" class="toggle toggle-sm" role="switch" id="remember" aria-describedby="remember-hint"> <span id="remember-text">Remember this device</span></label>
-            <p class="hint" id="remember-hint" data-i18n="known.remember.hint">Next time, tap each other under Your devices and type only the confirmation words. The secret stays in this browser.</p>
+            <p class="hint" id="remember-hint" data-i18n="known.remember.hint">Next time, tap each other under Your devices and they connect, with no words to type. If the connection drops, it reconnects by itself. The secret stays in this browser.</p>
           </div>
           <details class="ff-disclosure ff-fp" id="fp-box" open>
             <summary class="ff-fp-label" data-i18n="status.fp.label">Connection fingerprint</summary>
@@ -401,7 +371,7 @@
       <details class="ff-disclosure ff-howto">
         <summary data-i18n="connect.how.title">How does this work without a server?</summary>
         <div class="ff-disclosure-body ff-prose">
-          <p data-i18n="connect.how.0">With pairing words, both devices turn the 6 words into a secret topic name and an encryption key. They meet on a few public message relays (MQTT brokers that are not ours) and swap their connection details there, encrypted with that key, so the relays only see random names and ciphertext. Then they connect directly and leave the relays. The 6 confirmation words prove the device that joined is yours.</p>
+          <p data-i18n="connect.how.0">With pairing words, both devices turn the 6 words into a secret topic name and an encryption key. They meet on a few public message relays (MQTT brokers that are not ours) and swap their connection details there, encrypted with that key, so the relays only see random names and ciphertext. Only a device that has the words can read or answer, so the one that scans or types them is connected right away. Then they connect directly and leave the relays.</p>
           <p data-i18n="connect.how.1">With the advanced no relay option, nothing touches any relay: the first QR code holds what the other browser needs to find this one, compressed, and the answer QR code carries the same back. You scan or paste both by hand.</p>
           <p data-i18n="connect.how.2">Public STUN servers only tell each browser its own public address. They never see your files. If both devices sit behind strict firewalls, a direct path may be impossible; then a TURN relay you add in Settings forwards the encrypted packets without being able to read them.</p>
         </div>

@@ -1,33 +1,34 @@
 // filefinch app entry: navigation, theme and language, pairing with six words (through public
-// relays) or with a link (no third party), known devices that meet again with only the
-// confirmation words, the hello handshake (device id, passphrase check), the confirmation
-// words, files dropped before pairing, and the glue between the connection and the engine.
+// relays) or with a link (no third party), known devices that meet again when both tap each
+// other and reconnect by themselves, the hello handshake (device id, version, passphrase check,
+// the secret for next time), files dropped before pairing, and the glue between the connection
+// and the engine.
 
-import { applyI18n, getLang, setLang, t } from './i18n.js?v=21ad541339';
-import { $, $$, bytes, button, copyText, dateTime, el, icon, showDialog, toast } from './ui.js?v=21ad541339';
-import { settings, save, iceConfig } from './settings.js?v=21ad541339';
-import { Connection, signalChannel } from './connection.js?v=21ad541339';
-import { TransferEngine } from './lib/transfer.js?v=21ad541339';
-import { PassphraseLayer, makeKeyCheck, sdpFingerprint, verifyKeyCheck } from './lib/crypto.js?v=21ad541339';
-import { confirmWords, resolvePhrase, wordsFromLink, wordsLink } from './lib/words.js?v=21ad541339';
-import { CODE_LIFETIME_MS, CodeCreator, CodeJoiner } from './pairing.js?v=21ad541339';
-import { forgetDevice, knownRole, newPairSecret, rememberDevice } from './lib/known.js?v=21ad541339';
-import { deriveKnownRendezvous } from './lib/rendezvous.js?v=21ad541339';
-import { clipsConnectionLost, flushClips, initClips, onClipMessage, waitingClips } from './clips-ui.js?v=21ad541339';
-import { wordInputs } from './word-inputs.js?v=21ad541339';
-import { celebrate } from './motion.js?v=21ad541339';
-import { decodeSignal, findSignal, signalLink } from './lib/invite.js?v=21ad541339';
-import { decodeControl } from './lib/protocol.js?v=21ad541339';
-import { encodeQr, qrSvg } from './lib/qr.js?v=21ad541339';
-import { fromBase64Url, randomId, toBase64Url } from './lib/bytes.js?v=21ad541339';
-import { PROTOCOL_VERSION } from './lib/version.js?v=21ad541339';
-import { initTransfers, refreshAll, sendFiles, updateEmpty } from './transfers-ui.js?v=21ad541339';
-import { initSync, onSyncMessage, syncConnectionLost } from './sync-ui.js?v=21ad541339';
-import { initPanels, openSettings, refreshHistory, refreshLibrary } from './panels.js?v=21ad541339';
-import { canScan, scanSignal } from './scan.js?v=21ad541339';
-import { initSeason, renderSeason } from './season.js?v=21ad541339';
-import { attachMenu, initContextMenu } from './contextmenu.js?v=21ad541339';
-import { enhanceSelects } from './listbox.js?v=21ad541339';
+import { applyI18n, getLang, setLang, t } from './i18n.js?v=812fe91368';
+import { $, $$, bytes, button, copyText, dateTime, el, icon, showDialog, toast } from './ui.js?v=812fe91368';
+import { settings, save, iceConfig } from './settings.js?v=812fe91368';
+import { Connection, signalChannel } from './connection.js?v=812fe91368';
+import { TransferEngine } from './lib/transfer.js?v=812fe91368';
+import { PassphraseLayer, makeKeyCheck, verifyKeyCheck } from './lib/crypto.js?v=812fe91368';
+import { resolvePhrase, wordsFromLink, wordsLink } from './lib/words.js?v=812fe91368';
+import { CODE_LIFETIME_MS, CodeCreator, CodeJoiner } from './pairing.js?v=812fe91368';
+import { forgetDevice, knownRole, pairKeyFromHello, pairKeyForHello, rememberDevice } from './lib/known.js?v=812fe91368';
+import { deriveKnownRendezvous } from './lib/rendezvous.js?v=812fe91368';
+import { clipsConnectionLost, flushClips, initClips, onClipMessage, waitingClips } from './clips-ui.js?v=812fe91368';
+import { wordInputs } from './word-inputs.js?v=812fe91368';
+import { celebrate } from './motion.js?v=812fe91368';
+import { decodeSignal, findSignal, signalLink } from './lib/invite.js?v=812fe91368';
+import { decodeControl } from './lib/protocol.js?v=812fe91368';
+import { encodeQr, qrSvg } from './lib/qr.js?v=812fe91368';
+import { fromBase64Url, randomId, toBase64Url } from './lib/bytes.js?v=812fe91368';
+import { PROTOCOL_VERSION } from './lib/version.js?v=812fe91368';
+import { initTransfers, refreshAll, sendFiles, updateEmpty } from './transfers-ui.js?v=812fe91368';
+import { initSync, onSyncMessage, syncConnectionLost } from './sync-ui.js?v=812fe91368';
+import { initPanels, openSettings, refreshHistory, refreshLibrary } from './panels.js?v=812fe91368';
+import { canScan, scanSignal } from './scan.js?v=812fe91368';
+import { initSeason, renderSeason } from './season.js?v=812fe91368';
+import { attachMenu, initContextMenu } from './contextmenu.js?v=812fe91368';
+import { enhanceSelects } from './listbox.js?v=812fe91368';
 
 const VIEWS = ['connect', 'send', 'received', 'sync', 'library', 'history'];
 const engine = new TransferEngine({ onMessage: (m) => onMessage(m) });
@@ -39,11 +40,10 @@ let preHello = [];
 let lastPeerDevice = null;
 let connectPanel = 'start';
 let codeSide = null; // CodeCreator or CodeJoiner while meeting on the relays
-let pairing = null; // { role: 'creator' | 'joiner', nonce, expected, confirmed, attempts }
+let pairing = null; // { role: 'creator' | 'joiner', nonce, known, key } while pairing on the relays
 let helloSeen = null;
 let countdown = null;
 let joinInputs = null;
-let confirmInputs = null;
 let retryKnown = null; // the known device to try again from the failure screen
 let forgotten = null; // the entry just forgotten on the status screen, so the switch can undo it
 let renaming = null; // the known device whose name is being edited
@@ -153,8 +153,6 @@ const PANELS = {
   link: '#connect-link',
   code: '#connect-code',
   known: '#connect-known',
-  'confirm-show': '#connect-confirm-show',
-  'confirm-type': '#connect-confirm-type',
   invite: '#connect-invite',
   reply: '#connect-reply',
   busy: '#connect-busy',
@@ -315,11 +313,11 @@ function showKnownWait(entry) {
   showPanel('known');
 }
 
-/** After the words matched: keep the new pair secret, or refresh the name of a known device. */
+/** After pairing on the relays: keep the new pair secret, or refresh the name of a known device. */
 function rememberPeer() {
   forgotten = null;
   const device = app.peer?.device;
-  if (!pairing?.confirmed || !device) return;
+  if (!pairing || !device) return;
   const known = settings.known.some((e) => e.device === device);
   if (pairing.key) saveKnown(rememberDevice(settings.known, { device, name: app.peer.name, key: pairing.key }));
   else if (known) saveKnown(rememberDevice(settings.known, { device, name: app.peer.name }));
@@ -329,7 +327,7 @@ function renderRemember() {
   const box = $('#remember-box');
   const device = app.peer?.device;
   const known = !!device && settings.known.some((e) => e.device === device);
-  box.hidden = !app.isConnected() || !pairing?.confirmed || (!known && forgotten?.device !== device);
+  box.hidden = !app.isConnected() || (!known && forgotten?.device !== device);
   if (box.hidden) return;
   $('#remember').checked = known;
   $('#remember-text').textContent = t('known.remember', { name: app.peer.name });
@@ -356,9 +354,6 @@ function renderPill() {
   if (app.isConnected()) {
     cls = conn.unstable ? 'status-away' : 'status-online';
     label = conn.unstable ? t('pill.unstable') : t('pill.connected', { name: app.peer?.name ?? '' });
-  } else if (conn?.state === 'open' && pairing && !pairing.confirmed) {
-    cls = 'status-away';
-    label = t('pill.confirm');
   } else if (conn && ['connecting', 'open'].includes(conn.state)) {
     cls = 'status-away';
     label = t('pill.connecting');
@@ -676,73 +671,6 @@ async function startWordsJoin(input, known = null) {
   }
 }
 
-/** After the channel opens: the joiner shows confirmation words, the creator types them. */
-function beginConfirm() {
-  const local = sdpFingerprint(conn.pc?.localDescription?.sdp);
-  const remote = sdpFingerprint(conn.pc?.remoteDescription?.sdp);
-  pairing.expected = confirmWords(local, remote, pairing.nonce);
-  pairing.attempts = 0;
-  for (const id of ['#confirm-fp-show', '#confirm-fp-type']) $(id).textContent = conn.fingerprint ?? '';
-  if (pairing.role === 'joiner') {
-    renderWords($('#confirm-words'), pairing.expected);
-    $('#confirm-words').dataset.words = pairing.expected.join(' ');
-    showPanel('confirm-show');
-  } else {
-    confirmInputs.reset();
-    $('#confirm-error').hidden = true;
-    $('#confirm-type-title').textContent = t('confirm.type.title.named', { name: app.peer?.name || '?' });
-    showPanel('confirm-type');
-    setTimeout(() => confirmInputs.focus(), 50);
-  }
-  go('connect');
-}
-
-function confirmTyped() {
-  if (!pairing || pairing.role !== 'creator' || pairing.confirmed || !conn?.dc) return;
-  const res = confirmInputs.values();
-  const box = $('#confirm-error');
-  if (!res.ok) {
-    box.hidden = false;
-    $('#confirm-error-text').textContent = t('confirm.incomplete');
-    return;
-  }
-  if (res.words.join(' ') === pairing.expected.join(' ')) {
-    pairing.confirmed = true;
-    // A first pairing gives the two devices a fresh secret to meet again with; a known device
-    // keeps the one it has.
-    pairing.key = pairing.known ? null : newPairSecret();
-    try {
-      conn.dc.send(JSON.stringify({ t: 'pair', ok: true, ...(pairing.key ? { key: pairing.key } : {}) }));
-    } catch {}
-    finishAttach();
-    return;
-  }
-  pairing.attempts++;
-  confirmInputs.setError();
-  if (pairing.attempts >= 3) {
-    try {
-      conn.dc.send(JSON.stringify({ t: 'pair', ok: false }));
-    } catch {}
-    resetConnection();
-    showFailure(t('confirm.rejected'), t('confirm.rejected.title'));
-    return;
-  }
-  box.hidden = false;
-  $('#confirm-error-text').textContent = t('confirm.wrong', { left: 3 - pairing.attempts });
-}
-
-function handlePair(m) {
-  if (!pairing || pairing.role !== 'joiner' || pairing.confirmed) return;
-  if (m.ok) {
-    pairing.confirmed = true;
-    pairing.key = pairing.known ? null : (m.key ?? null);
-    finishAttach();
-  } else {
-    resetConnection();
-    showFailure(t('confirm.rejected.peer'), t('confirm.rejected.title'));
-  }
-}
-
 async function askPassphrase() {
   const dialog = $('#pass-dialog');
   $('#pass-prompt').value = '';
@@ -837,6 +765,12 @@ async function onConnState(c, state, detail) {
     stopRelays();
     const hello = { t: 'hello', name: settings.name, device: settings.deviceId, v: PROTOCOL_VERSION };
     if (layer) hello.check = await makeKeyCheck(layer.key);
+    // A first pairing on the relays: the device that showed the code hands the other one a fresh
+    // secret, so the two can meet again later with no words.
+    if (pairing) {
+      pairing.key = pairKeyForHello(pairing);
+      if (pairing.key && pairing.role === 'creator') hello.key = pairing.key;
+    }
     try {
       c.dc.send(JSON.stringify(hello));
     } catch {}
@@ -850,9 +784,16 @@ async function onConnState(c, state, detail) {
     engine.detach();
     syncConnectionLost();
     clipsConnectionLost();
-    showPanel('lost');
-    go('connect');
-    toast(t('toast.lost'), 'warning');
+    const device = app.peer?.device;
+    // A known device meets again by itself, on the topic of its secret, with no words.
+    if (device && settings.known.some((e) => e.device === device)) {
+      toast(t('toast.lost.known', { name: app.peer.name }), 'warning');
+      startKnown(device);
+    } else {
+      showPanel('lost');
+      go('connect');
+      toast(t('toast.lost'), 'warning');
+    }
   }
   if (state === 'closed') {
     helloDone = false;
@@ -869,7 +810,6 @@ function onText(text) {
     m = decodeControl(text);
   } catch {}
   if (m?.t === 'hello' && !helloSeen) handleHello(m);
-  else if (m?.t === 'pair') handlePair(m);
   else preHello.push(text);
 }
 
@@ -880,6 +820,11 @@ function onBinary(data) {
 
 async function handleHello(m) {
   const c = conn;
+  if (m.v !== PROTOCOL_VERSION) {
+    resetConnection();
+    showFailure(t('err.peerversion'));
+    return;
+  }
   if (layer) {
     if (!m.check || !(await verifyKeyCheck(layer.key, m.check))) {
       resetConnection();
@@ -899,12 +844,8 @@ async function handleHello(m) {
   }
   helloSeen = m;
   app.peer = { name: m.name || c.peerName || '?', device: m.device };
-  // Words pairing: nothing moves until the confirmation words match.
-  if (pairing && !pairing.confirmed) {
-    beginConfirm();
-    renderPill();
-    return;
-  }
+  // The device that joined a first pairing takes the secret the other one made for the pair.
+  if (pairing?.role === 'joiner') pairing.key = pairKeyFromHello(pairing, m);
   finishAttach();
 }
 
@@ -936,7 +877,7 @@ function finishAttach() {
   renderStatus();
   go(filesFirst ? 'send' : 'connect');
   celebrate.connected($('#connect-status .ff-link-anim'));
-  toast(t(same && hadInterrupted ? 'toast.resumed' : pairing?.confirmed ? 'toast.paired' : 'toast.connected', { name: app.peer.name }), 'success', 7000);
+  toast(t(same && hadInterrupted ? 'toast.resumed' : pairing ? 'toast.paired' : 'toast.connected', { name: app.peer.name }), 'success', 7000);
   flushClips();
 }
 
@@ -955,7 +896,7 @@ function renderStatus() {
   if (!app.isConnected()) return;
   $('#peer-title').textContent = t('status.title', { name: app.peer?.name ?? '' });
   $('#peer-fp').textContent = conn.fingerprint ?? '';
-  const paired = !!pairing?.confirmed;
+  const paired = !!pairing;
   $('#paired-note').hidden = !paired;
   if (paired !== $('#fp-box').dataset.paired) {
     $('#fp-box').open = !paired;
@@ -1043,9 +984,7 @@ function bind() {
   $('#remember').addEventListener('change', (e) => toggleRemember(e.target.checked));
   $('#code-copy').addEventListener('click', (e) => copyText($('#code-words').dataset.words ?? '', e.currentTarget));
   joinInputs = wordInputs($('#join-words'), { idPrefix: 'join-word', auto: true, onReady: (words) => startWordsJoin(words) });
-  confirmInputs = wordInputs($('#confirm-inputs'), { idPrefix: 'confirm-word', onReady: () => confirmTyped() });
   $('#words-join-btn').addEventListener('click', () => startWordsJoin(joinInputs.inputs.map((x) => x.value)));
-  $('#confirm-btn').addEventListener('click', confirmTyped);
   // The advanced no relay mode: an invite QR code each way, or codes pasted by hand.
   $('#mode-link').addEventListener('click', () => showPanel('link'));
   $('#mode-words').addEventListener('click', () => showPanel('start'));

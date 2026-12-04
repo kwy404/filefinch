@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <script>(function(){try{var t=localStorage.getItem("voodoo:theme");if(t&&t.charAt(0)==='"')t=JSON.parse(t);if(t==="light"||t==="dark"){var r=document.documentElement;r.setAttribute("data-theme",t);r.style.colorScheme="only "+t}}catch(e){}})();</script>
-<script src="../../assets/site/seasons.js?v=21ad541339"></script>
+<script src="../../assets/site/seasons.js?v=812fe91368"></script>
 <title>Keep a folder in sync between two computers | filefinch</title>
 <meta name="description" content="How folder sync works in filefinch: two way, push or pull, a plan of changes you approve first, and conflicts kept as copies.">
 <link rel="canonical" href="https://kwy404.github.io/filefinch/guides/sync-folders-between-computers-without-cloud/">
@@ -42,10 +42,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Michroma&family=Reddit+Mono:wght@400;600&family=Young+Serif&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@0.2.1/dist/monsoon.min.css">
 <style>:root{--tb-paper:#e9efe4;--tb-paper2:#dde6d6;--tb-card:#f7f9f3;--tb-ink:#1c2427;--tb-ink2:#45524f;--tb-line:#c3cfc0;--tb-brass:#b07d2b;--tb-brass2:#7d5714;--tb-brass-hi:#ecd08e;--tb-glass:#2f9fb0;--tb-glass-soft:#cfecee;--tb-glass-hi:#ffffff;--tb-coral:#e85f3f;--tb-coral2:#c2452a;--tb-cream:#fbf3e3;--tb-beak:#f2a33a;--tb-enamel:#8fb8a3;--tb-enamel2:#6c9a85;--tb-enamel3:#b9d4c6;--tb-screen:#1f2b2c;--tb-screen-hi:#2c3d3e;--tb-lamp:#f2b850;--tb-lamp-off:#d9d2bd;--tb-shadow:rgba(28,36,39,.16);--tb-grain:rgba(28,36,39,.22)}:root[data-theme=dark]{--tb-paper:#0c1613;--tb-paper2:#12201c;--tb-card:#15241f;--tb-ink:#e8efe6;--tb-ink2:#a9bab2;--tb-line:#24352f;--tb-brass:#d6a64e;--tb-brass2:#9c7429;--tb-brass-hi:#f6d58c;--tb-glass:#72e3ec;--tb-glass-soft:#16353a;--tb-glass-hi:#d9fbff;--tb-coral:#ff7a59;--tb-coral2:#e05e3e;--tb-cream:#f6ead2;--tb-beak:#f6ae49;--tb-enamel:#2c4a3f;--tb-enamel2:#223a32;--tb-enamel3:#3b6153;--tb-screen:#08100e;--tb-screen-hi:#163029;--tb-lamp:#f2b850;--tb-lamp-off:#3a4a40;--tb-shadow:rgba(0,0,0,.5);--tb-grain:rgba(0,0,0,.35)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--tb-paper:#0c1613;--tb-paper2:#12201c;--tb-card:#15241f;--tb-ink:#e8efe6;--tb-ink2:#a9bab2;--tb-line:#24352f;--tb-brass:#d6a64e;--tb-brass2:#9c7429;--tb-brass-hi:#f6d58c;--tb-glass:#72e3ec;--tb-glass-soft:#16353a;--tb-glass-hi:#d9fbff;--tb-coral:#ff7a59;--tb-coral2:#e05e3e;--tb-cream:#f6ead2;--tb-beak:#f6ae49;--tb-enamel:#2c4a3f;--tb-enamel2:#223a32;--tb-enamel3:#3b6153;--tb-screen:#08100e;--tb-screen-hi:#163029;--tb-lamp:#f2b850;--tb-lamp-off:#3a4a40;--tb-shadow:rgba(0,0,0,.5);--tb-grain:rgba(0,0,0,.35)}}</style>
-<link rel="stylesheet" href="../../assets/site/site.css?v=21ad541339">
+<link rel="stylesheet" href="../../assets/site/site.css?v=812fe91368">
 <script src="https://cdn.jsdelivr.net/npm/voodoojs@1.1.1/dist/voodoo.full.min.js" data-manual defer></script>
-<script type="module" src="../../assets/site/site.js?v=21ad541339"></script>
-<script type="module" src="../../assets/site/season-fx.js?v=21ad541339"></script>
+<script type="module" src="../../assets/site/site.js?v=812fe91368"></script>
+<script type="module" src="../../assets/site/season-fx.js?v=812fe91368"></script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -59,7 +59,7 @@
    "inLanguage": "en",
    "datePublished": "2026-10-14",
    "dateModified": "2026-12-04",
-   "wordCount": 1193,
+   "wordCount": 1201,
    "author": {
     "@type": "Person",
     "name": "Alexandre Kohler",
@@ -334,8 +334,8 @@
 <p>Keeping one folder identical on two computers usually means paying for cloud storage, installing a sync client on both machines and trusting a company with a copy of everything inside. If all you really want is your work laptop and your desktop to agree on a project folder, there is a simpler route: compare the two folders directly and send only the differences.</p>
 <p>filefinch does that in the browser, for free, with no account. You pick the folder on each computer, choose a direction, review a plan of exactly what will change, and approve it. The files go straight from one machine to the other.</p>
 <section id="how-folder-sync-works" class="prose-sec"><h2>How folder sync works</h2>
-<p>Both computers open <a href="../../app/">filefinch</a> and pair the same way as for any other transfer. By default one computer taps Show pairing code and shows a QR code next to 6 words, and the other types the words (the first four letters of each are enough) or scans the QR code. The 6 word handshake travels encrypted through public relays that cannot read it, the code works once and expires after 10 minutes, and from then on your files go device to device. Once connected, the computer that joined shows 6 new confirmation words, and you type them on the first computer. No file moves until they match.</p>
-<p>If you would rather no third party carry even the handshake, open Options and choose <strong>Connect with no relays (advanced)</strong>. Each computer shows a QR code and a Copy code button, and you scan the QR code each way or copy and paste the codes by hand. Either way, the connection is a WebRTC data channel between the two browsers, encrypted with DTLS. With 6 words, matching confirmation words show that nobody tampered with the pairing. In the no relay mode, compare the 12 digit fingerprint instead, which is the same on both screens when nobody tampered with it.</p>
+<p>Both computers open <a href="../../app/">filefinch</a> and pair the same way as for any other transfer. By default one computer taps Show pairing code and shows a QR code next to 6 words, and the other types the words (the first four letters of each are enough) or scans the QR code. The 6 word handshake travels encrypted through public relays that cannot read it, the code works once and expires after 10 minutes, and from then on your files go device to device. The computer that scans or types the words is connected right away, with nothing else to confirm, and each screen names the other computer.</p>
+<p>If you would rather no third party carry even the handshake, open Options and choose <strong>Connect with no relays (advanced)</strong>. Each computer shows a QR code and a Copy code button, and you scan the QR code each way or copy and paste the codes by hand. Either way, the connection is a WebRTC data channel between the two browsers, encrypted with DTLS. With 6 words, the handshake is sealed with a key derived from the words, so nobody without them can tamper with it. In either mode you can compare the 12 digit fingerprint, which is the same on both screens when nobody tampered with the pairing.</p>
 <p>Once connected, one side proposes a sync. filefinch compares the two folders and builds a list of changes. That list is shown before a single byte is written. After you approve it, the needed files stream across and the receiver checks each one with a SHA-256 hash. On later syncs, only files that changed since the last time are sent, so a big folder with a few edits finishes quickly.</p>
 </section>
 <section id="the-three-sync-modes" class="prose-sec"><h2>The three sync modes</h2>

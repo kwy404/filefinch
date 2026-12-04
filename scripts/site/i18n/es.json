@@ -104,13 +104,12 @@
   },
   "how": {
     "eyebrow": "Cómo funciona",
-    "title": "Cinco pasos. Más o menos un minuto.",
-    "lede": "Sin cuenta, sin subir nada. Dos navegadores se encuentran, comprueban que son tuyos y hablan directamente.",
+    "title": "Cuatro pasos. Menos de un minuto.",
+    "lede": "Sin cuenta, sin subir nada. Dos navegadores se encuentran con tu código y hablan directamente.",
     "steps": [
       ["Abre filefinch en los dos dispositivos", "Cualquier navegador moderno, en celular, tableta o computadora. Nada que instalar, ninguna cuenta."],
       ["Muestra el código de emparejamiento", "En un dispositivo, toca Mostrar código de emparejamiento, o simplemente suelta tus archivos. Aparecen seis palabras sencillas y un QR code."],
       ["Escribe las palabras en el otro", "O escanea el QR code con tu celular. Bastan las primeras cuatro letras de cada palabra."],
-      ["Confirma que es tu dispositivo", "Una pantalla muestra seis palabras nuevas para escribir en la otra. Un dispositivo que solo vio tu código no puede acertarlas."],
       ["Suelta los archivos, van directo", "Elige archivos o una carpeta completa. Van directo al otro dispositivo, cifrados y verificados."]
     ],
     "note": "¿La red bloquea los relays? En Opciones, Conectar sin relays (avanzado) lo cambia por escanear un QR code en cada sentido."
@@ -129,13 +128,13 @@
     "list": [
       ["Seis palabras para conectar", "Escribe seis palabras sencillas en el otro dispositivo. El saludo inicial viaja cifrado por relays públicos que no pueden leerlo."],
       ["Texto y enlaces", "Manda una nota o un enlace a tu otro dispositivo, como un portapapeles compartido. Los textos escritos sin conexión salen en la siguiente conexión."],
-      ["Dispositivos conocidos", "¿Ya emparejaste una vez? La próxima, elige el dispositivo y escribe solo las palabras de confirmación. Olvídalo cuando quieras."],
+      ["Dispositivos conocidos", "¿Ya emparejaste una vez? La próxima, tóquense uno al otro en la lista de dispositivos y se conectan, sin escribir nada. Si la conexión se cae, se vuelve a conectar solo. Olvídalo cuando quieras."],
       ["Opción sin relays", "Para redes que bloquean los relays, una opción avanzada conecta escaneando un QR code en cada sentido, o pegando los códigos."],
       ["Carpetas completas", "El árbol llega intacto. Las rutas entrantes se limpian, así que nada cae fuera de la carpeta que elegiste."],
       ["Reanuda tras un corte", "Reconecta y la transferencia sigue desde el último bloque confirmado en vez de empezar de nuevo."],
       ["Sincronización en ambos sentidos", "En ambos sentidos, enviando o trayendo. Revisas el plan de cambios antes de que se escriba nada."],
       ["Verificado con SHA-256", "Cada archivo se procesa con un hash mientras viaja y quien recibe lo verifica antes de marcarlo como terminado."],
-      ["Confirma con seis palabras", "Después de emparejar, escribe las seis palabras que muestra la otra pantalla. Un dispositivo que solo vio tu código recibe otras distintas."],
+      ["Tu código es la llave", "Solo un dispositivo que tiene las seis palabras puede leer o responder el saludo, así que quien las escanea o las escribe ya entra. Nada más que confirmar."],
       ["Contraseña opcional", "PBKDF2 con 600.000 rondas genera una clave AES-GCM en cada dispositivo. Cada bloque se sella de nuevo."],
       ["Vistas previas seguras", "Fotos, video, audio, PDF y texto, dibujados de modo que una página o script recibido nunca se ejecuta."],
       ["Biblioteca local", "Guarda los archivos recibidos en este navegador, en tu propio dispositivo, para guardarlos o reenviarlos después."],
@@ -150,7 +149,7 @@
     "items": [
       ["Ningún servidor nuestro", "ve jamás tus archivos ni tus mensajes."],
       ["DTLS en cada conexión,", "con claves creadas dentro de los dos navegadores."],
-      ["Confirma con seis palabras.", "No se mueve ningún archivo hasta que las palabras escritas en una pantalla coincidan con las de la otra."],
+      ["Tu código es la llave.", "Solo un dispositivo que tiene las seis palabras puede entrar, y el código funciona una sola vez."],
       ["Agrega una contraseña", "para una segunda capa AES-GCM. Nunca viaja."]
     ],
     "artAlt": "Una cápsula de vidrio sellada con dos cierres: el cifrado del navegador y una banda opcional de contraseña",
@@ -166,7 +165,7 @@
     "tablist": "Escenarios de uso",
     "cta": "Empezar a enviar",
     "items": [
-      { "tab": "Celular a PC", "title": "Fotos del celular a la PC, sin cable", "alt": "Un celular enviando una cápsula de fotos por un tubo hasta una computadora de escritorio", "steps": ["Abre filefinch en la PC. Aparecen lado a lado seis palabras y un QR code.", "Escribe las seis palabras en el celular, o escanea el QR code con la cámara.", "Escribe las palabras de confirmación y elige las fotos y los videos."], "note": "Los videos llegan con su calidad y tamaño originales. Nada se recomprime." },
+      { "tab": "Celular a PC", "title": "Fotos del celular a la PC, sin cable", "alt": "Un celular enviando una cápsula de fotos por un tubo hasta una computadora de escritorio", "steps": ["Abre filefinch en la PC. Aparecen lado a lado seis palabras y un QR code.", "Escribe las seis palabras en el celular, o escanea el QR code con la cámara.", "Elige las fotos y los videos. Van directo a la PC."], "note": "Los videos llegan con su calidad y tamaño originales. Nada se recomprime." },
       { "tab": "PC a PC", "title": "Un proyecto completo de una computadora a otra", "alt": "Dos computadoras unidas por un tubo, manteniendo una carpeta al día", "steps": ["Abre filefinch en las dos computadoras y escribe las seis palabras en una de ellas.", "Suelta una carpeta, o elige Sincronizar para mantener una carpeta al día.", "Revisa el plan de cambios y envía. La próxima vez solo se envía lo que cambió."], "note": "En el mismo Wi-Fi o red por cable, los archivos se quedan dentro de tu casa u oficina." },
       { "tab": "Android a iPhone", "title": "De Android a iPhone, y de regreso", "alt": "Dos celulares distintos intercambiando cápsulas por un mismo tubo", "steps": ["Abre filefinch en el navegador de los dos celulares. Sin tienda de apps.", "Escribe las seis palabras, o escanea el QR code con el otro celular.", "Elige archivos de cualquiera de los dos lados. Ambos celulares envían y reciben por una sola conexión."], "note": "Deja la pantalla encendida mientras viajan archivos grandes, porque los celulares pueden pausar las pestañas en segundo plano." }
     ]
@@ -206,7 +205,7 @@
     "title": "Lo que la gente pregunta",
     "items": [
       ["¿filefinch es de verdad gratis?", "Sí. Es gratis y de código abierto bajo la licencia MIT. No hay planes, ni anuncios, ni cuenta, ni rastreo. Como ningún servidor nuestro transporta tus archivos, no hay nada que pagar."],
-      ["¿Cómo funcionan las seis palabras?", "El primer dispositivo muestra seis palabras de una lista de 2048 palabras sencillas en inglés, más un QR code que lleva las mismas palabras. Escríbelas en el otro dispositivo: bastan las primeras cuatro letras de cada una. El saludo corto que necesitan los dos navegadores para encontrarse viaja cifrado por relays públicos que no pueden leerlo. El código funciona una sola vez y caduca en 10 minutos. Cuando los dispositivos se encuentran, uno muestra seis palabras nuevas de confirmación para escribir en el otro, así que un dispositivo que solo vio tu código no puede entrar. Luego tus archivos van directo de dispositivo a dispositivo."],
+      ["¿Cómo funcionan las seis palabras?", "El primer dispositivo muestra seis palabras de una lista de 2048 palabras sencillas en inglés, más un QR code que lleva las mismas palabras. Escríbelas en el otro dispositivo, o escanea el código: bastan las primeras cuatro letras de cada una. El saludo corto que necesitan los dos navegadores para encontrarse viaja cifrado por relays públicos que no pueden leerlo. Solo un dispositivo que tiene las palabras puede leerlo o responderlo, así que el que las escanea o las escribe queda conectado enseguida, sin nada más que confirmar. El código funciona una sola vez y caduca en 10 minutos. Luego tus archivos van directo de dispositivo a dispositivo."],
       ["¿Mis archivos pasan por algún servidor?", "No. Los archivos viajan por una conexión WebRTC directa entre tus dos navegadores. El saludo de seis palabras pasa por relays públicos como texto cifrado, y cuando ambas redes bloquean las rutas directas, un relay TURN puede reenviar el tráfico cifrado. Ningún servidor nuestro interviene."],
       ["¿Y si una red bloquea los relays?", "Abre Opciones y elige Conectar sin relays (avanzado). Cada dispositivo muestra un QR code: escanea uno en cada sentido, o copia y pega los códigos. Nada pasa por un relay. Como en todos los modos, los navegadores aún le preguntan a un servidor STUN público cuál es su dirección pública."],
       ["¿Hay un límite de tamaño de archivo?", "filefinch no fija ninguno. Los archivos se leen y se envían en bloques de 64 KiB y se escriben en el disco a medida que llegan, así que un video de 50 GB funciona como una foto. Los límites reales son el espacio libre en el dispositivo que recibe y que ambos sigan conectados."],

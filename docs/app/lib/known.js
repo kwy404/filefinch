@@ -1,11 +1,11 @@
 // Generated from src/known.js by scripts/build-app.mjs. Edit the source, not this copy.
-// Known devices: two devices that were paired with six words and confirmed can remember each
-// other. After the confirmation words match, the device that showed the code sends a fresh
-// random secret over the confirmed channel; both keep it in this browser only. Next time both
-// tap each other in "Your devices": they meet on the relays with a topic and key derived from
-// that secret, so there are no pairing words to type, only the confirmation words.
+// Known devices: two devices that paired with six words remember each other. When the channel
+// opens, the device that showed the code puts a fresh random secret in its hello; both keep it in
+// this browser only. Next time both tap each other in "Your devices": they meet on the relays with
+// a topic and key derived from that secret, with no words to type and nothing to confirm, and
+// they meet again the same way by themselves when the connection drops.
 
-import { randomBytes, toBase64Url } from './bytes.js?v=21ad541339';
+import { randomBytes, toBase64Url } from './bytes.js?v=812fe91368';
 
 export const MAX_KNOWN = 20;
 const ID = /^[A-Za-z0-9_-]{8,40}$/;
@@ -16,6 +16,22 @@ export const newPairSecret = (random = randomBytes) => toBase64Url(random(32));
 
 /** True for a well formed secret (at least 32 bytes of base64url). */
 export const validSecret = (s) => typeof s === 'string' && SECRET.test(s);
+
+/**
+ * The secret a device puts in its hello: a new one from the device that showed the code on a
+ * first pairing, nothing otherwise (a known device keeps the secret it has, and link mode has no
+ * pairing at all).
+ */
+export function pairKeyForHello(pairing, random = randomBytes) {
+  if (!pairing || pairing.known || pairing.role !== 'creator') return null;
+  return pairing.key ?? newPairSecret(random);
+}
+
+/** The secret the device that joined a first pairing takes from the other device's hello. */
+export function pairKeyFromHello(pairing, hello) {
+  if (!pairing || pairing.known || pairing.role !== 'joiner') return null;
+  return validSecret(hello?.key) ? hello.key : null;
+}
 
 /**
  * Which side shows the offer when two known devices meet: the one with the smaller device id.

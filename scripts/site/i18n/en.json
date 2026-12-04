@@ -104,13 +104,12 @@
   },
   "how": {
     "eyebrow": "How it works",
-    "title": "Five steps. About a minute.",
-    "lede": "No account, no upload. Two browsers find each other, check that they are yours, and talk directly.",
+    "title": "Four steps. Under a minute.",
+    "lede": "No account, no upload. Two browsers find each other with your code and talk directly.",
     "steps": [
       ["Open filefinch on both devices", "Any modern browser on a phone, tablet or computer. Nothing to install, no account."],
       ["Show the pairing code", "On one device, press Show pairing code, or just drop your files. Six simple words and a QR code appear."],
       ["Type the words on the other", "Or scan the QR code with your phone. The first four letters of each word are enough."],
-      ["Confirm it is your device", "One screen shows six new words to type on the other. A device that only saw your code cannot match them."],
       ["Drop files, they go direct", "Pick files or a whole folder. They go straight to the other device, encrypted and checked."]
     ],
     "note": "Network blocks the relays? Under Options, Connect with no relays (advanced) scans a QR code each way instead."
@@ -129,13 +128,13 @@
     "list": [
       ["Six words to connect", "Type six simple words on the other device. The handshake travels encrypted through public relays that cannot read it."],
       ["Text and links", "Send a note or a link to your other device, like a shared clipboard. Texts typed while offline go out on the next connection."],
-      ["Known devices", "Paired once? Next time pick the device and type only the confirmation words. Forget it whenever you like."],
+      ["Known devices", "Paired once? Next time tap each other under Your devices and they connect, with nothing to type. If the connection drops, it reconnects by itself. Forget it whenever you like."],
       ["No relay option", "For networks that block the relays, an advanced option connects by scanning a QR code each way, or by pasting the codes."],
       ["Whole folders", "The tree arrives intact. Incoming paths are cleaned, so nothing lands outside the folder you pick."],
       ["Resume after a drop", "Reconnect and the transfer continues from the last confirmed chunk instead of starting over."],
       ["Two way sync", "Two way, push or pull. You review the plan of changes before anything is written."],
       ["SHA-256 checked", "Every file is hashed while it streams and verified by the receiver before it is marked done."],
-      ["Confirm with six words", "After pairing, type the six words shown on the other screen. A device that only saw your code gets different ones."],
+      ["Your code is the key", "Only a device that has the six words can read the handshake or answer it, so whoever scans or types them is in. Nothing else to confirm."],
       ["Optional passphrase", "PBKDF2 with 600,000 rounds to an AES-GCM key on each device. Every chunk is sealed again."],
       ["Safe previews", "Photos, video, audio, PDF and text, drawn so a received page or script never runs."],
       ["Local library", "Keep received files in this browser on your own device, to save or send again later."],
@@ -150,7 +149,7 @@
     "items": [
       ["No server of ours", "ever sees your files or messages."],
       ["DTLS on every connection,", "with keys created inside the two browsers."],
-      ["Confirm with six words.", "No file moves until the words typed on one screen match the other."],
+      ["Your code is the key.", "Only a device that has the six words can join, and the code works once."],
       ["Add a passphrase", "for a second AES-GCM layer. It never travels."]
     ],
     "artAlt": "A sealed glass capsule with two locks: the browser encryption and an optional passphrase band",
@@ -166,7 +165,7 @@
     "tablist": "Device scenarios",
     "cta": "Start sending",
     "items": [
-      { "tab": "Phone to PC", "title": "Photos from your phone to your PC, no cable", "alt": "A phone sending a capsule of photos up a tube to a desktop computer", "steps": ["Open filefinch on the PC. Six words and a QR code appear side by side.", "Type the six words on the phone, or scan the QR code with its camera.", "Type the confirmation words, then pick the photos and videos."], "note": "Videos arrive in their original quality and size. Nothing is recompressed." },
+      { "tab": "Phone to PC", "title": "Photos from your phone to your PC, no cable", "alt": "A phone sending a capsule of photos up a tube to a desktop computer", "steps": ["Open filefinch on the PC. Six words and a QR code appear side by side.", "Type the six words on the phone, or scan the QR code with its camera.", "Pick the photos and videos. They go straight to the PC."], "note": "Videos arrive in their original quality and size. Nothing is recompressed." },
       { "tab": "PC to PC", "title": "A whole project from one computer to another", "alt": "Two computers joined by a tube, keeping one folder in step", "steps": ["Open filefinch on both computers and type the six words on one of them.", "Drop a folder, or choose Sync to keep a folder in step.", "Review the plan of changes and send. Next time only what changed is sent."], "note": "On the same Wi-Fi or cable network the files stay inside your home or office." },
       { "tab": "Android to iPhone", "title": "Android to iPhone, and back", "alt": "Two different phones trading capsules through one tube", "steps": ["Open filefinch in the browser on both phones. No app store needed.", "Type the six words, or scan the QR code with the other phone.", "Pick files on either side. Both phones can send and receive over one connection."], "note": "Keep the screen on while big files travel, since phones may pause background tabs." }
     ]
@@ -206,7 +205,7 @@
     "title": "Questions people ask",
     "items": [
       ["Is filefinch really free?", "Yes. It is free and open source under the MIT license. There are no plans, no ads, no account and no tracking. Since there is no server of ours carrying your files, there is nothing to pay for."],
-      ["How do the six words work?", "The first device shows six words from a list of 2048 simple English words, plus a QR code that holds the same words. Type them on the other device: the first four letters of each word are enough. The short handshake the two browsers need to find each other travels encrypted through public relays that cannot read it. The code works once and expires in 10 minutes. Once the devices meet, one shows six new confirmation words to type on the other, so a device that only saw your code cannot join. Your files then go straight from device to device."],
+      ["How do the six words work?", "The first device shows six words from a list of 2048 simple English words, plus a QR code that holds the same words. Type them on the other device, or scan the code: the first four letters of each word are enough. The short handshake the two browsers need to find each other travels encrypted through public relays that cannot read it. Only a device that has the words can read or answer it, so the device that scans or types them is connected right away, with nothing else to confirm. The code works once and expires in 10 minutes. Your files then go straight from device to device."],
       ["Do my files go through a server?", "No. Files travel over a direct WebRTC connection between your two browsers. The six word handshake passes through public relays as ciphertext, and when both networks block direct routes a TURN relay can forward the encrypted traffic. No server of ours is ever involved."],
       ["What if a network blocks the relays?", "Open Options and choose Connect with no relays (advanced). Each device shows a QR code: scan one each way, or copy and paste the codes. Nothing passes through a relay. Like every mode, the browsers still ask a public STUN server for their public address."],
       ["Is there a file size limit?", "filefinch sets none. Files are read and sent in 64 KiB chunks and written to disk as they arrive, so a 50 GB video works like a photo. The real limits are free space on the receiving device and both devices staying connected."],

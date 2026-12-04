@@ -42,4 +42,14 @@ describe('app text', () => {
     expect(t('known.wait.title', { name: 'Phone' })).toBe('Waiting for Phone...');
     expect(t('pending.ready', {})).toContain('{what}');
   });
+
+  it('pairs with the code alone: no confirmation words to read back or type', () => {
+    expect(html).not.toMatch(/connect-confirm|confirm-inputs|confirm-words|confirm-btn/);
+    expect(Object.keys(messages.en).filter((k) => k.startsWith('confirm.') || k === 'pill.confirm')).toEqual([]);
+    for (const lang of ['en', 'pt']) {
+      const text = Object.values(messages[lang]).join(' ');
+      expect(text).not.toMatch(/confirmation words|palavras de confirma/i);
+    }
+    expect(scripts).not.toMatch(/beginConfirm|confirmTyped|handlePair/);
+  });
 });
