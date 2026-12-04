@@ -319,6 +319,151 @@ a.link,
   outline: none;
 }
 
+/* ---- custom dropdown (listbox.js draws it over a hidden native select) ---- */
+
+.ff-native {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0;
+  pointer-events: none;
+  clip-path: inset(50%);
+}
+
+.ff-select {
+  position: relative;
+  min-width: 0;
+}
+
+.ff-select-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.5rem 0.75rem;
+  background-color: var(--background);
+  color: var(--foreground);
+  border: 1px solid var(--ff-line-strong);
+  border-radius: 0.5rem;
+  font: inherit;
+  font-size: 0.875rem;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s var(--ff-ease), box-shadow 0.15s var(--ff-ease);
+}
+
+.ff-select-btn:hover {
+  border-color: color-mix(in oklch, var(--ff-line-strong) 60%, var(--muted-foreground));
+}
+
+.ff-select-btn:focus-visible,
+.ff-select.is-open .ff-select-btn {
+  border-color: color-mix(in oklch, var(--primary) 70%, var(--ff-line-strong));
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--primary) 18%, transparent);
+  outline: none;
+}
+
+.ff-select-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ff-select-chev {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  color: var(--muted-foreground);
+  transition: transform 0.2s var(--ff-ease);
+}
+
+.ff-select.is-open .ff-select-chev {
+  transform: rotate(180deg);
+}
+
+.ff-select-list {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 0.3rem);
+  z-index: 40;
+  max-height: 16rem;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0.25rem;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--ff-line-strong);
+  border-radius: 0.625rem;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.22);
+  outline: none;
+}
+
+.ff-select-list[hidden] {
+  display: none;
+}
+
+.ff-select-opt {
+  position: relative;
+  padding: 0.5rem 0.75rem 0.5rem 1.75rem;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.ff-select-opt.is-active {
+  background: var(--surface-3);
+}
+
+.ff-select-opt[aria-selected="true"] {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.ff-select-opt[aria-selected="true"]::before {
+  content: "";
+  position: absolute;
+  left: 0.7rem;
+  top: 50%;
+  width: 0.4rem;
+  height: 0.4rem;
+  margin-top: -0.2rem;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+/* ---- scrollbars, drawn to match the surface ---- */
+
+html,
+.ff-select-list,
+.textarea {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ff-line-strong) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ff-line-strong);
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--muted-foreground);
+}
+
 .label {
   font-size: 0.8125rem;
   font-weight: 500;

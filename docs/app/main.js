@@ -27,6 +27,7 @@ import { initPanels, openSettings, refreshHistory, refreshLibrary } from './pane
 import { canScan, scanSignal } from './scan.js';
 import { initSeason, renderSeason } from './season.js';
 import { attachMenu, initContextMenu } from './contextmenu.js';
+import { enhanceSelects } from './listbox.js';
 
 const VIEWS = ['connect', 'send', 'received', 'sync', 'library', 'history'];
 const engine = new TransferEngine({ onMessage: (m) => onMessage(m) });
@@ -1117,6 +1118,7 @@ function handleHash() {
 
 function boot() {
   applyI18n(document);
+  enhanceSelects();
   bind();
   bindMore();
   initContextMenu();

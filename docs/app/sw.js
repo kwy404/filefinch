@@ -2,7 +2,7 @@
 // streamed downloads, so a large file goes to disk as it arrives instead of filling memory.
 
 // precache:start
-const CACHE_VERSION = 'dd3eefaa3883';
+const CACHE_VERSION = '2c36ef5b8bbb';
 const PRECACHE = [
   './',
   '../assets/seasons/carnival/finn-dark.svg',
@@ -56,6 +56,7 @@ const PRECACHE = [
   'lib/words.js',
   'lib/zip.js',
   'library.js',
+  'listbox.js',
   'main.js',
   'manifest.webmanifest',
   'motion.js',
