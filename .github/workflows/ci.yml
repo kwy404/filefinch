@@ -30,6 +30,9 @@ jobs:
 
       - run: npm run check:app
 
+      - name: Website translations are complete in every language
+        run: npm run check:i18n
+
       - run: npm test
 
   browser:

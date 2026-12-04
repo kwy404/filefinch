@@ -36,6 +36,7 @@
     "build:app": "node scripts/build-app.mjs",
     "check:app": "node scripts/build-app.mjs --check",
     "build:site": "node scripts/site/build-site.mjs",
+    "check:i18n": "node scripts/site/check-i18n.mjs",
     "build:art": "node scripts/site/build-art.mjs --png",
     "lint": "eslint .",
     "check:rules": "node scripts/check-rules.mjs",
