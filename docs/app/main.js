@@ -4,31 +4,31 @@
 // the secret for next time), files dropped before pairing, and the glue between the connection
 // and the engine.
 
-import { applyI18n, getLang, setLang, t } from './i18n.js?v=fc4201f263';
-import { $, $$, bytes, button, copyText, dateTime, el, icon, showDialog, toast } from './ui.js?v=fc4201f263';
-import { settings, save, iceConfig } from './settings.js?v=fc4201f263';
-import { Connection, signalChannel } from './connection.js?v=fc4201f263';
-import { TransferEngine } from './lib/transfer.js?v=fc4201f263';
-import { PassphraseLayer, makeKeyCheck, verifyKeyCheck } from './lib/crypto.js?v=fc4201f263';
-import { resolvePhrase, wordsFromLink, wordsLink } from './lib/words.js?v=fc4201f263';
-import { CODE_LIFETIME_MS, CodeCreator, CodeJoiner } from './pairing.js?v=fc4201f263';
-import { forgetDevice, knownRole, pairKeyFromHello, pairKeyForHello, rememberDevice } from './lib/known.js?v=fc4201f263';
-import { deriveKnownRendezvous } from './lib/rendezvous.js?v=fc4201f263';
-import { clipsConnectionLost, flushClips, initClips, onClipMessage, waitingClips } from './clips-ui.js?v=fc4201f263';
-import { wordInputs } from './word-inputs.js?v=fc4201f263';
-import { celebrate } from './motion.js?v=fc4201f263';
-import { decodeSignal, findSignal, signalLink } from './lib/invite.js?v=fc4201f263';
-import { decodeControl } from './lib/protocol.js?v=fc4201f263';
-import { encodeQr, qrSvg } from './lib/qr.js?v=fc4201f263';
-import { fromBase64Url, randomId, toBase64Url } from './lib/bytes.js?v=fc4201f263';
-import { PROTOCOL_VERSION } from './lib/version.js?v=fc4201f263';
-import { initTransfers, refreshAll, sendFiles, updateEmpty } from './transfers-ui.js?v=fc4201f263';
-import { initSync, onSyncMessage, syncConnectionLost } from './sync-ui.js?v=fc4201f263';
-import { initPanels, openSettings, refreshHistory, refreshLibrary } from './panels.js?v=fc4201f263';
-import { canScan, scanSignal } from './scan.js?v=fc4201f263';
-import { initSeason, renderSeason } from './season.js?v=fc4201f263';
-import { attachMenu, initContextMenu } from './contextmenu.js?v=fc4201f263';
-import { enhanceSelects } from './listbox.js?v=fc4201f263';
+import { applyI18n, getLang, setLang, t } from './i18n.js?v=17e5d04ac0';
+import { $, $$, bytes, button, copyText, dateTime, el, icon, showDialog, toast } from './ui.js?v=17e5d04ac0';
+import { settings, save, iceConfig } from './settings.js?v=17e5d04ac0';
+import { Connection, signalChannel } from './connection.js?v=17e5d04ac0';
+import { TransferEngine } from './lib/transfer.js?v=17e5d04ac0';
+import { PassphraseLayer, makeKeyCheck, verifyKeyCheck } from './lib/crypto.js?v=17e5d04ac0';
+import { resolvePhrase, wordsFromLink, wordsLink } from './lib/words.js?v=17e5d04ac0';
+import { CODE_LIFETIME_MS, CodeCreator, CodeJoiner } from './pairing.js?v=17e5d04ac0';
+import { forgetDevice, knownRole, pairKeyFromHello, pairKeyForHello, rememberDevice } from './lib/known.js?v=17e5d04ac0';
+import { deriveKnownRendezvous } from './lib/rendezvous.js?v=17e5d04ac0';
+import { clipsConnectionLost, flushClips, initClips, onClipMessage, waitingClips } from './clips-ui.js?v=17e5d04ac0';
+import { wordInputs } from './word-inputs.js?v=17e5d04ac0';
+import { celebrate } from './motion.js?v=17e5d04ac0';
+import { decodeSignal, findSignal, signalLink } from './lib/invite.js?v=17e5d04ac0';
+import { decodeControl } from './lib/protocol.js?v=17e5d04ac0';
+import { encodeQr, qrSvg } from './lib/qr.js?v=17e5d04ac0';
+import { fromBase64Url, randomId, toBase64Url } from './lib/bytes.js?v=17e5d04ac0';
+import { PROTOCOL_VERSION } from './lib/version.js?v=17e5d04ac0';
+import { initTransfers, refreshAll, sendFiles, updateEmpty } from './transfers-ui.js?v=17e5d04ac0';
+import { initSync, onSyncMessage, syncConnectionLost } from './sync-ui.js?v=17e5d04ac0';
+import { initPanels, openSettings, refreshHistory, refreshLibrary } from './panels.js?v=17e5d04ac0';
+import { canScan, scanSignal } from './scan.js?v=17e5d04ac0';
+import { initSeason, renderSeason } from './season.js?v=17e5d04ac0';
+import { attachMenu, initContextMenu } from './contextmenu.js?v=17e5d04ac0';
+import { enhanceSelects } from './listbox.js?v=17e5d04ac0';
 
 const VIEWS = ['connect', 'send', 'received', 'sync', 'library', 'history'];
 const engine = new TransferEngine({ onMessage: (m) => onMessage(m) });

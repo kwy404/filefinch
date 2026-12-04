@@ -507,7 +507,8 @@ body.tb-body {
 .tb-toc a { color: var(--tb-ink2); text-decoration: none; }
 .tb-toc a:hover { color: var(--tb-ink); text-decoration: underline; }
 .tb-try { display: grid; gap: 0.6rem; justify-items: start; padding: 1.1rem 1.2rem; border-radius: 12px; background: var(--tb-paper2); border: 1.5px solid var(--tb-brass); }
-.tb-try svg { width: 5rem; height: auto; }
+.tb-try > svg { width: 5rem; height: auto; }
+.tb-try .tb-btn { max-width: 100%; white-space: nowrap; }
 .tb-try-h { font: 400 1.25rem/1.2 var(--tb-serif); }
 .tb-try p:not(.tb-try-h) { font-size: 0.9375rem; color: var(--tb-ink2); }
 .tb-prose { max-width: 46rem; min-width: 0; font-size: 1.0625rem; color: var(--tb-ink); }

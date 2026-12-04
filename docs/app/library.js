@@ -2,8 +2,8 @@
 // again. Data goes to the Origin Private File System when the browser can write it there, and to
 // IndexedDB in 4 MB blobs otherwise. The index lives in IndexedDB. Nothing leaves this browser.
 
-import { dbAll, dbDelete, dbGet, dbPut } from './db.js?v=fc4201f263';
-import { randomId } from './lib/bytes.js?v=fc4201f263';
+import { dbAll, dbDelete, dbGet, dbPut } from './db.js?v=17e5d04ac0';
+import { randomId } from './lib/bytes.js?v=17e5d04ac0';
 
 const PART = 4 * 1024 * 1024;
 

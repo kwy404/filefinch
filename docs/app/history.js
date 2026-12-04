@@ -1,7 +1,7 @@
 // Past transfers, kept in IndexedDB in this browser. Only names, sizes and results: no contents.
 
-import { dbAll, dbClear, dbPut } from './db.js?v=fc4201f263';
-import { transferProgress } from './lib/transfer.js?v=fc4201f263';
+import { dbAll, dbClear, dbPut } from './db.js?v=17e5d04ac0';
+import { transferProgress } from './lib/transfer.js?v=17e5d04ac0';
 
 const MAX = 500;
 
@@ -28,7 +28,7 @@ export async function recordTransfer(t, peerName) {
     await dbPut('history', entry);
     const all = await dbAll('history');
     if (all.length > MAX) {
-      const { dbDelete } = await import('./db.js?v=fc4201f263');
+      const { dbDelete } = await import('./db.js?v=17e5d04ac0');
       for (const old of all.sort((a, b) => a.finished - b.finished).slice(0, all.length - MAX)) await dbDelete('history', old.id);
     }
   } catch {}

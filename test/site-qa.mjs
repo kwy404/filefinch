@@ -77,6 +77,9 @@ for (const p of queue) {
   for (const h of hashes) if (!(await page.$(`[id="${h.slice(1)}"]`))) problems.push(`${p}: missing anchor ${h}`);
   const wide = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
   if (wide) problems.push(`${p}: horizontal scroll at 1440`);
+  // The guide sidebar card: its buttons stay normal pills (an icon rule once blew them up).
+  const tryBtns = await page.$$eval('.tb-try .tb-btn', (els) => els.map((e) => ({ h: e.getBoundingClientRect().height, icon: e.querySelector('svg')?.getBoundingClientRect().width ?? 0 })));
+  for (const b of tryBtns) if (b.h > 56 || b.icon > 24) problems.push(`${p}: sidebar button ${Math.round(b.h)}px tall with a ${Math.round(b.icon)}px icon`);
   for (const e of errors) problems.push(`${p}: console ${e}`);
   await page.close();
 }

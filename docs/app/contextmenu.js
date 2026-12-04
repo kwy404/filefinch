@@ -5,7 +5,7 @@
 // or Space picks, Escape and Tab close and give focus back. It flips at the edges so it always
 // stays inside the viewport.
 
-import { el, icon } from './ui.js?v=fc4201f263';
+import { el, icon } from './ui.js?v=17e5d04ac0';
 
 const builders = new WeakMap();
 const LONG_PRESS_MS = 520;

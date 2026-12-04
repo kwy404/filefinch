@@ -4,8 +4,8 @@
 // into an invite link (#i=...). The guest answers with a reply code (#r=...) the same way.
 // Anything that does not fit the compact form travels as the full SDP, still compressed.
 
-import { fromBase64Url, fromUtf8, toBase64Url, utf8 } from './bytes.js?v=fc4201f263';
-import { PROTOCOL_VERSION } from './version.js?v=fc4201f263';
+import { fromBase64Url, fromUtf8, toBase64Url, utf8 } from './bytes.js?v=17e5d04ac0';
+import { PROTOCOL_VERSION } from './version.js?v=17e5d04ac0';
 
 const SETUP = ['actpass', 'active', 'passive'];
 

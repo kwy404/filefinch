@@ -2,11 +2,11 @@
 // signaling server. Also: gathering with a timeout, plain language failure analysis, route and
 // round trip stats, and a link adapter for the transfer engine.
 
-import { Emitter } from './lib/transfer.js?v=fc4201f263';
-import { connectionFingerprint } from './lib/crypto.js?v=fc4201f263';
-import { decodeSignal, encodeSignal } from './lib/invite.js?v=fc4201f263';
-import { randomId } from './lib/bytes.js?v=fc4201f263';
-import { diagnose } from './lib/ice.js?v=fc4201f263';
+import { Emitter } from './lib/transfer.js?v=17e5d04ac0';
+import { connectionFingerprint } from './lib/crypto.js?v=17e5d04ac0';
+import { decodeSignal, encodeSignal } from './lib/invite.js?v=17e5d04ac0';
+import { randomId } from './lib/bytes.js?v=17e5d04ac0';
+import { diagnose } from './lib/ice.js?v=17e5d04ac0';
 
 const GATHER_TIMEOUT_MS = 7000;
 const CONNECT_TIMEOUT_MS = 30000;

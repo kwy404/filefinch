@@ -6,8 +6,8 @@
 // Every chunk gets a fresh random 12 byte IV and is bound to its file and offset with
 // additional authenticated data, so chunks cannot be reordered, replayed into another file or edited.
 
-import { concatBytes, fromBase64Url, randomBytes, toBase64Url, utf8 } from './bytes.js?v=fc4201f263';
-import { Sha256 } from './sha256.js?v=fc4201f263';
+import { concatBytes, fromBase64Url, randomBytes, toBase64Url, utf8 } from './bytes.js?v=17e5d04ac0';
+import { Sha256 } from './sha256.js?v=17e5d04ac0';
 
 export const PBKDF2_ITERATIONS = 600000;
 export const IV_BYTES = 12;

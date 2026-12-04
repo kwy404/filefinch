@@ -1,10 +1,10 @@
 // Camera QR scanning with the browser's BarcodeDetector where it exists. Everywhere else the
 // person pastes the link, so the scan buttons only show when scanning can work.
 
-import { $, showDialog } from './ui.js?v=fc4201f263';
-import { t } from './i18n.js?v=fc4201f263';
-import { findSignal } from './lib/invite.js?v=fc4201f263';
-import { wordsFromLink } from './lib/words.js?v=fc4201f263';
+import { $, showDialog } from './ui.js?v=17e5d04ac0';
+import { t } from './i18n.js?v=17e5d04ac0';
+import { findSignal } from './lib/invite.js?v=17e5d04ac0';
+import { wordsFromLink } from './lib/words.js?v=17e5d04ac0';
 
 export async function canScan() {
   if (!('BarcodeDetector' in globalThis) || !navigator.mediaDevices?.getUserMedia) return false;

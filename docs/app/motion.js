@@ -3,7 +3,7 @@
 // a check, an optional chirp and a short vibration when files arrive. Everything is skipped
 // under prefers-reduced-motion, and the sound is off unless turned on in Settings.
 
-import { settings } from './settings.js?v=fc4201f263';
+import { settings } from './settings.js?v=17e5d04ac0';
 
 const reduced = () => globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 

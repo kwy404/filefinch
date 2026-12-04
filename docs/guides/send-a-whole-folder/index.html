@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <script>(function(){try{var t=localStorage.getItem("voodoo:theme");if(t&&t.charAt(0)==='"')t=JSON.parse(t);if(t==="light"||t==="dark"){var r=document.documentElement;r.setAttribute("data-theme",t);r.style.colorScheme="only "+t}}catch(e){}})();</script>
-<script src="../../assets/site/seasons.js?v=fc4201f263"></script>
+<script src="../../assets/site/seasons.js?v=17e5d04ac0"></script>
 <title>Send a whole folder | filefinch</title>
 <meta name="description" content="How filefinch sends a folder with all its subfolders and rebuilds the same tree on the other device, without zipping it first.">
 <link rel="canonical" href="https://kwy404.github.io/filefinch/guides/send-a-whole-folder/">
@@ -42,10 +42,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Michroma&family=Reddit+Mono:wght@400;600&family=Young+Serif&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@0.2.1/dist/monsoon.min.css">
 <style>:root{--tb-paper:#e9efe4;--tb-paper2:#dde6d6;--tb-card:#f7f9f3;--tb-ink:#1c2427;--tb-ink2:#45524f;--tb-line:#c3cfc0;--tb-brass:#b07d2b;--tb-brass2:#7d5714;--tb-brass-hi:#ecd08e;--tb-glass:#2f9fb0;--tb-glass-soft:#cfecee;--tb-glass-hi:#ffffff;--tb-coral:#e85f3f;--tb-coral2:#c2452a;--tb-cream:#fbf3e3;--tb-beak:#f2a33a;--tb-enamel:#8fb8a3;--tb-enamel2:#6c9a85;--tb-enamel3:#b9d4c6;--tb-screen:#1f2b2c;--tb-screen-hi:#2c3d3e;--tb-lamp:#f2b850;--tb-lamp-off:#d9d2bd;--tb-shadow:rgba(28,36,39,.16);--tb-grain:rgba(28,36,39,.22)}:root[data-theme=dark]{--tb-paper:#0c1613;--tb-paper2:#12201c;--tb-card:#15241f;--tb-ink:#e8efe6;--tb-ink2:#a9bab2;--tb-line:#24352f;--tb-brass:#d6a64e;--tb-brass2:#9c7429;--tb-brass-hi:#f6d58c;--tb-glass:#72e3ec;--tb-glass-soft:#16353a;--tb-glass-hi:#d9fbff;--tb-coral:#ff7a59;--tb-coral2:#e05e3e;--tb-cream:#f6ead2;--tb-beak:#f6ae49;--tb-enamel:#2c4a3f;--tb-enamel2:#223a32;--tb-enamel3:#3b6153;--tb-screen:#08100e;--tb-screen-hi:#163029;--tb-lamp:#f2b850;--tb-lamp-off:#3a4a40;--tb-shadow:rgba(0,0,0,.5);--tb-grain:rgba(0,0,0,.35)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--tb-paper:#0c1613;--tb-paper2:#12201c;--tb-card:#15241f;--tb-ink:#e8efe6;--tb-ink2:#a9bab2;--tb-line:#24352f;--tb-brass:#d6a64e;--tb-brass2:#9c7429;--tb-brass-hi:#f6d58c;--tb-glass:#72e3ec;--tb-glass-soft:#16353a;--tb-glass-hi:#d9fbff;--tb-coral:#ff7a59;--tb-coral2:#e05e3e;--tb-cream:#f6ead2;--tb-beak:#f6ae49;--tb-enamel:#2c4a3f;--tb-enamel2:#223a32;--tb-enamel3:#3b6153;--tb-screen:#08100e;--tb-screen-hi:#163029;--tb-lamp:#f2b850;--tb-lamp-off:#3a4a40;--tb-shadow:rgba(0,0,0,.5);--tb-grain:rgba(0,0,0,.35)}}</style>
-<link rel="stylesheet" href="../../assets/site/site.css?v=fc4201f263">
+<link rel="stylesheet" href="../../assets/site/site.css?v=17e5d04ac0">
 <script src="https://cdn.jsdelivr.net/npm/voodoojs@1.1.1/dist/voodoo.full.min.js" data-manual defer></script>
-<script type="module" src="../../assets/site/site.js?v=fc4201f263"></script>
-<script type="module" src="../../assets/site/season-fx.js?v=fc4201f263"></script>
+<script type="module" src="../../assets/site/site.js?v=17e5d04ac0"></script>
+<script type="module" src="../../assets/site/season-fx.js?v=17e5d04ac0"></script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -401,7 +401,7 @@
 <circle cx="150" cy="100" r="7" fill="var(--tb-coral2)" opacity=".45"/>
 <path d="M70 150c10-24 34-34 56-28 18 6 26 24 20 40-14 12-40 12-60 4-12-4-18-8-16-16Z" fill="var(--tb-coral2)"/>
 <g transform="translate(150 150) rotate(-8)"><rect x="0" y="0" width="58" height="40" rx="3" fill="var(--tb-card)" stroke="var(--tb-ink2)" stroke-width="1.5"/><path d="M0 8h58" stroke="var(--tb-coral)" stroke-width="3"/><rect x="6" y="14" width="40" height="3" rx="1.5" fill="var(--tb-ink2)" opacity=".6"/><rect x="6" y="22" width="30" height="3" rx="1.5" fill="var(--tb-ink2)" opacity=".6"/><rect x="6" y="30" width="36" height="3" rx="1.5" fill="var(--tb-ink2)" opacity=".6"/><circle cx="6" cy="37" r="1.4" fill="var(--tb-ink2)"/><circle cx="15.2" cy="37" r="1.4" fill="var(--tb-ink2)"/><circle cx="24.4" cy="37" r="1.4" fill="var(--tb-ink2)"/><circle cx="33.599999999999994" cy="37" r="1.4" fill="var(--tb-ink2)"/><circle cx="42.8" cy="37" r="1.4" fill="var(--tb-ink2)"/><circle cx="52" cy="37" r="1.4" fill="var(--tb-ink2)"/></g>
-</g></svg><p class="tb-try-h">Try it now</p><p>Open filefinch on two devices, scan the QR code or type the six words, and the files go straight across. Free, no account.</p><a class="tb-btn tb-btn-coral tb-btn-sm" href="../../app/"><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-send"/></svg><span>Start sending</span></a><a class="tb-btn tb-btn-line tb-btn-sm" href="../../#how"><span>How it works</span></a></div>
+</g></svg><p class="tb-try-h">Try it now</p><p>Open filefinch on two devices, scan the QR code or paste the six words, and you are connected. The files go straight across. Free, no account.</p><a class="tb-btn tb-btn-coral tb-btn-sm" href="../../app/"><svg class="tb-ic" aria-hidden="true" focusable="false"><use href="#g-send"/></svg><span>Start sending</span></a><a class="tb-btn tb-btn-line tb-btn-sm" href="../../#how"><span>How it works</span></a></div>
   </aside>
   <article class="prose tb-prose" id="article">
 <p>Sending one file is easy almost everywhere. Sending a folder with hundreds of files spread across nested subfolders is where things get awkward. The usual workaround is to compress everything into an archive, send that, and ask the other side to unpack it, which costs time and disk space at both ends and fails badly if the archive gets cut off halfway.</p>

@@ -8,15 +8,15 @@
 //   sends its files, sync-pull  ->     sends the requested files
 //   both delete what the plan says, A stores the new base and sends it in sync-done.
 
-import { $, bytes, el, showDialog, toast } from './ui.js?v=fc4201f263';
-import { t } from './i18n.js?v=fc4201f263';
-import { dbAll, dbGet, dbPut } from './db.js?v=fc4201f263';
-import { randomId } from './lib/bytes.js?v=fc4201f263';
-import { Sha256 } from './lib/sha256.js?v=fc4201f263';
-import { safePath } from './lib/paths.js?v=fc4201f263';
-import { diffManifests, flipBase, flipPlan, nextBase, planSummary, resolveConflicts } from './lib/sync.js?v=fc4201f263';
-import { walkDirectory } from './files.js?v=fc4201f263';
-import { canPickFolder, dirFor, folderSinks } from './sinks.js?v=fc4201f263';
+import { $, bytes, el, showDialog, toast } from './ui.js?v=17e5d04ac0';
+import { t } from './i18n.js?v=17e5d04ac0';
+import { dbAll, dbGet, dbPut } from './db.js?v=17e5d04ac0';
+import { randomId } from './lib/bytes.js?v=17e5d04ac0';
+import { Sha256 } from './lib/sha256.js?v=17e5d04ac0';
+import { safePath } from './lib/paths.js?v=17e5d04ac0';
+import { diffManifests, flipBase, flipPlan, nextBase, planSummary, resolveConflicts } from './lib/sync.js?v=17e5d04ac0';
+import { walkDirectory } from './files.js?v=17e5d04ac0';
+import { canPickFolder, dirFor, folderSinks } from './sinks.js?v=17e5d04ac0';
 
 let app;
 let session = null; // the sync in progress, on either side

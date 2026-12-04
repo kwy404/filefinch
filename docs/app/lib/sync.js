@@ -4,7 +4,7 @@
 // sync (the base) tells which side changed what, so only changed files move and edits made on
 // both sides become conflicts instead of silent overwrites.
 
-import { conflictPath } from './paths.js?v=fc4201f263';
+import { conflictPath } from './paths.js?v=17e5d04ac0';
 
 export const MODES = ['two-way', 'push', 'pull'];
 export const CHOICES = ['local', 'remote', 'both', 'newer', 'skip'];

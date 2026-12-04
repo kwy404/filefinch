@@ -1,14 +1,14 @@
 // The Library and History tabs and the Settings dialog.
 
-import { $, button, bytes, dateTime, el, fileIconName, icon, showDialog, speed, toast } from './ui.js?v=fc4201f263';
-import { attachMenu } from './contextmenu.js?v=fc4201f263';
-import { t, getLang } from './i18n.js?v=fc4201f263';
-import { addToLibrary, libraryFile, listLibrary, removeFromLibrary, storageEstimate } from './library.js?v=fc4201f263';
-import { clearHistory, listHistory } from './history.js?v=fc4201f263';
-import { canPreview, openPreview } from './preview.js?v=fc4201f263';
-import { saveFile } from './sinks.js?v=fc4201f263';
-import { DEFAULT_STUN, iceConfig, save, settings, validIceUrl } from './settings.js?v=fc4201f263';
-import { testTurn } from './connection.js?v=fc4201f263';
+import { $, button, bytes, dateTime, el, fileIconName, icon, showDialog, speed, toast } from './ui.js?v=17e5d04ac0';
+import { attachMenu } from './contextmenu.js?v=17e5d04ac0';
+import { t, getLang } from './i18n.js?v=17e5d04ac0';
+import { addToLibrary, libraryFile, listLibrary, removeFromLibrary, storageEstimate } from './library.js?v=17e5d04ac0';
+import { clearHistory, listHistory } from './history.js?v=17e5d04ac0';
+import { canPreview, openPreview } from './preview.js?v=17e5d04ac0';
+import { saveFile } from './sinks.js?v=17e5d04ac0';
+import { DEFAULT_STUN, iceConfig, save, settings, validIceUrl } from './settings.js?v=17e5d04ac0';
+import { testTurn } from './connection.js?v=17e5d04ac0';
 
 let app;
 
