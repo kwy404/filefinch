@@ -4,8 +4,8 @@
 // ignored, the first four letters are enough (BIP39 words are unique by their first four
 // letters), and a single typo is corrected when only one word is that close.
 
-import { WORDLIST } from './wordlist.js?v=812fe91368';
-import { randomBytes } from './bytes.js?v=812fe91368';
+import { WORDLIST } from './wordlist.js?v=fc4201f263';
+import { randomBytes } from './bytes.js?v=fc4201f263';
 
 export const WORD_COUNT = 6;
 export const BITS_PER_WORD = 11;

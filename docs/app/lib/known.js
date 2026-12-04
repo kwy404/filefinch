@@ -5,7 +5,7 @@
 // a topic and key derived from that secret, with no words to type and nothing to confirm, and
 // they meet again the same way by themselves when the connection drops.
 
-import { randomBytes, toBase64Url } from './bytes.js?v=812fe91368';
+import { randomBytes, toBase64Url } from './bytes.js?v=fc4201f263';
 
 export const MAX_KNOWN = 20;
 const ID = /^[A-Za-z0-9_-]{8,40}$/;

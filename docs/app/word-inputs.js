@@ -1,10 +1,10 @@
 // Six word inputs with autocomplete from the BIP39 list, paste of a whole phrase into any box,
 // first four letters accepted, single typos fixed, and a clear state per word.
 
-import { el } from './ui.js?v=812fe91368';
-import { t } from './i18n.js?v=812fe91368';
-import { WORDLIST } from './lib/wordlist.js?v=812fe91368';
-import { WORD_COUNT, normalizeWord, resolvePhrase, resolveWord, splitPhrase, suggestWords } from './lib/words.js?v=812fe91368';
+import { el } from './ui.js?v=fc4201f263';
+import { t } from './i18n.js?v=fc4201f263';
+import { WORDLIST } from './lib/wordlist.js?v=fc4201f263';
+import { WORD_COUNT, normalizeWord, resolvePhrase, resolveWord, splitPhrase, suggestWords } from './lib/words.js?v=fc4201f263';
 
 let listMade = false;
 

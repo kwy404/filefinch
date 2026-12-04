@@ -2,8 +2,8 @@
 // devices keep the secret each pair agreed on, so anyone with access to this browser profile
 // could use it; forgetting a device removes it.
 
-import { randomId } from './lib/bytes.js?v=812fe91368';
-import { loadKnown } from './lib/known.js?v=812fe91368';
+import { randomId } from './lib/bytes.js?v=fc4201f263';
+import { loadKnown } from './lib/known.js?v=fc4201f263';
 
 export const DEFAULT_STUN = [
   'stun:stun.l.google.com:19302',

@@ -4,6 +4,18 @@ All notable changes to filefinch are documented here. The format follows [Keep a
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-04
+
+### Changed
+
+- Pairing is one step now. Scan the QR code or type the six words on the other device and the two are connected. There are no confirmation words to read back or type any more. The handshake is still sealed with a key that comes from the six words, so only a device that has them can connect, and the screen names the device that joined.
+- Devices you paired before connect when you tap each other under Your devices, with no words at all, and reconnect by themselves when the connection drops. Unfinished transfers continue from where they stopped.
+- Both devices need this version to pair. If the other device still runs an older one, filefinch says so and asks to reload it.
+
+### Removed
+
+- The confirmation words screens.
+
 ## [0.4.0] - 2026-12-04
 
 ### Added
@@ -86,6 +98,7 @@ First public release.
 - Website with a landing page, eleven English guides, three Portuguese guides, sitemap, robots, Open Graph images and a 404 page.
 - Finn the finch courier mascot, an original icon set and illustrations in light and dark.
 
+[0.5.0]: https://github.com/kwy404/filefinch/releases/tag/v0.5.0
 [0.4.0]: https://github.com/kwy404/filefinch/releases/tag/v0.4.0
 [0.3.0]: https://github.com/kwy404/filefinch/releases/tag/v0.3.0
 [0.2.0]: https://github.com/kwy404/filefinch/releases/tag/v0.2.0

@@ -5,9 +5,9 @@
 //   memory    a Blob in memory, only for small files when nothing else is available
 //   library   the local library (see library.js)
 
-import { randomId } from './lib/bytes.js?v=812fe91368';
-import { ZipWriter, zipSize } from './lib/zip.js?v=812fe91368';
-import { splitExt } from './lib/paths.js?v=812fe91368';
+import { randomId } from './lib/bytes.js?v=fc4201f263';
+import { ZipWriter, zipSize } from './lib/zip.js?v=fc4201f263';
+import { splitExt } from './lib/paths.js?v=fc4201f263';
 
 export const MEMORY_LIMIT = 64 * 1024 * 1024;
 
