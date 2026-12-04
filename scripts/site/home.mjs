@@ -19,7 +19,7 @@ export const HOME = {
 export const icon = (R, name, size = 40) => `<span class="fi" aria-hidden="true"><img src="${R}assets/icons/dark/${name}.svg" width="${size}" height="${size}" alt=""></span>`;
 
 /** Lit illustration (the dark version: the site is dark). */
-const lit = (R, name, alt, cls = '') => `<span class="art lit ${cls}"><img src="${R}assets/lit/${name}.svg" width="640" height="400" alt="${esc(alt)}" loading="lazy" decoding="async"></span>`;
+const lit = (R, name, alt, cls = '') => `<span class="art lit ${cls}"><img class="art-l" src="${R}assets/lit/${name}-light.svg" width="640" height="400" alt="${esc(alt)}" loading="lazy" decoding="async"><img class="art-d" src="${R}assets/lit/${name}.svg" width="640" height="400" alt="${esc(alt)}" loading="lazy" decoding="async"></span>`;
 
 export const WORDS = ['maple', 'harbor', 'orbit', 'canyon', 'river', 'meadow'];
 

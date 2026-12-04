@@ -13,6 +13,39 @@ function boot() {
   V.start();
 }
 
+// Light and dark switch. The choice lives in data-theme on <html> and in
+// localStorage under voodoo:theme (shared with the app); without a choice the
+// page follows the OS. An inline script in <head> applies it before first paint.
+function setupThemeSwitch() {
+  const root = document.documentElement;
+  const media = window.matchMedia?.('(prefers-color-scheme: light)');
+  const switches = document.querySelectorAll('.theme-switch');
+  const current = () => {
+    const t = root.getAttribute('data-theme');
+    return t === 'light' || t === 'dark' ? t : media?.matches ? 'light' : 'dark';
+  };
+  const paint = () => {
+    const theme = current();
+    root.style.colorScheme = theme;
+    for (const sw of switches) sw.setAttribute('aria-checked', String(theme === 'dark'));
+  };
+  for (const sw of switches) {
+    sw.addEventListener('click', () => {
+      const next = current() === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try {
+        localStorage.setItem('voodoo:theme', next);
+      } catch {
+        // storage is blocked: the choice lasts for this page view
+      }
+      paint();
+    });
+  }
+  media?.addEventListener?.('change', paint);
+  paint();
+}
+setupThemeSwitch();
+
 // Copy buttons: a short confirmation on the button itself.
 document.addEventListener('click', (e) => {
   const btn = e.target.closest?.('.frame-copy');

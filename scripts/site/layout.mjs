@@ -33,6 +33,7 @@ export const STR = {
     skip: 'Skip to content',
     nav: [['how', 'How it works', '#how'], ['privacy', 'Privacy', '#privacy'], ['features', 'Features', '#features'], ['faq', 'FAQ', '#faq'], ['guides', 'Guides', 'guides/']],
     cta: 'Start sending',
+    theme: 'Dark theme',
     menu: 'Menu',
     langLabel: 'Guias em português',
     langShort: 'PT',
@@ -52,6 +53,7 @@ export const STR = {
     skip: 'Pular para o conteúdo',
     nav: [['how', 'Como funciona', '#how'], ['privacy', 'Privacidade', '#privacy'], ['features', 'Recursos', '#features'], ['faq', 'Perguntas', '#faq'], ['guides', 'Guias', 'pt/guias/']],
     cta: 'Começar a enviar',
+    theme: 'Tema escuro',
     menu: 'Menu',
     langLabel: 'English',
     langShort: 'EN',
@@ -85,6 +87,8 @@ export const SPRITE = `<svg width="0" height="0" style="position:absolute" aria-
   ic('external', '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>'),
   ic('plus', '<path d="M12 5v14M5 12h14"/>'),
   ic('close', '<path d="M6 6l12 12M18 6 6 18"/>'),
+  ic('sun', '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
+  ic('moon', '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/>'),
 ].join('')}</svg>`;
 
 /** Relative prefix from a page path (like 'guides/x/') to the site root. */
@@ -120,18 +124,21 @@ export function page(o, body) {
   const navHref = (h) => (h.startsWith('#') ? (isHome ? h : `${R || './'}${h}`) : R + h);
   const otherLang = R + (o.langHref ?? (o.lang === 'pt' ? '' : 'pt/guias/'));
   return `<!doctype html>
-<html lang="${htmlLang}" data-theme="dark" style="color-scheme: dark">
+<html lang="${htmlLang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="dark light">
+<script>(function(){try{var t=localStorage.getItem("voodoo:theme");if(t&&t.charAt(0)==='"')t=JSON.parse(t);if(t==="light"||t==="dark"){var r=document.documentElement;r.setAttribute("data-theme",t);r.style.colorScheme=t}}catch(e){}})();</script>
 <script src="${R}assets/site/seasons.js"></script>
 <title>${esc(o.title)}</title>
 <meta name="description" content="${esc(o.description)}">
 ${o.noindex ? '<meta name="robots" content="noindex">\n' : ''}<link rel="canonical" href="${url}">
 ${Object.entries(alts).map(([l, u]) => `<link rel="alternate" hreflang="${l}" href="${u}">`).join('\n')}
 <meta name="author" content="${AUTHOR.name}">
-<meta name="theme-color" content="#09090B">
+<meta name="theme-color" content="#FAF8F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#09090B" media="(prefers-color-scheme: dark)">
+<script>(function(){var r=document.documentElement,m=document.querySelectorAll('meta[name="theme-color"]'),c=[],d,l,i;for(i=0;i<m.length;i++){c.push(m[i].content);var q=m[i].media||"";if(/dark/.test(q))d=m[i].content;else if(/light/.test(q))l=m[i].content}function s(){var t=r.getAttribute("data-theme");for(var j=0;j<m.length;j++)m[j].content=t==="dark"&&d?d:t==="light"&&l?l:c[j]}s();new MutationObserver(s).observe(r,{attributes:true,attributeFilter:["data-theme"]})})();</script>
 <meta property="og:type" content="${o.ogType || 'website'}">
 <meta property="og:site_name" content="filefinch">
 <meta property="og:locale" content="${o.lang === 'pt' ? 'pt_BR' : 'en_US'}">
@@ -167,6 +174,7 @@ ${SPRITE}
     </nav>
     <div class="topbar-tools">
       <a class="icon-btn lang-btn" href="${otherLang}" hreflang="${o.lang === 'pt' ? 'en' : 'pt-BR'}" lang="${o.lang === 'pt' ? 'en' : 'pt-BR'}" title="${s.langLabel}" aria-label="${s.langLabel}"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><span>${s.langShort}</span></a>
+      <button type="button" class="theme-switch" role="switch" aria-checked="false" aria-label="${s.theme}" title="${s.theme}"><svg class="ic ts-sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ic ts-moon" aria-hidden="true"><use href="#i-moon"/></svg><span class="ts-thumb" aria-hidden="true"></span></button>
       <a class="icon-btn" href="${REPO}" rel="noopener" aria-label="filefinch on GitHub"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg></a>
       <button type="button" class="icon-btn nav-btn" aria-controls="topnav" :aria-expanded="open ? 'true' : 'false'" aria-expanded="false" @click="open = !open" aria-label="${s.menu}"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
