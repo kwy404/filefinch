@@ -1,10 +1,13 @@
 // Copies the shared modules in src/ into docs/app/lib/ so GitHub Pages can serve them,
-// and refreshes the precache list and cache version inside docs/app/sw.js.
+// and refreshes the precache list and cache version inside docs/app/sw.js. It also stamps the
+// asset version (scripts/asset-version.mjs) on what the app loads: the relative imports in the
+// copies and in docs/app/*.js, and the script and style URLs in docs/app/index.html.
 // Usage: node scripts/build-app.mjs [--check]
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { assetVersion, stampImports } from './asset-version.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const src = join(root, 'src');
@@ -13,9 +16,21 @@ const lib = join(app, 'lib');
 const check = process.argv.includes('--check');
 const header = (name) => `// Generated from src/${name} by scripts/build-app.mjs. Edit the source, not this copy.\n`;
 
+const v = assetVersion();
 const outputs = new Map();
 for (const name of readdirSync(src).filter((f) => f.endsWith('.js')).sort()) {
-  outputs.set(join(lib, name), header(name) + readFileSync(join(src, name), 'utf8'));
+  outputs.set(join(lib, name), header(name) + stampImports(readFileSync(join(src, name), 'utf8'), v));
+}
+// Hand written app files get the version stamped in place.
+for (const name of readdirSync(app).filter((f) => f.endsWith('.js') && f !== 'sw.js')) {
+  outputs.set(join(app, name), stampImports(readFileSync(join(app, name), 'utf8'), v));
+}
+{
+  const file = join(app, 'index.html');
+  const urls = ['app.css', 'main.js', 'theme.js', '../assets/site/seasons.js'];
+  const html = readFileSync(file, 'utf8').replace(/(href|src)="(app\.css|main\.js|theme\.js|\.\.\/assets\/site\/seasons\.js)(\?v=[0-9a-f]{10})?"/g, `$1="$2?v=${v}"`);
+  if (!urls.every((u) => html.includes(`${u}?v=${v}`))) throw new Error('docs/app/index.html asset URLs changed: update scripts/build-app.mjs');
+  outputs.set(file, html);
 }
 
 // Precache list for the service worker: every app file except the worker itself.
@@ -49,9 +64,11 @@ if (existsSync(swPath)) {
   for (const file of shared) if (existsSync(file)) files.set(file, readFileSync(file));
   const list = [...files.keys()].map((f) => relative(app, f).split(sep).join('/')).sort();
   const hash = createHash('sha256');
-  for (const name of list) hash.update(name).update(files.get(join(app, name)) ?? '');
+  // Text files are hashed with LF line endings, so the version is the same on every checkout.
+  const lf = (name, data) => (/\.(js|css|html|json|webmanifest|svg)$/.test(name) ? Buffer.from(data.toString('utf8').replace(/\r\n/g, '\n')) : data);
+  for (const name of list) hash.update(name).update(lf(name, files.get(join(app, name)) ?? Buffer.alloc(0)));
   const version = hash.digest('hex').slice(0, 12);
-  const block = `// precache:start\nconst CACHE_VERSION = '${version}';\nconst PRECACHE = ${JSON.stringify(['./', ...list], null, 2).replace(/"/g, "'")};\n// precache:end`;
+  const block = `// precache:start\nconst CACHE_VERSION = '${version}';\nconst ASSET_VERSION = '${v}';\nconst PRECACHE = ${JSON.stringify(['./', ...list], null, 2).replace(/"/g, "'")};\n// precache:end`;
   const sw = readFileSync(swPath, 'utf8').replace(/\/\/ precache:start[\s\S]*?\/\/ precache:end/, block);
   outputs.set(swPath, sw);
 }

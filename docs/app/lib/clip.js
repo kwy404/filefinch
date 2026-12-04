@@ -5,9 +5,9 @@
 //   { t: 'clip', id, text }      or      { t: 'clip', id, sealed }   (base64url IV + ciphertext)
 // The receiver answers { t: 'clip-ok', id } so the sender can show it arrived.
 
-import { fromBase64Url, fromUtf8, randomId, toBase64Url, utf8 } from './bytes.js';
-import { decryptChunk, encryptChunk } from './crypto.js';
-import { MAX_CLIP_CHARS } from './protocol.js';
+import { fromBase64Url, fromUtf8, randomId, toBase64Url, utf8 } from './bytes.js?v=21ad541339';
+import { decryptChunk, encryptChunk } from './crypto.js?v=21ad541339';
+import { MAX_CLIP_CHARS } from './protocol.js?v=21ad541339';
 
 export { MAX_CLIP_CHARS };
 

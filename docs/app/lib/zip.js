@@ -4,7 +4,7 @@
 // in memory. CRC-32 is computed on the fly, sizes go in data descriptors, and ZIP64 records are
 // used when a file, the archive or the entry count passes the classic ZIP limits.
 
-import { utf8 } from './bytes.js';
+import { utf8 } from './bytes.js?v=21ad541339';
 
 const CRC_TABLE = new Uint32Array(256);
 for (let n = 0; n < 256; n++) {

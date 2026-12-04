@@ -2,9 +2,9 @@
 // The browser renders them from a Blob with a MIME type we choose, never as a web page:
 // HTML and scripts show as plain text, and SVG is drawn as an image, where scripts cannot run.
 
-import { $, bytes, el, previewKind, safeType, showDialog } from './ui.js';
-import { t } from './i18n.js';
-import { saveFile } from './sinks.js';
+import { $, bytes, el, previewKind, safeType, showDialog } from './ui.js?v=21ad541339';
+import { t } from './i18n.js?v=21ad541339';
+import { saveFile } from './sinks.js?v=21ad541339';
 
 const TEXT_LIMIT = 512 * 1024;
 let current = null;

@@ -6,11 +6,11 @@
 // the connection opens. Known devices meet the same way, with a topic and key derived from the
 // secret they share instead of from words (see lib/known.js).
 
-import { Emitter } from './lib/transfer.js';
-import { randomId } from './lib/bytes.js';
-import { generateWords } from './lib/words.js';
-import { RelayHub } from './lib/relay.js';
-import { ReplayGuard, deriveRendezvous, openMessage, sealMessage } from './lib/rendezvous.js';
+import { Emitter } from './lib/transfer.js?v=21ad541339';
+import { randomId } from './lib/bytes.js?v=21ad541339';
+import { generateWords } from './lib/words.js?v=21ad541339';
+import { RelayHub } from './lib/relay.js?v=21ad541339';
+import { ReplayGuard, deriveRendezvous, openMessage, sealMessage } from './lib/rendezvous.js?v=21ad541339';
 
 export const CODE_LIFETIME_MS = 10 * 60 * 1000;
 const KNOCK_EVERY_MS = 1500;

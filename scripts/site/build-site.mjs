@@ -17,6 +17,7 @@ import { guideBody, guideJsonLd, guidePath, indexBody, indexJsonLd } from './gui
 import { BASE, GUIDE_BASE, LANGS, STR, checkStrings, hreflang } from './i18n.mjs';
 import { SITE, UPDATED, esc, page, rel } from './layout.mjs';
 import { frontMatter, render } from './md.mjs';
+import { assetVersion } from '../asset-version.mjs';
 import { lostSVG, ogSVG } from './art/tube.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
@@ -98,7 +99,7 @@ for (const lang of LANGS) {
     {
       lang, path: BASE[lang], home: true, title: s.meta.title, description: s.meta.description, jsonld: homeJsonLd(lang), bodyClass: 'tb-home',
       alternates: homeAlts, guidesPath: GUIDE_BASE[lang], footGuides: footGuides(lang),
-      head: `<script type="module" src="${rel(BASE[lang])}assets/site/home.js"></script>\n`,
+      head: `<script type="module" src="${rel(BASE[lang])}assets/site/home.js?v=${assetVersion()}"></script>\n`,
     },
     homeBody(lang, { guides, shots }),
   );

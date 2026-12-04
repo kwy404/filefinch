@@ -1,19 +1,19 @@
 // The Send and Received tabs: picking and dropping files, the queues with per file and overall
 // progress, speed and time left, pause, resume and cancel, and the accept dialog for offers.
 
-import { $, button, bytes, copyText, duration, el, fileIconName, icon, previewKind, showDialog, speed, toast } from './ui.js';
-import { t } from './i18n.js';
-import { SpeedMeter } from './lib/format.js';
-import { transferProgress } from './lib/transfer.js';
-import { batchLabel, filesFromDrop, filesFromInput } from './files.js';
-import { MEMORY_LIMIT, canPickFolder, canSaveFile, canStreamDownloads, downloadStream, folderSinks, fsaFileSink, memorySink, saveFile, zipDownload } from './sinks.js';
-import { librarySink, libraryFile } from './library.js';
-import { canPreview, openPreview } from './preview.js';
-import { recordTransfer } from './history.js';
-import { settings } from './settings.js';
-import { addToLibrary } from './library.js';
-import { celebrate } from './motion.js';
-import { attachMenu } from './contextmenu.js';
+import { $, button, bytes, copyText, duration, el, fileIconName, icon, previewKind, showDialog, speed, toast } from './ui.js?v=21ad541339';
+import { t } from './i18n.js?v=21ad541339';
+import { SpeedMeter } from './lib/format.js?v=21ad541339';
+import { transferProgress } from './lib/transfer.js?v=21ad541339';
+import { batchLabel, filesFromDrop, filesFromInput } from './files.js?v=21ad541339';
+import { MEMORY_LIMIT, canPickFolder, canSaveFile, canStreamDownloads, downloadStream, folderSinks, fsaFileSink, memorySink, saveFile, zipDownload } from './sinks.js?v=21ad541339';
+import { librarySink, libraryFile } from './library.js?v=21ad541339';
+import { canPreview, openPreview } from './preview.js?v=21ad541339';
+import { recordTransfer } from './history.js?v=21ad541339';
+import { settings } from './settings.js?v=21ad541339';
+import { addToLibrary } from './library.js?v=21ad541339';
+import { celebrate } from './motion.js?v=21ad541339';
+import { attachMenu } from './contextmenu.js?v=21ad541339';
 
 const MAX_ROWS = 300;
 const OPEN_STATES = ['waiting', 'offered', 'active', 'interrupted', 'pending'];

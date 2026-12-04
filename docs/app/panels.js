@@ -1,14 +1,14 @@
 // The Library and History tabs and the Settings dialog.
 
-import { $, button, bytes, dateTime, el, fileIconName, icon, showDialog, speed, toast } from './ui.js';
-import { attachMenu } from './contextmenu.js';
-import { t, getLang } from './i18n.js';
-import { addToLibrary, libraryFile, listLibrary, removeFromLibrary, storageEstimate } from './library.js';
-import { clearHistory, listHistory } from './history.js';
-import { canPreview, openPreview } from './preview.js';
-import { saveFile } from './sinks.js';
-import { DEFAULT_STUN, iceConfig, save, settings, validIceUrl } from './settings.js';
-import { testTurn } from './connection.js';
+import { $, button, bytes, dateTime, el, fileIconName, icon, showDialog, speed, toast } from './ui.js?v=21ad541339';
+import { attachMenu } from './contextmenu.js?v=21ad541339';
+import { t, getLang } from './i18n.js?v=21ad541339';
+import { addToLibrary, libraryFile, listLibrary, removeFromLibrary, storageEstimate } from './library.js?v=21ad541339';
+import { clearHistory, listHistory } from './history.js?v=21ad541339';
+import { canPreview, openPreview } from './preview.js?v=21ad541339';
+import { saveFile } from './sinks.js?v=21ad541339';
+import { DEFAULT_STUN, iceConfig, save, settings, validIceUrl } from './settings.js?v=21ad541339';
+import { testTurn } from './connection.js?v=21ad541339';
 
 let app;
 

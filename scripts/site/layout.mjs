@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { BASE, LANGS, STR, hreflang } from './i18n.mjs';
 import { g, sprite } from './glyphs.mjs';
 import { toneVars } from './art/tube.mjs';
+import { assetVersion } from '../asset-version.mjs';
 
 export const SITE = 'https://kwy404.github.io/filefinch/';
 export const REPO = 'https://github.com/kwy404/filefinch';
@@ -85,7 +86,7 @@ export function page(o, body) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 ${THEME_EARLY}
-${o.lang === 'en' && o.home ? `${LANG_REDIRECT}\n` : ''}<script src="${R}assets/site/seasons.js"></script>
+${o.lang === 'en' && o.home ? `${LANG_REDIRECT}\n` : ''}<script src="${R}assets/site/seasons.js?v=${assetVersion()}"></script>
 <title>${esc(o.title)}</title>
 <meta name="description" content="${esc(o.description)}">
 ${o.noindex ? '<meta name="robots" content="noindex">\n' : ''}<link rel="canonical" href="${url}">
@@ -118,10 +119,10 @@ ${LANGS.filter((l) => l !== o.lang).map((l) => `<meta property="og:locale:altern
 <link rel="stylesheet" href="${FONTS}">
 ${o.lang === 'ja' ? `<link rel="stylesheet" href="${FONTS_JA}">\n` : ''}<link rel="stylesheet" href="${MONSOON}">
 <style>:root{${toneVars('light')}}:root[data-theme=dark]{${toneVars('dark')}}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){${toneVars('dark')}}}</style>
-<link rel="stylesheet" href="${R}assets/site/site.css">
+<link rel="stylesheet" href="${R}assets/site/site.css?v=${assetVersion()}">
 <script src="${VOODOO}" data-manual defer></script>
-<script type="module" src="${R}assets/site/site.js"></script>
-<script type="module" src="${R}assets/site/season-fx.js"></script>
+<script type="module" src="${R}assets/site/site.js?v=${assetVersion()}"></script>
+<script type="module" src="${R}assets/site/season-fx.js?v=${assetVersion()}"></script>
 ${o.head || ''}${(o.jsonld || []).length ? `<script type="application/ld+json">\n${JSON.stringify({ '@context': 'https://schema.org', '@graph': o.jsonld }, null, 1)}\n</script>` : ''}
 </head>
 <body class="tb-body ${o.bodyClass || ''}" data-copied="${esc(s.ui.copied)}" data-season-mode="${esc(s.season.mode)}" data-season-off="${esc(s.season.off)}" data-season-off-label="${esc(s.season.offLabel)}">

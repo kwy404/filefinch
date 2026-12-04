@@ -3,8 +3,8 @@
 // "Turn off" button. Turning it off uses the same localStorage key as the site, so it stays off
 // on both until next year, and a change made in another tab applies here too.
 
-import { $, button, el } from './ui.js';
-import { getLang, t } from './i18n.js';
+import { $, button, el } from './ui.js?v=21ad541339';
+import { getLang, t } from './i18n.js?v=21ad541339';
 
 const seasons = () => globalThis.FFSeasons ?? null;
 const PREFIX = 'filefinch:season-off:';

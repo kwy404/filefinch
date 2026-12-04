@@ -3,31 +3,31 @@
 // confirmation words, the hello handshake (device id, passphrase check), the confirmation
 // words, files dropped before pairing, and the glue between the connection and the engine.
 
-import { applyI18n, getLang, setLang, t } from './i18n.js';
-import { $, $$, bytes, button, copyText, dateTime, el, icon, showDialog, toast } from './ui.js';
-import { settings, save, iceConfig } from './settings.js';
-import { Connection, signalChannel } from './connection.js';
-import { TransferEngine } from './lib/transfer.js';
-import { PassphraseLayer, makeKeyCheck, sdpFingerprint, verifyKeyCheck } from './lib/crypto.js';
-import { confirmWords, resolvePhrase, wordsFromLink, wordsLink } from './lib/words.js';
-import { CODE_LIFETIME_MS, CodeCreator, CodeJoiner } from './pairing.js';
-import { forgetDevice, knownRole, newPairSecret, rememberDevice } from './lib/known.js';
-import { deriveKnownRendezvous } from './lib/rendezvous.js';
-import { clipsConnectionLost, flushClips, initClips, onClipMessage, waitingClips } from './clips-ui.js';
-import { wordInputs } from './word-inputs.js';
-import { celebrate } from './motion.js';
-import { decodeSignal, findSignal, signalLink } from './lib/invite.js';
-import { decodeControl } from './lib/protocol.js';
-import { encodeQr, qrSvg } from './lib/qr.js';
-import { fromBase64Url, randomId, toBase64Url } from './lib/bytes.js';
-import { PROTOCOL_VERSION } from './lib/version.js';
-import { initTransfers, refreshAll, sendFiles, updateEmpty } from './transfers-ui.js';
-import { initSync, onSyncMessage, syncConnectionLost } from './sync-ui.js';
-import { initPanels, openSettings, refreshHistory, refreshLibrary } from './panels.js';
-import { canScan, scanSignal } from './scan.js';
-import { initSeason, renderSeason } from './season.js';
-import { attachMenu, initContextMenu } from './contextmenu.js';
-import { enhanceSelects } from './listbox.js';
+import { applyI18n, getLang, setLang, t } from './i18n.js?v=21ad541339';
+import { $, $$, bytes, button, copyText, dateTime, el, icon, showDialog, toast } from './ui.js?v=21ad541339';
+import { settings, save, iceConfig } from './settings.js?v=21ad541339';
+import { Connection, signalChannel } from './connection.js?v=21ad541339';
+import { TransferEngine } from './lib/transfer.js?v=21ad541339';
+import { PassphraseLayer, makeKeyCheck, sdpFingerprint, verifyKeyCheck } from './lib/crypto.js?v=21ad541339';
+import { confirmWords, resolvePhrase, wordsFromLink, wordsLink } from './lib/words.js?v=21ad541339';
+import { CODE_LIFETIME_MS, CodeCreator, CodeJoiner } from './pairing.js?v=21ad541339';
+import { forgetDevice, knownRole, newPairSecret, rememberDevice } from './lib/known.js?v=21ad541339';
+import { deriveKnownRendezvous } from './lib/rendezvous.js?v=21ad541339';
+import { clipsConnectionLost, flushClips, initClips, onClipMessage, waitingClips } from './clips-ui.js?v=21ad541339';
+import { wordInputs } from './word-inputs.js?v=21ad541339';
+import { celebrate } from './motion.js?v=21ad541339';
+import { decodeSignal, findSignal, signalLink } from './lib/invite.js?v=21ad541339';
+import { decodeControl } from './lib/protocol.js?v=21ad541339';
+import { encodeQr, qrSvg } from './lib/qr.js?v=21ad541339';
+import { fromBase64Url, randomId, toBase64Url } from './lib/bytes.js?v=21ad541339';
+import { PROTOCOL_VERSION } from './lib/version.js?v=21ad541339';
+import { initTransfers, refreshAll, sendFiles, updateEmpty } from './transfers-ui.js?v=21ad541339';
+import { initSync, onSyncMessage, syncConnectionLost } from './sync-ui.js?v=21ad541339';
+import { initPanels, openSettings, refreshHistory, refreshLibrary } from './panels.js?v=21ad541339';
+import { canScan, scanSignal } from './scan.js?v=21ad541339';
+import { initSeason, renderSeason } from './season.js?v=21ad541339';
+import { attachMenu, initContextMenu } from './contextmenu.js?v=21ad541339';
+import { enhanceSelects } from './listbox.js?v=21ad541339';
 
 const VIEWS = ['connect', 'send', 'received', 'sync', 'library', 'history'];
 const engine = new TransferEngine({ onMessage: (m) => onMessage(m) });

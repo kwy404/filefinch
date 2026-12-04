@@ -10,11 +10,11 @@
 // }
 // sink: { write(Uint8Array): Promise, close(): Promise, abort(reason): Promise }
 
-import { randomId } from './bytes.js';
-import { ChunkReader } from './chunker.js';
-import { CHUNK_SIZE, ProtocolError, decodeChunk, decodeControl, encodeChunk, encodeControl } from './protocol.js';
-import { safePath } from './paths.js';
-import { Sha256 } from './sha256.js';
+import { randomId } from './bytes.js?v=21ad541339';
+import { ChunkReader } from './chunker.js?v=21ad541339';
+import { CHUNK_SIZE, ProtocolError, decodeChunk, decodeControl, encodeChunk, encodeControl } from './protocol.js?v=21ad541339';
+import { safePath } from './paths.js?v=21ad541339';
+import { Sha256 } from './sha256.js?v=21ad541339';
 
 export class Emitter {
   constructor() {

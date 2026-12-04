@@ -5,7 +5,7 @@
 // tap each other in "Your devices": they meet on the relays with a topic and key derived from
 // that secret, so there are no pairing words to type, only the confirmation words.
 
-import { randomBytes, toBase64Url } from './bytes.js';
+import { randomBytes, toBase64Url } from './bytes.js?v=21ad541339';
 
 export const MAX_KNOWN = 20;
 const ID = /^[A-Za-z0-9_-]{8,40}$/;

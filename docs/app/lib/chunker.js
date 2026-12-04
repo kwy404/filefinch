@@ -2,7 +2,7 @@
 // Reads a File or Blob as fixed size chunks with file.slice, a few chunks ahead of the sender,
 // so the disk read overlaps the network send and the file is never loaded into memory whole.
 
-import { CHUNK_SIZE } from './protocol.js';
+import { CHUNK_SIZE } from './protocol.js?v=21ad541339';
 
 /** Byte ranges [start, end) covering `size` from `from`, `chunkSize` at a time. */
 export function chunkRanges(size, from = 0, chunkSize = CHUNK_SIZE) {

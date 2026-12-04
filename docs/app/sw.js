@@ -2,7 +2,8 @@
 // streamed downloads, so a large file goes to disk as it arrives instead of filling memory.
 
 // precache:start
-const CACHE_VERSION = 'f481aafa37f1';
+const CACHE_VERSION = 'b5f4ba45a5c3';
+const ASSET_VERSION = '21ad541339';
 const PRECACHE = [
   './',
   '../assets/seasons/carnival/finn-dark.svg',
@@ -76,6 +77,8 @@ const PRECACHE = [
 // precache:end
 
 const CACHE = `filefinch-${CACHE_VERSION}`;
+// The pages ask for scripts and styles with ?v=ASSET_VERSION, so the precache stores them under the same URLs.
+const versioned = (path) => (/\.(js|css)$/.test(path) ? `${path}?v=${ASSET_VERSION}` : path);
 const EXTERNAL = ['https://cdn.jsdelivr.net/npm/monsooncss@0.2.0/dist/monsoon.min.css'];
 const downloads = new Map();
 
@@ -83,7 +86,7 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(CACHE)
-      .then((cache) => Promise.all([cache.addAll(PRECACHE), ...EXTERNAL.map((u) => cache.add(new Request(u, { mode: 'cors' })).catch(() => {}))]))
+      .then((cache) => Promise.all([cache.addAll(PRECACHE.map(versioned)), ...EXTERNAL.map((u) => cache.add(new Request(u, { mode: 'cors' })).catch(() => {}))]))
       .then(() => self.skipWaiting()),
   );
 });
