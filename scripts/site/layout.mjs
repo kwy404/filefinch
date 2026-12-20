@@ -143,7 +143,7 @@ ${sprite()}
         </ul>
       </div>
       <button type="button" class="tb-lever" role="switch" aria-checked="false" aria-label="${esc(s.ui.theme)}" title="${esc(s.ui.theme)}"><span class="tb-lever-track" aria-hidden="true">${g('sun', 'tb-lever-sun')}${g('moon', 'tb-lever-moon')}<span class="tb-lever-knob"></span></span></button>
-      <a class="tb-tool" href="${REPO}" rel="noopener" aria-label="${esc(s.ui.github)}">${g('brand-github')}</a>
+      <a class="tb-tool" href="https://github.com/sponsors/kwy404" rel="noopener" aria-label="Sponsor" title="Sponsor"><svg class="tb-ic" viewBox="0 0 24 24" style="fill:#ea4aaa;stroke:none" aria-hidden="true" focusable="false"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2.2 0 4 1.2 5.4 3.1 1.4-1.9 3.2-3.1 5.4-3.1 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg></a><a class="tb-tool" href="${REPO}" rel="noopener" aria-label="${esc(s.ui.github)}">${g('brand-github')}</a>
       <button type="button" class="tb-tool tb-menu-btn" aria-controls="tb-nav" :aria-expanded="open ? 'true' : 'false'" aria-expanded="false" @click="open = !open" aria-label="${esc(s.ui.menu)}">${g('menu')}</button>
     </div>
   </div>
